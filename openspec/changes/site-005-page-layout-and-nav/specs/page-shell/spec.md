@@ -13,7 +13,7 @@ The page SHALL contain, in the main document and in this order: the landing sect
 - **THEN** every section id above is found by `document.getElementById`, in that document order, and no section is inside a shadow root or an iframe
 
 ### Requirement: Section headers
-Each of the six sections SHALL open with a section header, a mono index label and then the `h2`, with exactly this copy (design rev 4):
+Each of the six sections SHALL open with a section header, a mono index label and then the `h2`, with exactly this copy (design rev 6):
 
 | id | label | h2 |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 ## Why
 
-The new portfolio (epic SITE, design rev 4 approved) has no code yet: the repo holds only the README and OpenSpec. Every later SITE task needs the same base: a static build served under `/portfolio/`, the repo gates, a browser test harness with an accessibility check, and CI that runs them on every pull request to `dev`.
+The new portfolio (epic SITE, design rev 6 approved) has no code yet: the repo holds only the README and OpenSpec. Every later SITE task needs the same base: a static build served under `/portfolio/`, the repo gates, a browser test harness with an accessibility check, and CI that runs them on every pull request to `dev`.
 
 ## What Changes
 
@@ -38,7 +38,7 @@ None.
 
 - Task ID: SITE-001
 - Epic: [[Epics/SITE]]
-- Design: Not applicable — no visible UI; the `<title>` text is from SITE rev 4, *Link preview* frame (Q-026).
+- Design: Not applicable — no visible UI; the `<title>` text is from SITE rev 6, *Link preview* frame (Q-026).
 - Design docs: [[Features/SITE/page-shell]] (Link preview, Accessibility), [[Epics/SITE]] (R12 Deploy, Acceptance 6 and 9)
 - Depends on: none
 - Size: M
