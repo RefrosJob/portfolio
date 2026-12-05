@@ -40,7 +40,7 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
 ## Branches and deploy
 
 - Work lands on `main` through pull requests (the integration branch since
-  2026-12-06; the old Preact site is kept in `archive/2024-preact`). Pages
+  2026-12-06; the old Preact site is kept in `legacy` (already pushed by the user)). Pages
   deploys from `main` only once the repo variable `SITE_LIVE` is `true` (set
   by the SITE launch task); until then the old site stays live. Agents never
   push to `main`.
