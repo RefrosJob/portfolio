@@ -35,7 +35,7 @@ None.
 
 - Task ID: SITE-005
 - Epic: [[Epics/SITE]]
-- Design: SITE rev 4, *Desktop · full page* (1440) and *Phone · full page* (390) frames, *Nav* frame (`Features/SITE/artifacts/project/Nav.dc.html`), section headers of every section frame, footer of *Section · Contact*; design note `Features/SITE/note-2026-12-05-in-page-links.md`
+- Design: SITE rev 6, *Desktop · full page* (1440) and *Phone · full page* (390) frames, *Nav* frame (`Features/SITE/artifacts/project/Nav.dc.html`), section headers of every section frame, footer of *Section · Contact*; design note `Features/SITE/note-2026-12-05-in-page-links.md`
 - Design docs: [[Features/SITE/page-shell]] (Page map, Nav, Layout, In-page links, Accessibility), [[Features/SITE/contact]] (Footer), [[Epics/SITE]] (R1, R2, R3, R11; Acceptance 2, 6, 7)
 - Depends on: SITE-002, SITE-003
 - Size: M

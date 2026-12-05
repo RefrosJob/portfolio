@@ -35,7 +35,7 @@ None.
 
 - Task ID: SITE-002
 - Epic: [[Epics/SITE]]
-- Design: SITE rev 4, all frames (the design's `site.css` `:root` block is the token oracle); design system Efros Portfolio v1 (Hex), version `1796498414-4a85`
+- Design: SITE rev 6, all frames (the design's `site.css` `:root` block is the token oracle); design system Efros Portfolio v1 (Hex), version `1796498414-4a85`
 - Design docs: [[Features/SITE/page-shell]], [[Design/README]], [[Features/SITE/artifacts/README]]
 - Depends on: SITE-001
 - Size: M

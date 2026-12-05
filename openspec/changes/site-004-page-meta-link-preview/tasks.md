@@ -1,13 +1,13 @@
 # Tasks
 
-## 1. Meta
+## 1. Meta and icons
 
-- [ ] 1.1 Copy `Features/SITE/assets/og-image.png` from the vault to `public/og-image.png`; verify with `cmp` that they are identical (note the result in the implementation report)
-- [ ] 1.2 Add the description, canonical, Open Graph, Twitter and inline favicon tags to `index.html` as in the spec; verify `npm run build` keeps them in `dist/index.html` and that `dist/og-image.png` exists
+- [ ] 1.1 Copy `og-image.png`, `favicon.svg` and `apple-touch-icon.png` from the vault's `Features/SITE/assets/` to `public/`; verify each with `cmp` (note the results in the implementation report)
+- [ ] 1.2 Add the description, canonical, icon, Open Graph and Twitter tags to `index.html` as in the spec; verify `npm run build` keeps them in `dist/index.html` (icon hrefs prefixed with `/portfolio/`) and that the three files exist in `dist/`
 
 ## 2. Tests
 
-- [ ] 2.1 Write `tests/e2e/page-metadata.spec.ts` for "Description and canonical present", "Open Graph tags present" (each tag exactly once, exact content, absolute URLs), "Twitter tags mirror Open Graph", "Image reachable with the right size" (status, content type, IHDR 1200 × 630) and "No favicon fetched" (no icon request, no console error); verify it passes on both projects
+- [ ] 2.1 Write `tests/e2e/page-metadata.spec.ts` for "Description and canonical present", "Open Graph tags present" (each tag exactly once, exact content, absolute URLs), "Twitter tags mirror Open Graph", "Image reachable with the right size" (status, content type, IHDR 1200 × 630) and "Icons linked and served" (status, content types, IHDR 180 × 180, no `favicon.ico` request, no console error); verify it passes on both projects
 
 ## 3. Gates
 

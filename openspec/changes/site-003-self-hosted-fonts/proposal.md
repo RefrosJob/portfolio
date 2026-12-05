@@ -35,7 +35,7 @@ None.
 
 - Task ID: SITE-003
 - Epic: [[Epics/SITE]]
-- Design: SITE rev 4, all frames (the type families and weights the design loads; DS `type.families`)
+- Design: SITE rev 6, all frames (the type families and weights the design loads; DS `type.families`)
 - Design docs: [[Features/SITE/page-shell]] (Assets: Fonts), [[Epics/SITE]] (R15, Acceptance 12), [[Delivery/Open-Questions]] (Q-027, Q-028)
 - Depends on: SITE-002
 - Size: S

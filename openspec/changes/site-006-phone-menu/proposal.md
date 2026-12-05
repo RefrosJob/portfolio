@@ -32,7 +32,7 @@ None.
 
 - Task ID: SITE-006
 - Epic: [[Epics/SITE]]
-- Design: SITE rev 4, *Phone · menu open* frame, *Nav* frame (`Features/SITE/artifacts/project/Nav.dc.html`), *Phone · 390 × 844* prototype; design note `Features/SITE/note-2026-12-05-in-page-links.md` (menu link closes, then scrolls; focus to the section)
+- Design: SITE rev 6, *Phone · menu open* frame, *Nav* frame (`Features/SITE/artifacts/project/Nav.dc.html`), *Phone · 390 × 844* prototype; design note `Features/SITE/note-2026-12-05-in-page-links.md` (menu link closes, then scrolls; focus to the section)
 - Design docs: [[Features/SITE/page-shell]] (Nav, In-page links, Accessibility), DS components HxMenu and HxNav, [[Epics/SITE]] (R1, R11; Acceptance 2, 6)
 - Depends on: SITE-005
 - Size: M
