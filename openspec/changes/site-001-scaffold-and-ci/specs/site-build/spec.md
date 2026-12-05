@@ -31,10 +31,10 @@ Every browser test run SHALL include an axe accessibility scan of the page, and 
 - **THEN** an axe scan runs on each and reports no violation with impact `serious` or `critical`
 
 ### Requirement: Merge gates in CI
-Every pull request to `dev` or `main`, and every push to `dev`, SHALL run the repo gates (lint and format check, type check, unit tests, build, browser tests) in GitHub Actions, and a failing gate SHALL fail the run. Changes that touch only documentation, OpenSpec files or agent configuration SHALL not start the run.
+Every pull request to `main` (or `dev` while it exists), and every push to `main`, SHALL run the repo gates (lint and format check, type check, unit tests, build, browser tests) in GitHub Actions, and a failing gate SHALL fail the run. Changes that touch only documentation, OpenSpec files or agent configuration SHALL not start the run.
 
 #### Scenario: Pull request with code runs the gates
-- **WHEN** a pull request to `dev` changes a file under `src/`
+- **WHEN** a pull request to `main` changes a file under `src/`
 - **THEN** the CI workflow runs check, unit tests, build and browser tests, and reports failure if any of them fails
 
 #### Scenario: Docs-only pull request skips CI
