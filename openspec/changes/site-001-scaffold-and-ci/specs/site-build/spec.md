@@ -34,8 +34,12 @@ Every browser test run SHALL include an axe accessibility scan of the page, and 
 Every pull request to `main` (or `dev` while it exists), and every push to `main`, SHALL run the repo gates (lint and format check, type check, unit tests, build, browser tests) in GitHub Actions, and a failing gate SHALL fail the run. Changes that touch only documentation, OpenSpec files or agent configuration SHALL not start the run.
 
 #### Scenario: Pull request with code runs the gates
-- **WHEN** a pull request to `main` changes a file under `src/`
+- **WHEN** a pull request to `main` or `dev` changes a file under `src/`
 - **THEN** the CI workflow runs check, unit tests, build and browser tests, and reports failure if any of them fails
+
+#### Scenario: Push to main runs the gates
+- **WHEN** `ci.yml` is parsed
+- **THEN** it triggers on `push` to `main` and on `pull_request` to `main` and `dev`, with the same `paths-ignore` list on both, and its job runs check, unit tests, build and browser tests
 
 #### Scenario: Docs-only pull request skips CI
 - **WHEN** a pull request changes only files under `openspec/`, `.claude/`, `.agents/` or Markdown files
