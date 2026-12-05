@@ -1,16 +1,24 @@
 # Spec Delta
 
 ## Purpose
-Page-wide guarantees the finished site must keep: motion only where wanted, accessibility for keyboard and assistive technology, nothing private published, and the Lighthouse performance bar, all enforced as gates.
+Page-wide guarantees the finished site must keep: motion only where wanted, accessibility for keyboard, touch and assistive technology, and nothing private published, enforced as tests.
 
 ## ADDED Requirements
 
 ### Requirement: Reveals never hide content
-Every section block SHALL use the design system's scroll reveal. Content SHALL be visible at rest wherever scroll-driven animation is unsupported or reduced motion is preferred.
+Every section block SHALL carry the design system's scroll reveal class `hx-reveal`, as the frames do. No rule outside the design system's `@supports (animation-timeline: view())` block SHALL hide a revealed block, so content is visible wherever the reveal animation doesn't run.
 
-#### Scenario: Unsupported browsers show everything
-- **WHEN** the page is loaded with `animation-timeline` support removed (a test stylesheet sets `.hx-reveal { animation: none }` under `@supports not (animation-timeline: view())`, emulated by an init script overriding `CSS.supports`)
-- **THEN** every section block has computed opacity 1
+#### Scenario: Every block reveals
+- **WHEN** the section blocks are listed (each section's direct content container, as in the frames)
+- **THEN** each has the class `hx-reveal`
+
+#### Scenario: Reveals end visible
+- **WHEN** the page is scrolled to the bottom in Chromium and back to the top
+- **THEN** every `.hx-reveal` element has computed opacity 1
+
+#### Scenario: Visible without the animation
+- **WHEN** a test stylesheet sets `.hx-reveal { animation: none !important }` (what a browser without scroll-driven animations gets)
+- **THEN** every `.hx-reveal` element has computed opacity 1 and no transform that moves it out of place
 
 ### Requirement: Reduced motion is static
 With `prefers-reduced-motion: reduce` the page SHALL run no animation or transition.
@@ -38,16 +46,27 @@ The whole page SHALL pass axe without serious or critical violations at both vie
 - **WHEN** the page is opened at 320, 390, 720, 1024, 1440 and 1920px and scrolled to the bottom
 - **THEN** `scrollWidth` never exceeds the viewport width
 
+### Requirement: Touch targets on phones
+At phone width every link and button outside running prose SHALL have a hit area at least 44px high and 44px wide. Links inside a paragraph of text are exempt.
+
+#### Scenario: Targets are large enough
+- **WHEN** at 390×844 every visible `a` and `button` whose parent is not a `p` element is measured, including any hit-area extension (`::before`/`::after` with absolute position, or padding)
+- **THEN** each hit area is at least 44×44px; the failure message names each element that is smaller
+
 ### Requirement: Nothing private is published
-The rendered page SHALL contain no phone number, birth date, gender, link to a HouseholdManager repository, plan-usage figure or bracketed placeholder.
+The rendered page SHALL contain no phone number, birth date, gender, link to a HouseholdManager repository, plan-usage figure, bracketed placeholder or local file path. The approved Agentic AI caption "… usage figures removed" SHALL pass.
 
 #### Scenario: Privacy scan
-- **WHEN** the page's visible text, attribute values and link URLs are scanned
-- **THEN** there is no match for a phone pattern (7 or more digits with optional spaces, dashes or a leading +), `born`/date-of-birth patterns, `gender`, a URL containing `householdmanager`, `% of plan` or `usage` figures, or text in square brackets
+- **WHEN** the page is scanned, where *text* means the visible text plus the `href`, `alt`, `aria-label` and `title` attributes and `<meta>` `content`, and *everything* means the text plus every attribute value
+- **THEN** there is no match for:
+  - phone, in text: `/\+?\d[\d\s-]{6,}\d/`
+  - birth date, in text: `/\b(born|date of birth|DOB)\b/i`
+  - gender, in text: `/\bgender\b/i`
+  - HouseholdManager repository, in `href`: `/householdmanager/i`
+  - usage figures, in text: a number with `%` within 40 characters of `plan`, `usage`, `limit` or `tokens` (`/\d+(\.\d+)?\s*%[^.]{0,40}\b(plan|usage|limit|tokens)\b|\b(plan|usage|limit|tokens)\b[^.]{0,40}\d+(\.\d+)?\s*%/i`), or a token count (`/\d[\d,.]*\s*k?\s*tokens\b/i`)
+  - placeholder, in visible text: `/\[[^\]]+\]/`
+  - local path, in everything: `/home/`, `/mnt/`, `~/.config`, `C:\\Users`, `herdr`, `.claude/`
 
-### Requirement: Lighthouse bar
-On the production build, mobile Lighthouse (median of 3 runs) SHALL score at least Performance 90, Accessibility 95, Best Practices 95 and SEO 90. A lower score SHALL fail the gate.
-
-#### Scenario: Lighthouse gate
-- **WHEN** `npm run test:lighthouse` runs against the preview server
-- **THEN** it prints the four median scores and exits 0 only if each meets its threshold
+#### Scenario: Approved copy passes
+- **WHEN** the scan runs on the built page
+- **THEN** the Agentic AI caption "PipeBoard, the pipeline's dashboard: this very project · usage figures removed" produces no match

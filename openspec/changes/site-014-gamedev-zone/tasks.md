@@ -6,7 +6,7 @@
 
 ## 2. Tests
 
-- [ ] 2.1 Write `tests/e2e/fixtures/copy/gamedev.ts` and `tests/e2e/gamedev.spec.ts` for "Godot ground and bands", "Anchor still works", "Copy and pixel title", "Tiles are not links", "Reduced motion", "Layout at both widths" and "Accessibility of the zone"; verify it passes on both projects
+- [ ] 2.1 Write `tests/e2e/fixtures/copy/gamedev.ts` and `tests/e2e/gamedev.spec.ts` for "Godot ground and bands", "Anchor still works", "Copy and pixel title", "Tiles are not links", "Mascot animates", "Reduced motion", "Layout at both widths" and "Accessibility of the zone"; verify it passes on both projects
 - [ ] 2.2 Compare the section, including both bands, at 1440 and 390px with the frame (screenshots in the implementation report)
 
 ## 3. Gates

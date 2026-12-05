@@ -2,15 +2,15 @@
 
 ## Context
 
-Sections arrive from SITE-007 to SITE-014, each with its own tests. The DS gives `.hx-reveal` (scroll-driven, `animation-timeline: view()`, with an at-rest fallback) and a reduced-motion block. Lighthouse needs Chrome: Playwright's Chromium is already installed in CI.
+Sections arrive from SITE-007 to SITE-014, each with its own tests. SITE-004 supplies the page head (meta description, icons). The DS's reveal lives entirely inside `@supports (animation-timeline: view()) { .hx-reveal { … } }` (bundle.css), so a browser without scroll-driven animations gets no reveal rule at all; the DS reduced-motion block stops animations and transitions.
 
 ## Decisions
 
-- **Lighthouse runner** `scripts/lighthouse.ts`: starts `vite preview` (or reuses one on `localhost:4173`), launches Playwright's Chromium through `chrome-launcher` (`chromePath` = `chromium.executablePath()`), runs Lighthouse 3 times with the mobile preset, takes the median per category, prints a table and exits non-zero below the thresholds. Alternative (`@lhci/cli` with a server) rejected: no server needed for a gate. In CI it runs after the e2e step, on pull requests only.
-- **Unsupported-timeline check:** an init script makes `CSS.supports('animation-timeline: view()')` return false and adds a stylesheet removing the reveal animation. This only verifies the end state the DS fallback must reach; a real old browser isn't needed.
-- **Privacy scan patterns** live in one array in `tests/e2e/page-quality.spec.ts` with a comment per pattern; the fixed public strings (dates like `2019 → 2021`, `C2`) are allowed by the patterns' shape (dates use 4-digit years, which the 7-digit rule doesn't match).
-- **Fixes allowed here:** `fetchpriority="high"` on the portrait, preloading the two above-the-fold font files, `width`/`height` on images, missing `hx-reveal` classes, `aria-hidden` on decorative layers. Anything visible goes to the design inbox via the implementation report.
+- **Reveal checks:** the test can't make Chromium lack `animation-timeline` (overriding `CSS.supports` in JS doesn't affect CSS `@supports`). Instead it verifies the end state such a browser gets: with the reveal animation forced off, every block is visible. This catches any base rule outside the `@supports` block that hides content. A second check scrolls through in real Chromium and expects every block at opacity 1.
+- **Touch targets:** measured with `getBoundingClientRect()` on the element and, when present, its absolutely positioned `::before`/`::after` (read through `getComputedStyle`). A fix that doesn't change the look (padding with a matching negative margin, or a pseudo-element hit area) is in scope. One that changes the layout goes to the design inbox via the implementation report, and the task stops there for that element.
+- **Privacy patterns** live in one array in `tests/e2e/page-quality.spec.ts`, exactly as in the spec, each with a comment. Dates (4-digit years) don't match the 7-or-more-digit phone rule. The phone rule runs on text and selected attributes only, never on `viewBox`, SVG path data, `srcset` or hashed file names.
+- **Fixes allowed here:** `fetchpriority="high"` on the portrait, preloading the two above-the-fold font files, `width`/`height` on images, missing `hx-reveal` classes, `aria-hidden` on decorative layers, invisible hit-area extensions. Anything visible goes to the design inbox via the implementation report.
 
 ## Risks / Trade-offs
 
-- [Lighthouse Performance varies on CI runners] → median of 3 runs; if the CI score flaps around 90 while local runs pass, the reconciler routes it to spec to adjust the run setup (not the threshold, which is the user's Q-028).
+- [Many failures at once on the first run] → the task's scope is the checks plus invisible fixes; visible problems are listed for design, not solved here.

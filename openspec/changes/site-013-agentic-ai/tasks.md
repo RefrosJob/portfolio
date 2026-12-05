@@ -7,7 +7,7 @@
 ## 2. Tests
 
 - [ ] 2.1 Write `tests/unit/private-assets.test.ts` for "Unredacted image never ships" (hash computed once from the vault file); verify it passes
-- [ ] 2.2 Write `tests/e2e/fixtures/copy/agentic-ai.ts` and `tests/e2e/agentic-ai.spec.ts` for "Copy matches the design", "Gates are marked", "Screenshot shown", "Mascots and reduced motion", "Flow orientation" and "Accessibility of the section"; verify it passes on both projects
+- [ ] 2.2 Write `tests/e2e/fixtures/copy/agentic-ai.ts` and `tests/e2e/agentic-ai.spec.ts` for "Copy matches the design", "Gates are marked", "Screenshot shown", "Mascots animate", "Mascots under reduced motion", "Flow orientation" and "Accessibility of the section"; verify it passes on both projects
 - [ ] 2.3 Compare the section at 1440 and 390px with the frame (screenshots in the implementation report)
 
 ## 3. Gates
