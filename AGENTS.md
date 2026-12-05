@@ -1,0 +1,77 @@
+# Portfolio — agent context
+
+Canonical source: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/Architecture/AGENTS.md`.
+The repo's `AGENTS.md` is a copy; keep it in sync when this file changes.
+
+## What this is
+
+Robert Efros's public portfolio: one static page at
+`https://refrosjob.github.io/portfolio/`, built from this repo and served by
+GitHub Pages from `main` of `RefrosJob/portfolio` (the URL LinkedIn links to).
+Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
+(hub `Spec.md`; epics `Epics/`, feature docs `Features/`, architecture
+`Architecture/`). Work is delivered through OpenSpec changes in
+`openspec/changes/`, one per task.
+
+## Hard constraints
+
+- **Design-as-spec.** Anything visible comes from the approved design artifact
+  (epic `design`, `design_approved_rev`) and the design system "Efros Portfolio
+  v1 (Hex)". Copy text from the design frames; don't paraphrase. Nothing
+  visible is invented: a missing element goes to the design role.
+- **Tokens and `hx-*` classes only** (vendored in `design-system/`, compiled
+  into `src/styles/generated/`, never edited by hand). Page-level rules live in
+  `src/styles/page.css` and use tokens.
+- **Vite + vanilla TypeScript, no UI framework, no animation library, no
+  WebGL.** JavaScript only for the phone menu and the landing's pointer
+  position. Motion is CSS; `prefers-reduced-motion` gives a static page.
+- **No third-party requests**: fonts self-hosted (Fontsource, woff2, Latin +
+  Latin Extended); no analytics, CDN, cookies or embeds.
+- **Public page, private data stays out**: no phone, birth date, gender,
+  HouseholdManager code or repo links, pipeline configs, prompts, paths or
+  plan-usage figures. Only the redacted PipeBoard screenshot.
+- **Sections in the main document**: native `<a href="#id">` anchors; no
+  shadow DOM or iframes around sections.
+- **Accessibility**: keyboard use with the DS focus ring, WCAG AA contrast,
+  touch targets ≥ 44px; axe (serious/critical) runs in every browser test.
+- **Performance bar** (Lighthouse mobile): Performance ≥ 90, Accessibility
+  ≥ 95, Best Practices ≥ 95, SEO ≥ 90.
+
+## Branches and deploy
+
+- Work lands on `dev` through pull requests. `main` receives the finished site
+  only, in the SITE deploy task (old site preserved in an archive branch
+  first). Never push to `main` or `dev`.
+- CI (`.github/workflows/ci.yml`) runs the gates on pull requests; docs-only
+  changes (`openspec/**`, `**/*.md`, `.claude/**`, `.agents/**`) skip it.
+
+## Toolchain and gates
+
+- Node 24 via nvm (`source ~/.nvm/nvm.sh && nvm use`; it isn't on the default
+  PATH), npm with a committed lockfile, exact-pinned dev dependencies.
+- Gates, all must pass before a task is reported done:
+  `npm run check` (Biome + `tsc --noEmit`) · `npm test` (Vitest) ·
+  `npm run build` · `npm run test:e2e` (Playwright, desktop 1440×900 and phone
+  390×844, against the production build at `http://localhost:4173/portfolio/`).
+- WSL2 mirrored networking: use `localhost`, never `127.0.0.1`, for readiness
+  checks.
+
+## Layout
+
+- `index.html`: the whole page markup (static).
+- `src/main.ts`: entry; imports styles, starts the menu (and later the field).
+- `src/scripts/`: the small TS modules (menu, pointer field).
+- `src/styles/`: `index.css` (imports), `fonts.css`, `page.css`,
+  `generated/` (tokens.css, hx.css; git-ignored).
+- `design-system/`: vendored DS v1 (`tokens.json`, `bundle.css`, `SOURCE.md`).
+- `scripts/`: build-time Node scripts (design-system generation and sync).
+- `public/`: files served unhashed (`og-image.png`, later `resume.pdf`).
+- `tests/unit/` (Vitest), `tests/e2e/` (Playwright; `support/` holds the axe
+  helper and console-error fixture).
+
+## Conventions
+
+- Commits: one-line imperative title, blank line, 1–6 bullets, then
+  `Task: <ID> — <Title>`.
+- Stay inside the change's scope; report adjacent problems instead of fixing
+  them. Don't tick a task in `tasks.md` until its tests pass.
