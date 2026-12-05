@@ -4,8 +4,9 @@ schema: spec-driven
 context: |
   The repo builds Robert Efros's public portfolio, a single static page served
   by GitHub Pages at https://refrosjob.github.io/portfolio/ from `main` of
-  RefrosJob/portfolio (the URL LinkedIn already links to). Work lands on `dev`
-  through pull requests; `main` only receives the finished site (deploy task).
+  RefrosJob/portfolio (the URL LinkedIn already links to). Work lands on `main`
+  through pull requests (user decision 2026-12-06); the Pages deploy from `main`
+  stays switched off (repo variable SITE_LIVE) until the SITE launch task.
   Stack: Vite with vanilla TypeScript, no UI framework; plain HTML and CSS;
   JavaScript only for the phone menu and the landing's pointer position.
   The canonical spec lives in the Obsidian vault at
@@ -21,7 +22,7 @@ context: |
   requests (fonts are self-hosted; no analytics, no CDN).
   Work is delivered by an agentic pipeline: one OpenSpec change is one task,
   implemented by one agent on one branch and reviewed before a pull request to
-  dev. The pipeline protocol is ~/.config/herdr-core/pipeline/PROTOCOL.md.
+  main. The pipeline protocol is ~/.config/herdr-core/pipeline/PROTOCOL.md.
 
 # Per-artifact rules.
 rules:

@@ -39,10 +39,12 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
 
 ## Branches and deploy
 
-- Work lands on `dev` through pull requests. `main` receives the finished site
-  only, in the SITE deploy task (old site preserved in an archive branch
-  first). Never push to `main` or `dev`.
-- CI (`.github/workflows/ci.yml`) runs the gates on pull requests; docs-only
+- Work lands on `main` through pull requests (the integration branch since
+  2026-12-06; the old Preact site is kept in `archive/2024-preact`). Pages
+  deploys from `main` only once the repo variable `SITE_LIVE` is `true` (set
+  by the SITE launch task); until then the old site stays live. Agents never
+  push to `main`.
+- CI (`.github/workflows/ci.yml`) runs the gates on pull requests and pushes to `main`; docs-only
   changes (`openspec/**`, `**/*.md`, `.claude/**`, `.agents/**`) skip it.
 
 ## Toolchain and gates

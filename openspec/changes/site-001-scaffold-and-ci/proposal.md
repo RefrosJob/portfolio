@@ -10,14 +10,14 @@ The new portfolio (epic SITE, design rev 6 approved) has no code yet: the repo h
 - A minimal `index.html` (language, viewport, final `<title>`) and an empty TypeScript entry. Visible content comes in later tasks.
 - Repo gates as npm scripts: `check` (Biome lint and format check, TypeScript type check), `test` (Vitest), `build`, `test:e2e` (Playwright against the built site, desktop 1440×900 and phone 390×844, with axe).
 - A smoke browser test: the built page loads at `/portfolio/` with no console errors and no serious or critical axe findings.
-- A GitHub Actions workflow `ci.yml` that runs the gates on pull requests to `dev` and `main` and on pushes to `dev`, and skips changes that touch only docs and agent configuration.
+- A GitHub Actions workflow `ci.yml` that runs the gates on pull requests to `main` (and to `dev` while it still exists) and on pushes to `main`, and skips changes that touch only docs and agent configuration.
 - A "Development" section in `README.md` (Node version, scripts).
 
 Out of scope:
 - Design tokens and the `hx-*` component layer: SITE-002.
 - Fonts: SITE-003. Meta description and link preview: SITE-004.
 - Page structure, nav, sections: SITE-005 and SITE-006.
-- Deploying to GitHub Pages, the archive branch and anything that runs on `main` pushes: the deploy task in a later SITE batch. This change adds no deploy job.
+- Deploying to GitHub Pages (a gated deploy workflow on `main`) and the launch: tasks in SITE batch 2. This change adds no deploy job.
 
 ## Capabilities
 
@@ -32,7 +32,7 @@ None.
 - New files: `package.json`, `package-lock.json`, `.nvmrc`, `vite.config.ts`, `tsconfig.json`, `biome.json`, `vitest.config.ts`, `playwright.config.ts`, `index.html`, `src/main.ts`, `tests/e2e/smoke.spec.ts`, `tests/e2e/support/axe.ts`, `.github/workflows/ci.yml`, `.gitignore`.
 - `README.md` gains a Development section.
 - New dev dependencies: vite, typescript, @biomejs/biome, vitest, jsdom, @playwright/test, @axe-core/playwright.
-- GitHub: the first workflow on `dev` of `RefrosJob/portfolio`. The existing Pages workflows live only on `main` and are not touched.
+- GitHub: the first workflow of the new site in `RefrosJob/portfolio`. `main` is the integration branch (user decision 2026-12-06); the old site's workflows leave `main` when it is reset to the new history (branch switch, done by the user).
 
 ## Pipeline
 
