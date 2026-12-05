@@ -2,7 +2,7 @@
 
 ## Why
 
-The new portfolio (epic SITE, design rev 6 approved) has no code yet: the repo holds only the README and OpenSpec. Every later SITE task needs the same base: a static build served under `/portfolio/`, the repo gates, a browser test harness with an accessibility check, and CI that runs them on every pull request to `dev`.
+The new portfolio (epic SITE, design rev 6 approved) has no code yet: the repo holds only the README and OpenSpec. Every later SITE task needs the same base: a static build served under `/portfolio/`, the repo gates, a browser test harness with an accessibility check, and CI that runs them on every pull request to the integration branch (`main`; `dev` while it exists).
 
 ## What Changes
 
@@ -42,4 +42,4 @@ None.
 - Design docs: [[Features/SITE/page-shell]] (Link preview, Accessibility), [[Epics/SITE]] (R12 Deploy, Acceptance 6 and 9)
 - Depends on: none
 - Size: M
-- Test suites: Playwright `tests/e2e/smoke.spec.ts` (desktop and phone projects); Vitest configured (`tests/unit/`, no unit tests yet); CI workflow run on the task's pull request.
+- Test suites: Playwright `tests/e2e/smoke.spec.ts` (desktop and phone projects); Vitest `tests/unit/ci-workflow.test.ts`; CI workflow run on the task's pull request.
