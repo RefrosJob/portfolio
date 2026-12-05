@@ -1,23 +1,31 @@
 # Spec Delta
 
 ## Purpose
-When and how the built site is published to GitHub Pages: automatically from `main` after green CI, and only once the site has been launched.
+When and how the built site is published to GitHub Pages: automatically after green CI for a push to `main` in this repository, and only once the site has been launched.
 
 ## ADDED Requirements
 
 ### Requirement: Deploy after green CI on main
-The deploy workflow SHALL run only after the CI workflow completes successfully for a push to `main` (or when dispatched by hand), and SHALL deploy exactly the commit CI tested.
+The deploy workflow SHALL run only after the CI workflow completes successfully for a push to `main` in this repository (or when dispatched by hand), and SHALL deploy exactly the commit CI tested. A CI run for a pull request, including one from a fork whose branch is named `main`, SHALL never deploy.
 
 #### Scenario: Trigger and commit
 - **WHEN** the deploy workflow file is parsed
-- **THEN** it triggers on `workflow_run` of the CI workflow with type `completed` and branch `main`, and on `workflow_dispatch`; the job requires `github.event.workflow_run.conclusion == 'success'` for the `workflow_run` trigger; and the checkout uses `github.event.workflow_run.head_sha` when present
+- **THEN** it triggers on `workflow_run` of the CI workflow with type `completed` and branch `main`, and on `workflow_dispatch`; and the checkout uses `github.event.workflow_run.head_sha` when present
+
+#### Scenario: Only pushes from this repository deploy
+- **WHEN** the deploy job's `if` condition is read
+- **THEN** for the `workflow_run` trigger it requires all of `github.event.workflow_run.conclusion == 'success'`, `github.event.workflow_run.event == 'push'`, `github.event.workflow_run.head_branch == 'main'` and `github.event.workflow_run.head_repository.full_name == github.repository`
+
+#### Scenario: CI runs on push to main
+- **WHEN** `ci.yml` is parsed
+- **THEN** its `push.branches` contains `main`, so the deploy has a CI run to follow
 
 ### Requirement: Gated by SITE_LIVE
 The deploy job SHALL run only when the repository variable `SITE_LIVE` is `true`. Otherwise it SHALL be skipped, leaving the currently published site untouched.
 
 #### Scenario: Gate in the job condition
 - **WHEN** the deploy job's `if` condition is read
-- **THEN** it requires `vars.SITE_LIVE == 'true'`
+- **THEN** it requires `vars.SITE_LIVE == 'true'` for both triggers
 
 ### Requirement: Least privilege and single deployment
 The workflow SHALL request only `contents: read`, `pages: write` and `id-token: write`, deploy to the `github-pages` environment, and allow one deployment at a time.

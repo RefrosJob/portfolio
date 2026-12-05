@@ -30,9 +30,13 @@ The section SHALL show the redacted PipeBoard screenshot with alt `PipeBoard sho
 ### Requirement: Mascots
 The section SHALL show hexbot thinking (alt `A small orange pixel robot, thinking`, caption `hard at work`) beside the prose and hexbot done (alt `A small orange pixel robot, hopping happily`, caption `merged`). Under reduced motion each SHALL show its first frame without animating.
 
-#### Scenario: Mascots and reduced motion
-- **WHEN** the section is shown, and again with `prefers-reduced-motion: reduce`
-- **THEN** both mascots have their accessible names; with reduced motion neither has a running animation
+#### Scenario: Mascots animate
+- **WHEN** the section is shown without reduced motion
+- **THEN** both mascots have their accessible names, and each has a running animation (`element.getAnimations()`)
+
+#### Scenario: Mascots under reduced motion
+- **WHEN** the section is shown with `prefers-reduced-motion: reduce`
+- **THEN** neither mascot has a running animation
 
 ### Requirement: Agentic AI layout
 At ≥ 721px the flow SHALL be horizontal. At ≤ 720px it SHALL be a vertical list, and the section SHALL not scroll horizontally down to 320px.

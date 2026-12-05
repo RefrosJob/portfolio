@@ -2,15 +2,19 @@
 
 ## Context
 
-SITE-015 makes the browser suite and Lighthouse permanent gates; SITE-016 adds the deploy gated by `SITE_LIVE`. The user does the branch switch (Architecture/README.md) and owns the launch. This task gives them a safe, checkable procedure.
+SITE-015 and SITE-018 make the page checks and Lighthouse permanent gates; SITE-016 adds the deploy gated by `SITE_LIVE`. GitHub Pages uses `build_type: workflow`; the live old site is the 2024-03-21 deployment from the `gh-pages` branch, which still exists. The `github-pages` environment allows deployments from `main` and `gh-pages`. The old site's workflow files on `legacy` have no `.yml` extension, and its last deploy isn't a re-runnable Actions run, so neither can restore it.
+
+How `main` gets the new history is still open with the user (spec review F2 of SPEC-SITE-1, inbox 2026-12-06 00:51): a branch switch with `main` as the integration branch (this batch's reading, from the user's spec-pane answer), or `dev` as the base with one release PR `dev → main` merged by the secretary once SITE and RESUME are done. The checklist's first step covers both. Who flips `SITE_LIVE` doesn't change: it's a repository setting, so it's the user's. If the user wants the release fully automatic, they can set `SITE_LIVE=true` ahead of the release merge, and the merge then deploys by itself.
 
 ## Decisions
 
-- **`scripts/launch-check.ts`** runs the steps in sequence through `npm run` (build, test:e2e, test:lighthouse), then inspects `dist/`. It parses `dist/index.html` for local `href`/`src` values and checks each file exists.
-- **Live project:** `playwright.config.ts` gets a `live` project with `baseURL` `https://refrosjob.github.io/portfolio/` and `testDir: tests/live`. The other projects exclude `tests/live`. `test:live` is `playwright test --project live`.
-- **Rollback:** set `SITE_LIVE=false` (stops further deploys). To restore the old page, dispatch a Pages deploy of the `legacy` branch's build or re-run the last good deploy run. The checklist spells out both.
-- **Not automated:** the variable, the deploy and the Post Inspector. They need the user's account and touch the live URL.
+- **`scripts/launch-check.ts`** runs `npm run build`, `npm run test:e2e`, `npm run test:lighthouse` and the private-assets guard in sequence, then calls `findMissingFiles(distDir)` from `scripts/launch-files.ts`. That module parses `dist/index.html` for `href`/`src`/`content` values, keeps local URLs (no scheme, no `mailto:`, not `#…`), strips the `/portfolio/` base and query strings, and returns those not present in `dist/`.
+- **Unit test** `tests/unit/launch-check.test.ts` runs `findMissingFiles` on fixtures in `tests/unit/fixtures/launch-dist/` (a complete one and one missing `resume.pdf`).
+- **Live project:** `playwright.config.ts` adds a `live` project (`baseURL` `https://refrosjob.github.io/portfolio/`, `testDir: tests/live`) only when `process.env.PW_LIVE === '1'`, and then sets no `webServer`. `test:live` is `PW_LIVE=1 playwright test --project live`. `test:e2e` stays as SITE-001 made it.
+- **Rollback** through the Pages source, the only path that restores the old site in this repo. The `gh api` form is given for a quick rollback from the terminal.
+- **Not automated:** the variable, the deploy, the Pages source and the Post Inspector. They need the user's account and touch the live URL.
 
 ## Risks / Trade-offs
 
-- [The live check runs against a CDN that caches for a few minutes] → the checklist says to wait for the deploy run to finish and retry `test:live` once after 5 minutes before treating a failure as real.
+- [The live check runs against a CDN that caches for a few minutes] → the checklist says to wait for the deploy run to finish and retry `test:live` once after 5 minutes.
+- [Switching Pages back to the branch source rebuilds `gh-pages` with Jekyll] → the old site was served that way in 2024; the checklist says to wait for the Pages build and check the URL.

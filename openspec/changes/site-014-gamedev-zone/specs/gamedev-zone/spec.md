@@ -30,6 +30,10 @@ The zone SHALL show the header `05 // Gamedev` with the title "Games, built with
 ### Requirement: Mascot and motion
 The sleeping hexbot SHALL animate (breathing, drifting Zs) unless reduced motion is preferred, in which case it SHALL show its first frame.
 
+#### Scenario: Mascot animates
+- **WHEN** the section is shown without reduced motion
+- **THEN** the sleeping mascot has a running animation (`element.getAnimations()`)
+
 #### Scenario: Reduced motion
 - **WHEN** the section is shown with `prefers-reduced-motion: reduce`
 - **THEN** the mascot and the bands have no running animation
