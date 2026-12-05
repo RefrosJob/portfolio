@@ -1,32 +1,54 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+# Project context: constraints an agent cannot infer from the code.
+context: |
+  The repo builds Robert Efros's public portfolio, a single static page served
+  by GitHub Pages at https://refrosjob.github.io/portfolio/ from `main` of
+  RefrosJob/portfolio (the URL LinkedIn already links to). Work lands on `dev`
+  through pull requests; `main` only receives the finished site (deploy task).
+  Stack: Vite with vanilla TypeScript, no UI framework; plain HTML and CSS;
+  JavaScript only for the phone menu and the landing's pointer position.
+  The canonical spec lives in the Obsidian vault at
+  /mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/ (hub: Spec.md;
+  epics in Epics/, feature docs in Features/, architecture in Architecture/).
+  Design-as-spec: the approved design artifact (Epics/<EPIC>.md `design`,
+  `design_approved_rev`) is the source of truth for anything visible; the
+  design system "Efros Portfolio v1 (Hex)" provides every token and `hx-*`
+  component class. Nothing visible is invented in a change: a missing element
+  goes to the design role first.
+  The page is public: no phone, birth date, gender, HouseholdManager code or
+  repo links, pipeline configs or plan-usage figures, and no third-party
+  requests (fonts are self-hosted; no analytics, no CDN).
+  Work is delivered by an agentic pipeline: one OpenSpec change is one task,
+  implemented by one agent on one branch and reviewed before a pull request to
+  dev. The pipeline protocol is ~/.config/herdr-core/pipeline/PROTOCOL.md.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+# Per-artifact rules.
+rules:
+  proposal:
+    - "Name the change <prefix>-<nnn>-<slug> after its task ID (SITE-002 becomes site-002-<slug>)."
+    - "End with a '## Pipeline' section listing: Task ID, Epic (vault link), Design (`<EPIC> rev N, <frame / reference item>`, or 'Not applicable — <reason>'), Design docs (vault links), Depends on (task IDs or none), Size (S or M; split anything larger), Test suites."
+    - "State explicitly what is out of scope and which other task owns it."
+    - "One task is one increment of one feature that one agent can implement and test in one sitting."
+  specs:
+    - "Every requirement has at least one scenario concrete enough to become an automated test."
+    - "Quote visible copy exactly as the approved design has it; cite the design frame it comes from."
+    - "Cover reduced motion, keyboard use and the 720px breakpoint wherever the requirement touches visible UI."
+  design:
+    - "Name the files and modules the change creates or adjusts, and the interfaces between them."
+    - "Name the design-system components (hx-* classes) and tokens a frontend change uses; never introduce a one-off colour, size or duration."
+  tasks:
+    - "Tasks are the implementer's checklist: small, ordered, each with a clear done signal."
+    - "Include the test work as explicit tasks (Vitest for scripts and build checks, Playwright with axe for the page), naming the scenarios each test covers."
+    - "End with a task to run the repo gates: npm run check, npm test, npm run build and npm run test:e2e."
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+# Per-operation guidance.
+operations:
+  apply:
+    guidance:
+      - "Stay inside the change's scope; report adjacent problems instead of fixing them."
+      - "Do not tick a task until its tests pass."
+      - "Copy visible text from the approved design frames; do not paraphrase it."
+  archive:
+    guidance:
+      - "Archive only after the review verdict is PASS, on the task branch, as its last commit."
