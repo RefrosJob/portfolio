@@ -175,7 +175,8 @@ test('Backdrop click and scroll lock', async ({ page }) => {
   // Outside the panel: top-left corner of the dimmed overlay.
   await page.mouse.click(8, 8);
   await expect(dialog(page)).not.toHaveAttribute('open');
-  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe('');
+  // The dialog's close event (which restores the scroll) is dispatched on a later task.
+  await expect.poll(() => page.evaluate(() => document.documentElement.style.overflow)).toBe('');
 });
 
 test('Phone menu returns focus to the menu button', async ({ page }) => {
