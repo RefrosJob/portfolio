@@ -36,10 +36,10 @@ Scripts:
 | `npm run build` | Production build to `dist/` (asset URLs under `/portfolio/`) |
 | `npm run preview` | Serves `dist/` at `http://localhost:4173/portfolio/` |
 | `npm run check` | Gate: Biome lint and format check, then the TypeScript type check (`tsc --noEmit`) |
-| `npm test` | Gate: Vitest unit tests (`tests/unit/`) |
+| `npm test` | Gate: Vitest unit tests (`tests/unit/`, including checks on the CI workflow) |
 | `npm run test:e2e` | Gate: builds, serves the build and runs the Playwright tests (`tests/e2e/`) at desktop 1440×900 and phone 390×844, each with an axe scan that fails on serious or critical findings |
 
 `npm run build` is a gate too. CI (`.github/workflows/ci.yml`) runs `check`,
-`test` and `test:e2e` (which builds) on pull requests to `dev` and `main` and
-on pushes to `dev`; changes that touch only Markdown, `openspec/`, `.claude/`
-or `.agents/` skip it.
+`test` and `test:e2e` (which builds) on pull requests to `main` (and `dev`
+while it exists) and on pushes to `main`; changes that touch only Markdown,
+`openspec/`, `.claude/` or `.agents/` skip it. CI never deploys.

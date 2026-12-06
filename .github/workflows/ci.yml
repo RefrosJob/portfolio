@@ -2,14 +2,14 @@ name: CI
 
 on:
   pull_request:
-    branches: [dev, main]
+    branches: [main, dev]
     paths-ignore:
       - 'openspec/**'
       - '**/*.md'
       - '.claude/**'
       - '.agents/**'
   push:
-    branches: [dev]
+    branches: [main]
     paths-ignore:
       - 'openspec/**'
       - '**/*.md'
@@ -21,7 +21,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Superseded PR runs are cancelled; every push to main runs to the end.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   gates:
