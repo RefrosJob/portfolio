@@ -7,7 +7,7 @@
 ## What Changes
 
 - Add `@types/node` as an exact-pinned dev dependency (24.x, matching the Node 24 engine).
-- Split the type check into two configs. `tsconfig.json` covers `src` only: browser code, no Node types. A new `tsconfig.node.json` covers `scripts`, `tests` and `*.config.ts` with Node types. `npm run check` runs both.
+- Split the type check into two configs. `tsconfig.json` covers `src` and `resume` (the print page from RESUME-001): browser code, no Node types. A new `tsconfig.node.json` covers `scripts`, `tests` and `*.config.ts` with Node types. `npm run check` runs both.
 - Fix any type errors the new check finds in existing scripts, without changing what they do.
 - Unit tests pin the two configs' coverage and prove that a Node global in page code fails the compiler.
 

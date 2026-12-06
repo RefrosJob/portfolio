@@ -3,12 +3,13 @@
 ## ADDED Requirements
 
 ### Requirement: Type check covers the build scripts
-`npm run check` SHALL type-check every TypeScript file in the repo outside `node_modules` and the build output: the page code in `src`, the build scripts in `scripts`, the tests and the root `*.config.ts` files. The page code SHALL be checked without Node's type definitions, so that a use of a Node global or module in `src` fails the check. The scripts, tests and configs SHALL be checked with them, and with `.ts` import specifiers allowed, because the scripts run directly under Node.
+`npm run check` SHALL type-check every TypeScript file in the repo outside `node_modules` and the build output: the page code in `src` and `resume` (the print page's browser code from RESUME-001), the build scripts in `scripts`, the tests and the root `*.config.ts` files. The page code SHALL be checked without Node's type definitions, so that a use of a Node global or module in `src` or `resume` fails the check. The scripts, tests and configs SHALL be checked with them, and with `.ts` import specifiers allowed, because the scripts run directly under Node.
 
 #### Scenario: Config coverage
 - **WHEN** the unit test reads `tsconfig.json` and `tsconfig.node.json`
-- **THEN** `tsconfig.json` includes `src` and nothing else, its `types` does not contain `node`, and it does not set `allowImportingTsExtensions`
+- **THEN** `tsconfig.json` includes `src` and `resume` and nothing else, its `types` does not contain `node`, and it does not set `allowImportingTsExtensions`
 - **AND** `tsconfig.node.json` includes `scripts`, `tests` and `*.config.ts`, its `types` contains `node` and `vite/client`, and it sets `allowImportingTsExtensions` to `true`
+- **AND** apart from `types` and `allowImportingTsExtensions`, the two configs' `compilerOptions` are equal
 - **AND** the `check` script in `package.json` runs `tsc --noEmit` once for each of the two configs
 
 #### Scenario: Browser config rejects a Node global

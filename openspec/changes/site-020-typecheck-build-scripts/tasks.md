@@ -3,7 +3,7 @@
 ## 1. Configs
 
 - [ ] 1.1 Add `@types/node` (exact 24.x pin) as a dev dependency; `npm ci` succeeds from the updated lockfile
-- [ ] 1.2 Narrow `tsconfig.json` to `src` (remove any `node` entry from its `types`), add `tsconfig.node.json` as in design.md (with `allowImportingTsExtensions`), and change the `check` script to run both
+- [ ] 1.2 Narrow `tsconfig.json` to `src` and `resume` (remove any `node` entry from its `types`), add `tsconfig.node.json` as in design.md (with `allowImportingTsExtensions`), and change the `check` script to run both
 - [ ] 1.3 Run `npm run check`; fix any type errors in `scripts/` with type-only changes (list each in the implementation report); "Clean repo passes"
 - [ ] 1.4 Update the `AGENTS.md` gate and `scripts/` lines
 
