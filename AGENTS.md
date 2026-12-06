@@ -58,6 +58,7 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
   390×844, against the production build at `http://localhost:4173/portfolio/`).
 - WSL2 mirrored networking: use `localhost`, never `127.0.0.1`, for readiness
   checks.
+- Parallel browser-test runs on one machine: give each a distinct `PW_PORT`.
 
 ## Layout
 
