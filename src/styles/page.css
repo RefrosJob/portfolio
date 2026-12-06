@@ -43,3 +43,10 @@ body {
     line-height: 48px;
   }
 }
+
+/* Phone menu: the DS gives .hx-sheet display:flex, which beats the UA [hidden]
+   rule, and SVG ignores [hidden]; keep both hidden while the attribute is set. */
+.hx-sheet[hidden],
+.hx-menu-btn svg[hidden] {
+  display: none;
+}

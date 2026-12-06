@@ -49,6 +49,25 @@
         <li><a href="#gamedev">Gamedev</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button
+        type="button"
+        class="hx-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="menu-sheet"
+      >
+        <svg data-menu-icon="open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        <svg data-menu-icon="close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" hidden><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+      <div class="hx-sheet" id="menu-sheet" hidden>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#agentic-ai">Agentic AI</a>
+        <a href="#gamedev">Gamedev</a>
+        <a href="#contact">Contact</a>
+        <a class="hx-btn" href="mailto:refrosjob@gmail.com">Email me</a>
+      </div>
     </nav>
     <main>
       <section class="s-landing" id="top" aria-labelledby="landing-name">
@@ -56,7 +75,7 @@
           <h1 class="s-landing__name" id="landing-name">Robert Efros</h1>
         </div>
       </section>
-      <section class="hx-section" id="about" aria-labelledby="about-title">
+      <section class="hx-section" id="about" tabindex="-1" aria-labelledby="about-title">
         <div class="hx-container">
           <div class="hx-section-header">
             <span class="hx-label">01 // About</span>
@@ -64,7 +83,7 @@
           </div>
         </div>
       </section>
-      <section class="hx-section" id="experience" aria-labelledby="exp-title">
+      <section class="hx-section" id="experience" tabindex="-1" aria-labelledby="exp-title">
         <div class="hx-container">
           <div class="hx-section-header">
             <span class="hx-label">02 // Experience</span>
@@ -72,7 +91,7 @@
           </div>
         </div>
       </section>
-      <section class="hx-section" id="projects" aria-labelledby="proj-title">
+      <section class="hx-section" id="projects" tabindex="-1" aria-labelledby="proj-title">
         <div class="hx-container">
           <div class="hx-section-header">
             <span class="hx-label">03 // Projects</span>
@@ -80,7 +99,7 @@
           </div>
         </div>
       </section>
-      <section class="hx-section" id="agentic-ai" aria-labelledby="ai-title">
+      <section class="hx-section" id="agentic-ai" tabindex="-1" aria-labelledby="ai-title">
         <div class="hx-container">
           <div class="hx-section-header">
             <span class="hx-label">04 // Agentic AI</span>
@@ -88,7 +107,7 @@
           </div>
         </div>
       </section>
-      <section class="hx-section" id="gamedev" aria-labelledby="gd-title">
+      <section class="hx-section" id="gamedev" tabindex="-1" aria-labelledby="gd-title">
         <div class="hx-container">
           <div class="hx-section-header">
             <span class="hx-label">05 // Gamedev</span>
@@ -96,7 +115,7 @@
           </div>
         </div>
       </section>
-      <section class="hx-section" id="contact" aria-labelledby="contact-title">
+      <section class="hx-section" id="contact" tabindex="-1" aria-labelledby="contact-title">
         <div class="hx-container">
           <div class="hx-section-header">
             <span class="hx-label">06 // Contact</span>
