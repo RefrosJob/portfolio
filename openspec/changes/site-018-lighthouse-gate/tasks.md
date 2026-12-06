@@ -7,7 +7,7 @@
 ## 2. Runner and wiring
 
 - [ ] 2.1 Add `lighthouse` and `chrome-launcher` (exact-pinned), `scripts/lighthouse.ts` and the `test:lighthouse` script; verify "Gate on the real build" and, with a dummy server on the port, "Busy port fails" locally (the four medians in the implementation report), fixing what falls short within the design
-- [ ] 2.2 Add the CI step and the AGENTS.md gate line for "Wired in"; verify the step runs on the task's pull request
+- [ ] 2.2 Add the CI step and the AGENTS.md gate line for "Wired in"; extend `tests/unit/ci-workflow.test.ts` to assert the step runs `npm run test:lighthouse` on `pull_request` after `npm run test:e2e`; verify it passes (the step going green on the pull request is checked by the secretary before merge)
 
 ## 3. Gates
 
