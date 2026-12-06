@@ -185,6 +185,16 @@ test('Tab order and focus ring', async ({ page }) => {
   }
 });
 
+test('Dark colour scheme', async ({ page }) => {
+  // Q-039: classic scrollbars and the gutter render dark, also under the email dialog.
+  await page.goto('');
+  const scheme = () => page.evaluate(() => getComputedStyle(document.documentElement).colorScheme);
+  expect(await scheme()).toBe('dark');
+  await page.locator('#top a[data-email-trigger]').first().click();
+  await expect(page.locator('dialog#mail-dialog')).toHaveAttribute('open', '');
+  expect(await scheme()).toBe('dark');
+});
+
 test('No horizontal scroll', async ({ page }) => {
   test.skip(test.info().project.name !== 'desktop', 'widths are set explicitly; once is enough');
   await page.goto('');

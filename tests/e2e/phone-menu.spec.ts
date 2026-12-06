@@ -166,6 +166,29 @@ test.describe('on phones', () => {
     }
   });
 
+  test('No focus ring around the section a menu link focuses', async ({ page }) => {
+    await page.goto('');
+    await menuButton(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(sheet(page)).toBeVisible();
+    const index = SECTIONS.findIndex((s) => s.id === 'gamedev');
+    for (let i = 0; i <= index; i++) await page.keyboard.press('Tab');
+    await expect(page.locator(':focus')).toHaveText('Gamedev');
+    await page.keyboard.press('Enter');
+    await expect(sheet(page)).toBeHidden();
+    await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe('gamedev');
+    const focused = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement;
+      return {
+        focusVisible: el.matches(':focus-visible'),
+        outline: getComputedStyle(el).outlineStyle,
+      };
+    });
+    // Chromium matches :focus-visible here; the page rule removes the DS ring.
+    expect(focused.focusVisible).toBe(true);
+    expect(focused.outline).toBe('none');
+  });
+
   test('Accessibility scan with the menu open', async ({ page }) => {
     await page.goto('');
     await openMenu(page);

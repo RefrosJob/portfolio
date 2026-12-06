@@ -423,6 +423,13 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* Dark UA scheme on the root too (Q-039, page-shell.md "Colour scheme"), so
+   classic scrollbars and the reserved gutter render dark, also under the
+   email dialog's overlay. The DS declares it on .hx-root only. */
+:root {
+  color-scheme: dark;
+}
+
 /* Footer: the design's inline styles on the Contact frame. */
 .s-footer {
   margin-top: var(--space-24);
@@ -575,4 +582,17 @@ html {
   .hx-root .hx-menu-btn {
     display: none;
   }
+
+  /* Contact's Copy button is script-only too (page-shell.md:43, no dead
+     control); the address stays a working mailto link. */
+  .hx-root #contact-copy > .hx-btn {
+    display: none;
+  }
+}
+
+/* Sections take focus from the menu and from fragment navigation
+   (tabindex="-1"); no frame draws a ring around a whole section, so only
+   links and buttons keep the DS focus ring. */
+.hx-root main > section[tabindex="-1"]:focus-visible {
+  outline: none;
 }

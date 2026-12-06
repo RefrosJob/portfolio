@@ -38,10 +38,18 @@ Scripts:
 | `npm run check` | Gate: Biome lint and format check, then the TypeScript type checks (`tsc --noEmit` on `tsconfig.json` and `tsconfig.node.json`) |
 | `npm test` | Gate: Vitest unit tests (`tests/unit/`, including checks on the CI workflow) |
 | `npm run test:e2e` | Gate: builds, serves the build and runs the Playwright tests (`tests/e2e/`) at desktop 1440×900 and phone 390×844, each with an axe scan that fails on serious or critical findings |
+| `npm run test:lighthouse` | Gate: builds, serves `dist/` and runs mobile Lighthouse three times, failing when a median is below the bar (Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90); CI runs it on pull requests |
+| `npm run resume:pdf` | Prints the résumé print page (`resume/`) to `public/resume.pdf`; run it after changing a résumé fact (a `data-cv` element) or the print page, and commit the PDF |
+| `npm run preview:resume` | Serves the built résumé print page (from `npm run build`) for a look in the browser |
+| `npm run launch:check` | Launch readiness, run by hand before `SITE_LIVE` is switched on: builds, runs `test:e2e`, `test:lighthouse` and the private-assets guard, and checks the files `dist/` needs (see `docs/launch.md`) |
+| `npm run test:live` | Checks the live site after a deploy (`PW_LIVE=1`; only then does the `live` Playwright project exist; see `docs/launch.md`) |
+| `npm run ds` | Generates the site's CSS (`src/styles/generated/`) from the vendored design system; runs before `dev` and `build` |
+| `npm run ds:sync` | Re-syncs the vendored design system: `npm run ds:sync -- "<vault>/Design/system/project" [--version <id>]` (see `design-system/SOURCE.md`) |
 
 `npm run build` is a gate too. CI (`.github/workflows/ci.yml`) runs `check`,
 `test` and `test:e2e` (which builds) on pull requests to `main` (and `dev`
-while it exists) and on pushes to `main`; changes that touch only Markdown,
+while it exists) and on pushes to `main`; pull requests also run the
+Lighthouse gate (`test:lighthouse`); changes that touch only Markdown,
 `openspec/`, `.claude/` or `.agents/` skip it. CI never deploys.
 
 ## Deploy
