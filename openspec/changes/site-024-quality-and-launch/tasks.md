@@ -7,15 +7,15 @@
 
 ## 2. Part 1 · No dead menu button without JavaScript (was SITE-021)
 
-- [ ] 2.1 Add the `@media (scripting: none)` rule to `src/styles/page.css` (design.md); verify `npm run check` passes
-- [ ] 2.2 Write `tests/e2e/menu-no-js.spec.ts` for "Phone without JavaScript", "Phone with JavaScript is unchanged", "Deep link without JavaScript" and "Desktop without JavaScript"; verify it passes on both projects. If "Phone without JavaScript" fails because the media feature does not match under Playwright, switch to the design's fallback, record it under Deviations with the failing output, and verify again
-- [ ] 2.3 Verify SITE-006's menu tests still pass unchanged
+- [x] 2.1 Add the `@media (scripting: none)` rule to `src/styles/page.css` (design.md); verify `npm run check` passes
+- [x] 2.2 Write `tests/e2e/menu-no-js.spec.ts` for "Phone without JavaScript", "Phone with JavaScript is unchanged", "Deep link without JavaScript" and "Desktop without JavaScript"; verify it passes on both projects. If "Phone without JavaScript" fails because the media feature does not match under Playwright, switch to the design's fallback, record it under Deviations with the failing output, and verify again
+- [x] 2.3 Verify SITE-006's menu tests still pass unchanged
 
 ## 3. Part 2 · Motion and accessibility pass (was SITE-015)
 
-- [ ] 3.1 Write `tests/e2e/page-quality.spec.ts` for "Every block reveals", "Reveals end visible", "Visible without the animation", "No running animations", "Full-page axe", "Keyboard reach", "Images described" and "No horizontal scroll anywhere"; fix what fails within the design; verify it passes on both projects
-- [ ] 3.2 Add "Targets are large enough"; fix small targets without visible change, starting with the nav brand and the footer "Back to top ↑" (design.md, Known failures); put any that need a visible change in the test's exemption list (comment citing the question) and list them in the implementation report for design; verify it passes on the phone project
-- [ ] 3.3 Add "Privacy scan" and "Approved copy passes" with the spec's patterns; verify both pass, and that a temporary `+372 5555 5555` in the footer makes "Privacy scan" fail (then remove it)
+- [x] 3.1 Write `tests/e2e/page-quality.spec.ts` for "Every block reveals", "Reveals end visible", "Visible without the animation", "No running animations", "Full-page axe", "Keyboard reach", "Images described" and "No horizontal scroll anywhere"; fix what fails within the design; verify it passes on both projects
+- [x] 3.2 Add "Targets are large enough"; fix small targets without visible change, starting with the nav brand and the footer "Back to top ↑" (design.md, Known failures); put any that need a visible change in the test's exemption list (comment citing the question) and list them in the implementation report for design; verify it passes on the phone project
+- [x] 3.3 Add "Privacy scan" and "Approved copy passes" with the spec's patterns; verify both pass, and that a temporary `+372 5555 5555` in the footer makes "Privacy scan" fail (then remove it)
 
 ## 4. Part 3 · Lighthouse gate (was SITE-018)
 
