@@ -2,7 +2,7 @@
 
 ## 1. Part 1 · Print-theme tokens (was RESUME-005)
 
-- [ ] 1.1 Extend `compileTokens` with the theme argument, write `tokens-print.css` from the generator, and add `tests/unit/print-tokens.test.ts` with its golden fixture for "Print tokens match the design", "Same names as the site" and "Site tokens unchanged"; verify it passes
+- [x] 1.1 Extend `compileTokens` with the theme argument, write `tokens-print.css` from the generator, and add `tests/unit/print-tokens.test.ts` with its golden fixture for "Print tokens match the design", "Same names as the site" and "Site tokens unchanged"; verify it passes
 
 ## 2. Part 2 · Résumé print page from the site's content (was RESUME-001)
 

@@ -1,5 +1,7 @@
 // Writes src/styles/generated/tokens.css and hx.css from the vendored design
-// system in design-system/. Run by `npm run ds` (and so before dev and build).
+// system in design-system/, and tokens-print.css (the print theme, loaded only by
+// the résumé print page in resume/). Run by `npm run ds` (and so before dev and
+// build).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,5 +20,9 @@ const bundle = readFileSync(join(source, 'bundle.css'), 'utf8');
 
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'tokens.css'), header('tokens.json') + compileTokens(tokens));
+writeFileSync(
+  join(out, 'tokens-print.css'),
+  header('tokens.json') + compileTokens(tokens, 'print'),
+);
 writeFileSync(join(out, 'hx.css'), header('bundle.css') + extractHxLayer(bundle));
-console.log('design system: wrote src/styles/generated/tokens.css and hx.css');
+console.log('design system: wrote src/styles/generated/tokens.css, tokens-print.css and hx.css');
