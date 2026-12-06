@@ -28,11 +28,11 @@ Under `Or write directly` the section SHALL show the public address as a `mailto
 - **THEN** the Copy button is visible, at least 44px high, and doesn't cause horizontal scroll at 320px wide
 
 ### Requirement: Profile links
-After the address the section SHALL show ghost buttons `LinkedIn` (`https://www.linkedin.com/in/robert-efros-67ab95217`) and `GitHub` (`https://github.com/RefrosJob`), and no Résumé button until the PDF exists.
+After the address the section SHALL show ghost buttons `LinkedIn` (`https://www.linkedin.com/in/robert-efros-67ab95217`), `GitHub` (`https://github.com/RefrosJob`) and `Résumé (PDF)` (`resume.pdf`).
 
 #### Scenario: Profile links
 - **WHEN** the links after the address are read
-- **THEN** they are exactly LinkedIn and GitHub with those hrefs, and nothing in the section links to `resume.pdf`
+- **THEN** they are exactly LinkedIn, GitHub and Résumé (PDF), in that order, with those hrefs
 
 #### Scenario: Accessibility of Contact
 - **WHEN** an axe scan runs on Contact at both viewports
