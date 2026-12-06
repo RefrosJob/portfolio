@@ -8,11 +8,15 @@
   },
   "scripts": {
     "dev": "vite",
+    "predev": "npm run ds",
     "build": "vite build",
+    "prebuild": "npm run ds",
     "preview": "vite preview --port 4173 --strictPort",
     "check": "biome check . && tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "ds": "node scripts/design-system/generate.ts",
+    "ds:sync": "node scripts/sync-design-system.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
