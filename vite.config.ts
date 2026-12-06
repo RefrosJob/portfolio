@@ -1,13 +1,11 @@
 import { defineConfig } from 'vite';
-import preact from '@preact/preset-vite';
+import { previewPort } from './scripts/preview-port.ts';
 
-// https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [preact()],
-    base: '/portfolio/',
-    css: {
-        modules: {
-            localsConvention: 'camelCase',
-        },
-    },
+  base: '/portfolio/',
+  build: {
+    outDir: 'dist',
+  },
+  // PW_PORT (default 4173); strictPort fails on a busy port instead of moving.
+  preview: { port: previewPort(), strictPort: true },
 });

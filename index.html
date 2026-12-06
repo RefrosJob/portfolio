@@ -1,13 +1,264 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Robert Efros · Full-stack engineer</title>
+    <meta
+      name="description"
+      content="I turn detailed designs into fast, polished interfaces and build the services behind them, and I'm always open to new stacks and new kinds of products. Five years on betting products for US clients at Coolbet; most recently, org-structure tools at Yester."
+    />
+    <link rel="canonical" href="https://refrosjob.github.io/portfolio/" data-cv="site" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Robert Efros" />
+    <meta property="og:title" content="Robert Efros · Full-stack engineer" />
+    <meta
+      property="og:description"
+      content="I turn detailed designs into fast, polished interfaces and build the services behind them, and I'm always open to new stacks and new kinds of products. Five years on betting products for US clients at Coolbet; most recently, org-structure tools at Yester."
+    />
+    <meta property="og:url" content="https://refrosjob.github.io/portfolio/" />
+    <meta property="og:image" content="https://refrosjob.github.io/portfolio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Robert Efros · Full-stack engineer, frontend-leaning · specialising in React, TypeScript and Node"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Robert Efros · Full-stack engineer" />
+    <meta
+      name="twitter:description"
+      content="I turn detailed designs into fast, polished interfaces and build the services behind them, and I'm always open to new stacks and new kinds of products. Five years on betting products for US clients at Coolbet; most recently, org-structure tools at Yester."
+    />
+    <meta name="twitter:image" content="https://refrosjob.github.io/portfolio/og-image.png" />
+    <script type="module" src="/src/main.ts"></script>
   </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body class="hx-root">
+    <nav class="hx-nav" aria-label="Sections">
+      <a class="hx-nav__brand" href="#top"><span class="hx-nav__mark"></span>robert.efros</a>
+      <ul class="hx-nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#agentic-ai">Agentic AI</a></li>
+        <li><a href="#gamedev">Gamedev</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button
+        type="button"
+        class="hx-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="menu-sheet"
+      >
+        <svg data-menu-icon="open" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
+        <svg data-menu-icon="close" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" hidden><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+      <div class="hx-sheet" id="menu-sheet" hidden>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#agentic-ai">Agentic AI</a>
+        <a href="#gamedev">Gamedev</a>
+        <a href="#contact">Contact</a>
+        <a class="hx-btn" href="mailto:refrosjob@gmail.com" data-email-trigger>Email me</a>
+      </div>
+    </nav>
+    <main>
+      <section class="s-landing" id="top" aria-labelledby="landing-name" style="--mx: 70%; --my: 30%">
+        <div class="hx-field hx-field--drift" aria-hidden="true"><div class="hx-field__glow"></div></div>
+        <div class="hx-container">
+          <div class="s-landing__grid">
+            <div class="s-landing__main hx-stagger">
+              <span class="hx-status hx-label" style="--i:0"><span class="hx-status__dot"></span><strong>Open to work</strong>&nbsp;· full-time &amp; contracts · Tallinn</span>
+              <h1 class="s-landing__name" id="landing-name" style="--i:1">Robert Efros</h1>
+              <p class="s-landing__role" style="--i:2"><span data-cv="role.1">Full-stack engineer, frontend-leaning</span><br /><span data-cv="role.2">specialising in React, TypeScript and Node</span></p>
+              <p class="s-landing__lede" style="--i:3"><span data-cv="profile.lede">I turn detailed designs into fast, polished interfaces and build the services behind them, and I'm always open to new stacks and new kinds of products.</span> <strong>Five years</strong> on betting products for US clients at Coolbet; most recently, org-structure tools at Yester.</p>
+              <div class="s-actions" style="--i:4">
+                <a class="hx-btn" href="mailto:refrosjob@gmail.com" data-email-trigger>Email me</a>
+                <a class="hx-btn hx-btn--ghost" href="resume.pdf">Résumé (PDF)</a>
+                <a class="hx-btn hx-btn--ghost" href="https://www.linkedin.com/in/robert-efros-67ab95217">LinkedIn</a>
+                <a class="hx-btn hx-btn--ghost" href="https://github.com/RefrosJob">GitHub</a>
+              </div>
+              <div class="hx-chips" role="list" style="--i:5" aria-label="Stack: core, then currently learning">
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>TypeScript</span>
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>React</span>
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>Vue</span>
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>Node.js</span>
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>PostgreSQL</span>
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>HTML / CSS</span>
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>Python</span>
+                <span class="hx-chip" role="listitem"><span class="hx-chip__hex"></span>C# / .NET</span>
+                <span class="hx-chip hx-chip--learning" role="listitem"><span class="hx-chip__hex"></span>Java</span>
+                <span class="hx-chip hx-chip--learning" role="listitem"><span class="hx-chip__hex"></span>Go</span>
+                <span class="hx-chip hx-chip--learning" role="listitem"><span class="hx-chip__hex"></span>Rust</span>
+              </div>
+            </div>
+            <div class="s-landing__aside">
+              <div class="hx-portrait"><img src="/src/assets/portrait-2026-hex.jpg" alt="Robert Efros" width="560" height="646" decoding="async" /></div>
+            </div>
+          </div>
+          <div class="s-facts hx-stagger">
+            <div class="hx-fact" style="--i:0"><div class="hx-fact__value">5 <em>yrs</em></div><div class="hx-fact__label">Full-stack at Coolbet: retail betting products for US clients</div></div>
+            <div class="hx-fact" style="--i:1"><div class="hx-fact__value">2 <em>wks</em></div><div class="hx-fact__label">From joining Yester to code in production, in Vue, a framework new to me</div></div>
+            <div class="hx-fact" style="--i:2"><div class="hx-fact__value">8 <em>roles</em></div><div class="hx-fact__label">In my agentic delivery pipeline, from design to browser tests</div></div>
+            <div class="hx-fact" style="--i:3"><div class="hx-fact__value">3 <em>langs</em></div><div class="hx-fact__label" data-cv="languages">Russian C2 · English C1 · Estonian B2</div></div>
+          </div>
+        </div>
+      </section>
+      <section class="hx-section" id="about" tabindex="-1" aria-labelledby="about-title">
+        <div class="hx-container hx-reveal">
+          <div class="hx-section-header">
+            <span class="hx-label">01 // About</span>
+            <h2 id="about-title">Interfaces first, with the whole stack behind them</h2>
+          </div>
+          <div class="s-two">
+            <div class="s-prose">
+              <p>I'm a full-stack engineer in Tallinn who leans towards the frontend. My favourite part of the job is turning a detailed design into a screen that feels fast and obvious, and I'm just as comfortable in the service or the SQL behind it. React, TypeScript and Node are my specialty, not my limit: I'm always open to learning new stacks and new kinds of products.</p>
+              <p>At Coolbet I spent five years on retail betting products for US clients: a B2B suite with deep hardware integration, the systems to deploy and manage it, and features taken from service design to the last pixel. At Yester the frontend was Vue, new to me: I learned it on the job, built the Positions and Structure modules in it and led a restructuring of the frontend.</p>
+              <p class="s-muted">Lately I build with AI agents: a pipeline where agents design, specify, build, review and test each change, and I make the calls.</p>
+            </div>
+            <div class="s-stack">
+              <blockquote class="hx-quote"><p>“<span data-cv="reference.quote">Robert is a strong systems thinker with excellent debugging instincts.</span> He is reliable, collaborative and not afraid to challenge a specification when he believes something can be done better. He contributes ideas well beyond his immediate tasks, and his work made the whole team more effective.”</p><footer class="hx-label"><cite data-cv="reference.name">Martin Bullman</cite> · <span data-cv="reference.role">CTO, Yester</span></footer></blockquote>
+              <div class="s-meta"><span class="hx-label s-meta__title">Languages</span><ul class="hx-tags"><li class="hx-tag">Russian · C2</li><li class="hx-tag">English · C1</li><li class="hx-tag">Estonian · B2</li></ul></div>
+              <div class="s-meta"><span class="hx-label s-meta__title">Currently learning</span><ul class="hx-tags"><li class="hx-tag">Go</li><li class="hx-tag">Java</li><li class="hx-tag">Rust</li></ul></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="hx-section" id="experience" tabindex="-1" aria-labelledby="exp-title">
+        <div class="hx-container hx-reveal">
+          <div class="hx-section-header">
+            <span class="hx-label">02 // Experience</span>
+            <h2 id="exp-title">Where I've built things</h2>
+          </div>
+          <ol class="hx-timeline s-timeline">
+            <li class="hx-entry"><span class="hx-entry__node"></span><div class="hx-entry__meta hx-label"><span data-cv="job.yester.dates">Aug 2026 → Dec 2026</span> · <span data-cv="job.yester.place">Tallinn</span></div><h3 data-cv="job.yester.title">Full-Stack Engineer</h3><div class="hx-entry__org" data-cv="job.yester.company">Yester</div><p class="s-entry-note">The work shifted to the frontend, in Vue, with some backend in Java.</p><ul><li data-cv="job.yester.bullet.1">Built the Positions module: a position catalogue with direct and matrix manager relationships.</li><li data-cv="job.yester.bullet.2">Built the Structure module: an interactive org-structure builder, from detailed designs.</li><li data-cv="job.yester.bullet.3">Learned Vue on the job and had code running in production within my first two weeks.</li><li data-cv="job.yester.bullet.4">Proposed, planned and led a large restructuring of the frontend.</li><li data-cv="job.yester.bullet.5">Played a significant role in honing and designing Yester’s agentic AI workflow.</li><li>Upgraded the Node and npm toolchain, fixed dependency vulnerabilities, and restored and extended the unit test suite.</li></ul><ul class="hx-tags s-entry-tags" data-cv="job.yester.tags"><li class="hx-tag">Vue</li><li class="hx-tag">TypeScript</li><li class="hx-tag">Node.js</li><li class="hx-tag">Java</li></ul></li>
+            <li class="hx-entry hx-entry--past"><span class="hx-entry__node"></span><div class="hx-entry__meta hx-label"><span data-cv="job.coolbet.dates">Aug 2021 → Aug 2026</span> · <span data-cv="job.coolbet.place">Tallinn</span></div><h3 data-cv="job.coolbet.title">Full-Stack Engineer</h3><div class="hx-entry__org" data-cv="job.coolbet.company">Coolbet</div><ul><li>Built a retail B2B product suite for several US clients, with deep hardware integration.</li><li>Built the custom systems to deploy and manage it.</li><li data-cv="job.coolbet.bullet.us">Took US-market betting features from service design to the frontend.</li><li data-cv="job.coolbet.bullet.apps">Worked on customer-facing sports-betting apps.</li><li>Wrote documentation used across teams, took third-line duty with clients, and improved our tooling and process.</li></ul><ul class="hx-tags s-entry-tags" data-cv="job.coolbet.tags"><li class="hx-tag">TypeScript</li><li class="hx-tag">Node.js</li><li class="hx-tag">React</li><li class="hx-tag">PostgreSQL</li><li class="hx-tag">HTML / CSS</li></ul></li>
+          </ol>
+          <h3 class="s-sub hx-label">Education</h3>
+          <ol class="hx-timeline s-timeline">
+            <li class="hx-entry hx-entry--past"><span class="hx-entry__node"></span><div class="hx-entry__meta hx-label"><span data-cv="edu.tartu.years">2019 → 2021</span> · Tartu</div><h3><span data-cv="edu.tartu.name">Computer Science</span>, <span data-cv="edu.tartu.detail">Development of Information Systems</span></h3><div class="hx-entry__org"><span data-cv="edu.tartu.school">University of Tartu</span>, Institute of Computer Science</div></li>
+            <li class="hx-entry hx-entry--past"><span class="hx-entry__node"></span><div class="hx-entry__meta hx-label"><span data-cv="edu.tthk.years">2015 → 2018</span> · Tallinn</div><h3><span data-cv="edu.tthk.name">Information Systems Development</span> (Software Engineering)</h3><div class="hx-entry__org"><span data-cv="edu.tthk.school">Tallinna Tööstushariduskeskus</span> · <span data-cv="edu.tthk.detail">vocational</span></div></li>
+          </ol>
+        </div>
+      </section>
+      <section class="hx-section" id="projects" tabindex="-1" aria-labelledby="proj-title">
+        <div class="hx-container hx-reveal">
+          <div class="hx-section-header">
+            <span class="hx-label">03 // Projects</span>
+            <h2 id="proj-title">Selected work</h2>
+          </div>
+          <div class="s-grid2">
+            <article class="hx-case"><div class="hx-case__kicker hx-label">Yester · 2026 · Frontend</div><h3>An interactive org-structure builder</h3><p>Detailed designs for a drag-and-drop organisation chart, turned into a fast, polished screen, next to a position catalogue that feeds it.</p><ul><li>Positions with direct and matrix managers</li><li>In production within two weeks, in Vue, new to me</li><li>Led the frontend restructuring that followed</li></ul><ul class="hx-tags"><li class="hx-tag">Vue</li><li class="hx-tag">TypeScript</li><li class="hx-tag hx-tag--accent">Case study</li></ul></article>
+            <article class="hx-case"><div class="hx-case__kicker hx-label">Coolbet · 2021 → 2026 · Full-stack</div><h3>A retail betting suite for US clients</h3><p>B2B products for several US clients, wired deep into retail hardware, plus the systems to deploy and manage them.</p><ul><li>US-market features from service design to frontend</li><li>Documentation used across teams</li><li>Third-line duty with clients</li></ul><ul class="hx-tags"><li class="hx-tag">TypeScript</li><li class="hx-tag">Node.js</li><li class="hx-tag">React</li><li class="hx-tag">PostgreSQL</li><li class="hx-tag hx-tag--accent">Case study</li></ul></article>
+            <article class="hx-case s-span">
+              <div class="s-hms">
+                <div class="s-stack s-hms__text"><div class="hx-case__kicker hx-label">Own project · 2026 · Private</div><h3>HouseholdManager suite</h3><p>A local-first suite for running a household: chores, schedules, weekly meal planning and shared finances, synced between the family's devices over the home network. I'm designing and building it with my agentic pipeline.</p><p class="s-placeholder s-hms__note">Private for now: no code or repository yet. Screens are work-in-progress designs with sample data.</p><ul class="hx-tags"><li class="hx-tag">Tauri</li><li class="hx-tag">Vue</li><li class="hx-tag">Java</li><li class="hx-tag">PostgreSQL</li><li class="hx-tag hx-tag--accent">In progress</li></ul></div>
+                <div class="s-peeks">
+                  <figure class="hx-shot"><div class="hx-shot__frame"><img src="/src/assets/hms-chores.png" alt="HouseholdManager chores list on a phone, with overdue, done and open chores" width="440" height="440" loading="lazy" decoding="async" /></div><figcaption class="hx-label">Chores</figcaption></figure>
+                  <figure class="hx-shot"><div class="hx-shot__frame"><img src="/src/assets/hms-meals.png" alt="HouseholdManager weekly meal plan on a phone" width="440" height="529" loading="lazy" decoding="async" /></div><figcaption class="hx-label">Weekly meals</figcaption></figure>
+                  <figure class="hx-shot"><div class="hx-shot__frame"><img src="/src/assets/hms-conflicts.png" alt="HouseholdManager chores list showing two sync conflicts waiting for an admin" width="392" height="414" loading="lazy" decoding="async" /></div><figcaption class="hx-label">Sync conflicts</figcaption></figure>
+                </div>
+              </div>
+            </article>
+          </div>
+          <h3 class="s-sub hx-label">On GitHub</h3>
+          <div class="s-grid2">
+            <article class="hx-case s-repo"><div class="hx-case__kicker hx-label">GitHub · public repo · this site</div><h3>RefrosJob/portfolio</h3><p>This site. Designed, specified, built, reviewed and tested by my agentic pipeline, with every design and merge approved by me.</p><ul class="hx-tags"><li class="hx-tag">Agentic AI</li><li class="hx-tag">Design system</li></ul><a class="hx-btn hx-btn--ghost s-repo__link" href="https://github.com/RefrosJob/portfolio">View on GitHub</a></article>
+            <article class="hx-case s-repo s-repo--soon"><div class="hx-case__kicker hx-label">GitHub · going public soon</div><h3>More on the way</h3><p>The HouseholdManager suite goes public once it is ready. Until then it stays private.</p><ul class="hx-tags"><li class="hx-tag hx-tag--accent">Soon</li></ul></article>
+          </div>
+        </div>
+      </section>
+      <section class="hx-section" id="agentic-ai" tabindex="-1" aria-labelledby="ai-title">
+        <div class="hx-container hx-reveal">
+          <div class="s-agentic__head">
+            <div>
+              <div class="hx-section-header">
+                <span class="hx-label">04 // Agentic AI</span>
+                <h2 id="ai-title">How I build with agents</h2>
+              </div>
+              <div class="s-prose s-prose--narrow">
+                <p>I run my own projects through a delivery pipeline of AI agents, built on Claude Code. Each agent has one job: one designs with me, one writes the specs, one builds each task, two review it independently, one reconciles their findings, and one tests the result in a browser. A secretary agent keeps the board moving.</p>
+                <p class="s-muted">I stay in charge: I approve every design, answer the product questions and merge every change myself. This page went through the same pipeline.</p>
+              </div>
+            </div>
+            <div class="s-agentic__bot"><span class="hx-mascot hx-mascot--thinking" role="img" aria-label="A small orange pixel robot, thinking"></span><span class="hx-label">hard at work</span></div>
+          </div>
+          <div class="s-flow-wrap">
+            <ol class="hx-flow" style="--steps:6"><li class="hx-flow__step hx-flow__step--gate"><span class="hx-flow__node"><span>01</span></span><span class="hx-flow__name">Design</span><span class="hx-flow__what">I approve every design</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>02</span></span><span class="hx-flow__name">Spec</span><span class="hx-flow__what">Specs and tasks</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>03</span></span><span class="hx-flow__name">Build</span><span class="hx-flow__what">One agent per task</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>04</span></span><span class="hx-flow__name">Review</span><span class="hx-flow__what">Two models, reconciled</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>05</span></span><span class="hx-flow__name">E2E</span><span class="hx-flow__what">Tests in a browser</span></li><li class="hx-flow__step hx-flow__step--gate"><span class="hx-flow__node"><span>06</span></span><span class="hx-flow__name">Merge</span><span class="hx-flow__what">I merge, nobody else</span></li></ol>
+            <p class="s-flow-cap hx-label"><span>8 agent roles · design → spec → secretary → build → 2 reviews → reconcile → E2E</span><span>white = a decision I make</span></p>
+          </div>
+          <div class="s-shot-row">
+            <figure class="hx-shot"><div class="hx-shot__frame"><img src="/src/assets/pipeboard-epics-redacted.png" alt="PipeBoard showing this project's three epics: BASELINE in design review, RESUME and SITE in design" width="912" height="590" loading="lazy" decoding="async" /></div><figcaption class="hx-label">PipeBoard, the pipeline's dashboard: this very project · usage figures removed</figcaption></figure>
+            <div class="s-stack">
+              <div class="s-private"><span class="hx-label s-private__title">What stays private</span><p>Configs, prompts and code stay private. This shows how the work flows, not how it's wired.</p></div>
+              <div class="s-agentic__bot s-agentic__bot--start"><span class="hx-mascot hx-mascot--done" role="img" aria-label="A small orange pixel robot, hopping happily" style="--s:96px"></span><span class="hx-label">merged</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="s-gamedev" id="gamedev" tabindex="-1" aria-labelledby="gd-title">
+        <div class="hx-px-band" aria-hidden="true"></div>
+        <div class="hx-zone-godot s-gamedev__body">
+          <div class="hx-container hx-reveal">
+            <div class="s-gamedev__head">
+              <div>
+                <div class="hx-section-header">
+                  <span class="hx-label">05 // Gamedev</span>
+                  <h2 id="gd-title">Games, built with agents</h2>
+                </div>
+                <div class="s-prose s-prose--narrow">
+                  <p>I've started several projects in Godot to explore what AI agents can do for game development itself: Rust with an Entity Component System (ECS) architecture, building gameplay systems and tools, and testing game logic.</p>
+                  <p class="s-muted">No AI-generated art or assets. The experiment is the development itself.</p>
+                </div>
+                <div class="hx-chips s-gamedev__chips"><span class="hx-chip"><span class="hx-chip__hex"></span>Godot</span><span class="hx-chip"><span class="hx-chip__hex"></span>Rust</span><span class="hx-chip"><span class="hx-chip__hex"></span>ECS</span><span class="hx-chip"><span class="hx-chip__hex"></span>Agentic AI</span></div>
+              </div>
+              <div class="s-gamedev__bot"><span class="hx-mascot hx-mascot--sleep" role="img" aria-label="A small blue pixel robot, asleep"></span><span class="hx-label">asleep until launch</span></div>
+            </div>
+            <h3 class="s-sub hx-label">Projects · coming soon</h3>
+            <div class="hx-levels"><div class="hx-px-panel hx-px-panel--accent hx-level"><span class="hx-level__no">LVL 01</span><svg class="hx-level__lock" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v3H2zM7 2h1v3H7zM1 5h8v4H1z"/><path class="s-level__keyhole" d="M4 6h2v2H4z"/></svg><span class="hx-level__title">Coming soon</span><span class="hx-level__hint">A Godot project, in development</span><span class="hx-level__bar" aria-hidden="true"></span></div><div class="hx-px-panel hx-level"><span class="hx-level__no">LVL 02</span><svg class="hx-level__lock" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v3H2zM7 2h1v3H7zM1 5h8v4H1z"/><path class="s-level__keyhole" d="M4 6h2v2H4z"/></svg><span class="hx-level__title">Coming soon</span><span class="hx-level__hint">A Godot project, in development</span><span class="hx-level__bar" aria-hidden="true"></span></div><div class="hx-px-panel hx-level"><span class="hx-level__no">LVL 03</span><svg class="hx-level__lock" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v3H2zM7 2h1v3H7zM1 5h8v4H1z"/><path class="s-level__keyhole" d="M4 6h2v2H4z"/></svg><span class="hx-level__title">Coming soon</span><span class="hx-level__hint">A Godot project, in development</span><span class="hx-level__bar" aria-hidden="true"></span></div></div>
+          </div>
+        </div>
+        <div class="hx-px-band hx-px-band--out" aria-hidden="true"></div>
+      </section>
+      <section class="hx-section" id="contact" tabindex="-1" aria-labelledby="contact-title">
+        <div class="hx-container hx-reveal">
+          <div class="hx-section-header">
+            <span class="hx-label">06 // Contact</span>
+            <h2 id="contact-title">Let's build something</h2>
+          </div>
+          <div class="s-grid2">
+            <article class="hx-case"><div class="hx-case__kicker hx-label">Hire me</div><h3>A full-time role</h3><p>Frontend or full-stack, in React, TypeScript and Node or a stack that's new to me. <span data-cv="based">Based in Tallinn; open to hybrid or remote.</span></p><div class="s-offer-cta"><a class="hx-btn" href="mailto:refrosjob@gmail.com?subject=Full-time%20role" data-email-trigger data-email-subject="Full-time role">Email about a role</a></div></article>
+            <article class="hx-case"><div class="hx-case__kicker hx-label">Contract</div><h3>A project or a contract</h3><p>Frontend builds from your designs, full-stack features, backend services, and toolchain or test-suite clean-ups, in React, TypeScript and Node or the stack you already run. Short or ongoing.</p><div class="s-offer-cta"><a class="hx-btn hx-btn--ghost" href="mailto:refrosjob@gmail.com?subject=Contract%20work" data-email-trigger data-email-subject="Contract work">Email about a project</a></div></article>
+          </div>
+          <div class="s-stack s-direct">
+            <span class="hx-label s-direct__label">Or write directly</span>
+            <div class="hx-copy hx-copy--inline" id="contact-copy"><a class="hx-copy__value s-contact__email" href="mailto:refrosjob@gmail.com" data-email-trigger data-cv="email">refrosjob@gmail.com</a><button type="button" class="hx-btn hx-btn--ghost">Copy</button><p class="hx-copy__status" role="status"></p></div>
+            <div class="s-actions"><a class="hx-btn hx-btn--ghost" href="https://www.linkedin.com/in/robert-efros-67ab95217" data-cv="linkedin">LinkedIn</a><a class="hx-btn hx-btn--ghost" href="https://github.com/RefrosJob" data-cv="github">GitHub</a><a class="hx-btn hx-btn--ghost" href="resume.pdf">Résumé (PDF)</a></div>
+          </div>
+          <footer class="hx-footer s-footer">
+            <span class="hx-label">Robert Efros · Tallinn · 2026</span>
+            <a class="hx-label s-footer__top" href="#top">Back to top ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <dialog class="s-mail" id="mail-dialog" aria-modal="true" aria-labelledby="mail-title">
+      <div class="hx-modal">
+        <div class="hx-modal__panel">
+          <span class="hx-modal__mark" aria-hidden="true"></span>
+          <h2 class="hx-modal__title" id="mail-title">Nothing happened? Write to this email instead!</h2>
+          <p class="hx-modal__text">The button tries to open your mail app. If it didn't, copy the address and write from wherever you read email.<span data-mail-subject></span></p>
+          <div class="hx-copy"><span class="hx-copy__value">refrosjob@gmail.com</span><button type="button" class="hx-btn hx-btn--ghost">Copy</button><p class="hx-copy__status" role="status"></p></div>
+          <div class="hx-modal__actions"><button type="button" class="hx-btn hx-btn--ghost" data-mail-close>Close</button></div>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>

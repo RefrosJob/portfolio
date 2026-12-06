@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+    paths-ignore:
+      - 'openspec/**'
+      - '**/*.md'
+      - '.claude/**'
+      - '.agents/**'
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'openspec/**'
+      - '**/*.md'
+      - '.claude/**'
+      - '.agents/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Superseded PR runs are cancelled; every push to main runs to the end.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  gates:
+    name: Gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint, format and type check
+        run: npm run check
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build and browser tests
+        run: npm run test:e2e
+
+      # `npm test` ran before the build, where this file skips; run it on dist/.
+      - name: Built font files
+        run: npx vitest run tests/unit/fonts-build.test.ts
+
+      # Mobile Lighthouse, median of 3 runs, against the bar in
+      # scripts/lighthouse-score.ts. Pull requests only: a push to main already
+      # passed it on its pull request.
+      - name: Lighthouse gate
+        if: github.event_name == 'pull_request'
+        run: npm run test:lighthouse
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

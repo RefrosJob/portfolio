@@ -1,34 +1,46 @@
 {
-    "name": "portfolio-efros",
-    "homepage": "https://refrosjob.github.io/portfolio/",
-    "private": true,
-    "version": "0.0.0",
-    "type": "module",
-    "scripts": {
-        "predeploy": "npm run build",
-        "deploy": "gh-pages -d dist",
-        "dev": "bunx --bun vite",
-        "build": "tsc && bunx --bun vite build",
-        "preview": "vite preview"
-    },
-    "dependencies": {
-        "@fontsource/outfit": "^5.0.8",
-        "@fontsource/roboto": "^5.0.8",
-        "gh-pages": "^6.1.1",
-        "preact": "^10.19.3"
-    },
-    "devDependencies": {
-        "@preact/preset-vite": "^2.8.1",
-        "@types/bun": "latest",
-        "@typescript-eslint/eslint-plugin": "^7.0.1",
-        "@typescript-eslint/parser": "^7.0.1",
-        "eslint-config-prettier": "^9.1.0",
-        "typescript-eslint": "^7.0.0",
-        "prettier": "^3.2.5",
-        "eslint": "^8.56.0",
-        "sass": "^1.70.0",
-        "typescript": "^5.3.3",
-        "vite": "^5.1.0"
-    },
-    "module": "index.ts"
+  "name": "portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "predev": "npm run ds",
+    "build": "vite build && vite build -c vite.resume.config.ts",
+    "prebuild": "npm run ds",
+    "preview": "vite preview --bypass-lock",
+    "preview:resume": "vite preview -c vite.resume.config.ts --bypass-lock",
+    "check": "biome check . && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run --passWithNoTests",
+    "test:e2e": "playwright test",
+    "test:lighthouse": "node scripts/lighthouse.ts",
+    "test:live": "PW_LIVE=1 playwright test --project live",
+    "resume:pdf": "node scripts/resume/pdf.ts",
+    "resume:apply": "node scripts/resume/pdf.ts --apply",
+    "launch:check": "node scripts/launch-check.ts",
+    "ds": "node scripts/design-system/generate.ts",
+    "ds:sync": "node scripts/sync-design-system.ts"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/pixelify-sans": "5.3.0",
+    "@fontsource/space-grotesk": "5.3.0",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "chrome-launcher": "1.2.3",
+    "jsdom": "31.0.1",
+    "lighthouse": "13.7.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
 }

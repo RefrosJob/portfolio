@@ -1,9 +1,0 @@
-[
-    {
-        "title": "Portfolio",
-        "imageSrc": "projects/portfolio.png",
-        "description": "This here portfolio. Was made for showcasing some of my abilities as well as practicing my CSS and Preact skills.",
-        "skills": ["PReact", "SCSS", "Node"],
-        "source": "https://github.com/RefrosJob/refrosjob.github.io"
-    }
-]
