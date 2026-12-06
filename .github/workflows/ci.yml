@@ -55,6 +55,13 @@ jobs:
       - name: Built font files
         run: npx vitest run tests/unit/fonts-build.test.ts
 
+      # Mobile Lighthouse, median of 3 runs, against the bar in
+      # scripts/lighthouse-score.ts. Pull requests only: a push to main already
+      # passed it on its pull request.
+      - name: Lighthouse gate
+        if: github.event_name == 'pull_request'
+        run: npm run test:lighthouse
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4
