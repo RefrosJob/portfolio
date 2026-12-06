@@ -26,7 +26,7 @@ SITE-006 (PR #14) shows `button.hx-menu-btn` at ≤ 720px through the DS rule in
 
 ### Context
 
-Sections arrive from SITE-007 to SITE-014 (now SITE-023, part 7), each with its own tests. SITE-004 supplies the page head (meta description, icons). The DS's reveal lives entirely inside `@supports (animation-timeline: view()) { .hx-reveal { … } }` (bundle.css), so a browser without scroll-driven animations gets no reveal rule at all; the DS reduced-motion block stops animations and transitions.
+Sections arrive from SITE-007 and SITE-023 (parts 1–7), each with its own tests. SITE-004 supplies the page head (meta description, icons). The DS's reveal lives entirely inside `@supports (animation-timeline: view()) { .hx-reveal { … } }` (bundle.css), so a browser without scroll-driven animations gets no reveal rule at all; the DS reduced-motion block stops animations and transitions.
 
 ### Decisions
 

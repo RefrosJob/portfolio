@@ -23,7 +23,7 @@ With every section built, the whole page must meet the motion budget (R10) and t
 
 ### Part 3 · Lighthouse gate (was SITE-018)
 
-The user set the bar for the finished page: mobile Lighthouse at least Performance 90, Accessibility 95, Best Practices 95 and SEO 90 (Q-028, Acceptance 9). This task makes that a gate that runs locally and on every pull request, so later work can't quietly lower the scores. It was split from SITE-015 (part 2 of this change) to keep both tasks one sitting each.
+The user set the bar for the finished page: mobile Lighthouse at least Performance 90, Accessibility 95, Best Practices 95 and SEO 90 (Q-028, Acceptance 9). This task makes that a gate that runs locally and on every pull request, so later work can't quietly lower the scores.
 
 ### Part 4 · Launch (was SITE-017)
 
@@ -138,7 +138,7 @@ Out of scope:
   - Part 3: [[Epics/SITE]] (Acceptance 9), Q-028
   - Part 4: [[Epics/SITE]] (R12, R14; Acceptance 10, 11, 12), [[Architecture/README]] (branch switch)
 - Depends on: SITE-004, SITE-006, SITE-022, SITE-023
-- Size: M
+- Size: L (one implementer run with a context relay between parts)
 - Split: Needs every section (SITE-023) for its page-wide checks and SITE-022's preview-port helper and deploy workflow, so it comes last in SITE.
 - Test suites:
   - Part 1: Playwright `tests/e2e/menu-no-js.spec.ts` (phone project, plus one desktop check)

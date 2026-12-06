@@ -6,11 +6,12 @@
 
 ## 2. Part 2 · Résumé print page from the site's content (was RESUME-001)
 
-- [ ] 2.1 Build `resume/index.html` from the *Main* frame with `data-cv` slots, `resume/resume.css`, `resume/main.ts` and `vite.resume.config.ts`; extend the `build` script and `.gitignore`; add the `RESUME_PORT` preview and the second Playwright `webServer`; verify `npm run build` writes `build/resume/index.html` and the preview serves it styled
+- [ ] 2.1 Build `resume/index.html` from the *Main* frame with `data-cv` slots, `resume/resume.css`, `resume/main.ts` and `vite.resume.config.ts`; extend the `build` script and `.gitignore`; add `resumePort()` to `scripts/preview-port.ts` with `tests/unit/preview-port.test.ts` cases for "Default résumé port", "Résumé port follows PW_PORT", "Chosen résumé port" and "Invalid résumé port", then the résumé preview and the second Playwright `webServer` on that port; verify `npm run build` writes `build/resume/index.html` and the preview serves it styled
 - [ ] 2.2 Implement `scripts/resume/site-facts.ts` (`extractFacts`) and `fill-slots.ts`, and add `tests/unit/site-facts.test.ts` for "Facts extracted" and "Missing or duplicate key fails"; verify it passes
 - [ ] 2.3 Add the `data-cv` attributes to `index.html` per the key table (wrapping spans where needed); verify "Site unchanged to the eye" (the full e2e suite passes)
 - [ ] 2.4 Add `tests/unit/resume-single-source.test.ts` for "No duplicated sentences"; verify it passes after a build
 - [ ] 2.5 Write `tests/e2e/fixtures/copy/resume-main.ts` and `tests/e2e/resume-page.spec.ts` (opens the print page from its `http://localhost` preview) for "Copy matches the design", "Print theme and fonts", "Fits the sheet", "Same skills" and "No duplicated sentences"; verify it passes; compare with the *Main* frame (screenshot in the implementation report)
+- [ ] 2.6 Verify "Two runs at once with the résumé preview" by hand: `PW_PORT=4174 npm run test:e2e` and `PW_PORT=4175 npm run test:e2e` at the same time both pass (both outputs in the implementation report)
 
 ## 3. Part 3 · Public résumé PDF (was RESUME-002)
 
