@@ -1,2 +1,2 @@
-// Entry point. Styles and the page scripts are added by later tasks.
-export {};
+// Entry point. The page scripts are added by later tasks.
+import './styles/index.css';

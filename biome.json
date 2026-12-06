@@ -18,7 +18,8 @@
       "!node_modules",
       "!playwright-report",
       "!test-results",
-      "!src/styles/generated"
+      "!src/styles/generated",
+      "!design-system"
     ]
   },
   "formatter": {
