@@ -44,6 +44,12 @@ export function initMenu(
 
   const onSheetClick = (event: MouseEvent) => {
     const link = (event.target as Element | null)?.closest?.('a');
+    // An email link (SITE-023): the sheet closes before the email dialog opens;
+    // the mailto goes ahead and the dialog returns focus to the menu button.
+    if (link?.hasAttribute('data-email-trigger')) {
+      setOpen(false);
+      return;
+    }
     const href = link?.getAttribute('href');
     if (!href?.startsWith('#')) return;
     setOpen(false);

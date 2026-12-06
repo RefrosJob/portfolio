@@ -226,6 +226,73 @@ body {
   background: transparent;
 }
 
+/* Contact */
+.s-offer-cta {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* The frame's inline styles on the "Or write directly" stack and its label. */
+.s-direct {
+  margin-top: var(--space-12);
+}
+
+.s-stack.s-direct {
+  gap: var(--space-4);
+}
+
+.s-direct__label {
+  color: var(--ink-faint);
+}
+
+.s-contact__email {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 30px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.hx-root a.s-contact__email {
+  color: var(--ink);
+}
+
+.hx-copy--inline .s-contact__email {
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.hx-root a.s-contact__email:hover {
+  color: var(--accent);
+}
+
+/* Email fallback dialog: a native <dialog> in the top layer that only carries
+   the DS modal. The UA dialog box and ::backdrop are cleared; the DS .hx-modal
+   inside draws the dimmed overlay and the panel. */
+dialog.s-mail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+}
+
+dialog.s-mail::backdrop {
+  background: transparent;
+}
+
+/* Keep the page from shifting when the dialog locks scrolling. */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Footer: the design's inline styles on the Contact frame. */
 .s-footer {
   margin-top: var(--space-24);
@@ -300,6 +367,11 @@ body {
 
   .s-peeks {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s-contact__email,
+  .hx-copy--inline .s-contact__email {
+    font-size: 17px;
   }
 
   .s-prose p {
