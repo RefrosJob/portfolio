@@ -1,0 +1,45 @@
+/* Page-level rules of the single page (from the design's site.css), tokens only.
+   Section tasks add the s-* rules they use. */
+
+body {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Landing: #top sits under the in-flow sticky nav, so a 64px margin scrolls it to 0. */
+.s-landing {
+  scroll-margin-top: 64px;
+}
+
+.s-landing__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Footer: the design's inline styles on the Contact frame. */
+.s-footer {
+  margin-top: var(--space-24);
+}
+
+.hx-root a.s-footer__top {
+  color: var(--ink-faint);
+  text-decoration: none;
+}
+
+@media (max-width: 720px) {
+  /* DS display-xl: 44px/48px under 720px. */
+  .s-landing__name {
+    font-size: 44px;
+    line-height: 48px;
+  }
+}
