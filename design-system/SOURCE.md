@@ -7,7 +7,7 @@ here: change the design system, then re-sync.
 |---|---|
 | Source | `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/Design/system/project` |
 | Files | `tokens.json` ← `tokens.json`; `bundle.css` ← `components/bundle.css` (byte-for-byte) |
-| DS artifact version | `1796510238-a6be` |
+| DS artifact version | `1796581620-1619` |
 | Synced | 2026-12-06 |
 
 Re-sync: `npm run ds:sync -- "<vault>/Design/system/project" [--version <id>]`.

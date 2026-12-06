@@ -54,6 +54,13 @@ test.describe('without JavaScript', () => {
     ).toBe('auto');
   });
 
+  test('Contact Copy hidden without JavaScript', async ({ page }) => {
+    // Script-only like the menu button (page-shell.md:43); the address stays a mailto link.
+    await page.goto('');
+    await expect(page.locator('#contact-copy button')).toBeHidden();
+    await expect(page.locator('#contact-copy a[href^="mailto:"]')).toBeVisible();
+  });
+
   test('Desktop without JavaScript', async ({ page }) => {
     test.skip(isPhone(), 'scenario is at 1440×900');
     await page.goto('');
@@ -64,6 +71,11 @@ test.describe('without JavaScript', () => {
       await expect(links.getByText(s.nav, { exact: true })).toBeVisible();
     }
   });
+});
+
+test('Contact Copy shown with JavaScript', async ({ page }) => {
+  await page.goto('');
+  await expect(page.locator('#contact-copy button')).toBeVisible();
 });
 
 test('Phone with JavaScript is unchanged', async ({ page }) => {

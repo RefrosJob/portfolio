@@ -121,10 +121,15 @@ test('Résumé opens the PDF', async ({ page, request }) => {
 
 test('Chips in order with the learning style', async ({ page }) => {
   await page.goto('');
-  const list = landing(page).getByLabel(LANDING_COPY.chipsLabel, { exact: true });
+  // A real list with that accessible name, not a label on a role-less div.
+  const list = landing(page).getByRole('list', { name: LANDING_COPY.chipsLabel, exact: true });
   await expect(list).toHaveCount(1);
   await expect(list).toHaveClass('hx-chips');
-  const chips = await list.locator('.hx-chip').evaluateAll((els) =>
+  const items = list.getByRole('listitem');
+  await expect(items).toHaveCount(
+    LANDING_COPY.coreChips.length + LANDING_COPY.learningChips.length,
+  );
+  const chips = await items.evaluateAll((els) =>
     els.map((el) => ({
       text: (el.textContent ?? '').trim(),
       learning: el.classList.contains('hx-chip--learning'),

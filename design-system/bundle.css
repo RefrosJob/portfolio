@@ -123,6 +123,8 @@
    Accent: neon amber. Glowing elements use glow-near + glow-far (drop-shadow on a parent, because clip-path cuts filters).
    ========================================================================== */
 .hx-root { background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 26px; -webkit-font-smoothing: antialiased; }
+.hx-root { color-scheme: dark; }
+[data-theme="print"] .hx-root, .hx-root[data-theme="print"] { color-scheme: light; }
 [data-theme="print"] .hx-root, .hx-root[data-theme="print"] { --glow-near: 0 0 0 transparent; --glow-far: 0 0 0 transparent; --glow-hover: 0 0 0 transparent; }
 .hx-glow { filter: drop-shadow(var(--glow-near)) drop-shadow(var(--glow-far)); }
 .hx-glow-text { text-shadow: var(--glow-near), var(--glow-far); }
