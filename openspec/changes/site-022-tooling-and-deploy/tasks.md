@@ -12,8 +12,8 @@
 
 ## 2. Part 2 · Configurable preview port for browser tests (was SITE-019)
 
-- [ ] 2.1 Implement `scripts/preview-port.ts` and `tests/unit/preview-port.test.ts` for "Default port", "Chosen port" and "Invalid port"; verify it passes
-- [ ] 2.2 Use the helper in `vite.config.ts` and `playwright.config.ts`, drop the fixed port from the `preview` script, and add the AGENTS.md line; verify "Two runs at once" by hand (both outputs in the implementation report)
+- [x] 2.1 Implement `scripts/preview-port.ts` and `tests/unit/preview-port.test.ts` for "Default port", "Chosen port" and "Invalid port"; verify it passes
+- [x] 2.2 Use the helper in `vite.config.ts` and `playwright.config.ts`, drop the fixed port from the `preview` script, and add the AGENTS.md line; verify "Two runs at once" by hand (both outputs in the implementation report)
 
 ## 3. Part 3 · Gated GitHub Pages deploy from main (was SITE-016)
 

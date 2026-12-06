@@ -34,7 +34,7 @@ Scripts:
 |---|---|
 | `npm run dev` | Vite dev server with hot reload |
 | `npm run build` | Production build to `dist/` (asset URLs under `/portfolio/`) |
-| `npm run preview` | Serves `dist/` at `http://localhost:4173/portfolio/` |
+| `npm run preview` | Serves `dist/` at `http://localhost:4173/portfolio/` (another port with `PW_PORT`, which `test:e2e` also follows; give parallel runs distinct ports) |
 | `npm run check` | Gate: Biome lint and format check, then the TypeScript type check (`tsc --noEmit`) |
 | `npm test` | Gate: Vitest unit tests (`tests/unit/`, including checks on the CI workflow) |
 | `npm run test:e2e` | Gate: builds, serves the build and runs the Playwright tests (`tests/e2e/`) at desktop 1440×900 and phone 390×844, each with an axe scan that fails on serious or critical findings |

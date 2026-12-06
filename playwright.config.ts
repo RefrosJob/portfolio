@@ -1,8 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
+import { previewBaseUrl } from './scripts/preview-port.ts';
 
 // The browser tests always run against the production build served by
-// `vite preview`, so base-path and asset bugs show up here.
-const baseURL = 'http://localhost:4173/portfolio/';
+// `vite preview`, so base-path and asset bugs show up here. Its port is
+// `PW_PORT` (default 4173), so parallel runs on one machine don't collide.
+const baseURL = previewBaseUrl();
 
 export default defineConfig({
   testDir: 'tests/e2e',
