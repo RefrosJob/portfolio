@@ -34,11 +34,12 @@ The portrait SHALL be the hex-clipped photo with the alt text `Robert Efros`, se
 - **THEN** the portrait image has alt `Robert Efros`, `width` and `height` attributes, and has finished loading with a natural width above 0
 
 ### Requirement: Responsive landing
-At ≥ 721px the text and the portrait SHALL sit side by side and the fact tiles SHALL form one row of four. At ≤ 720px everything SHALL be one column, with the portrait after the CTAs and the tiles in a 2×2 grid.
+At ≥ 721px the text and the portrait SHALL sit side by side and the fact tiles SHALL form one row of four. At ≤ 720px everything SHALL be one column, with the portrait first (168px wide, start-aligned, above the status pill; design `site.css`, Q-038) and the tiles in a 2×2 grid. The portrait SHALL stay after the text column in the DOM, as in the Landing frame; only its visual position moves.
 
 #### Scenario: Desktop and phone layouts
 - **WHEN** the landing is shown at 1440×900 and at 390×844
-- **THEN** at 1440 the portrait's left edge is right of the lede's right edge and the four tiles share one top position; at 390 the portrait's top is below the last CTA's bottom and the tiles have two distinct top positions
+- **THEN** at 1440 the portrait's left edge is right of the lede's right edge and the four tiles share one top position; at 390 the portrait's bottom is above the status pill's top, its left edge lines up with the status pill's left edge, it is 168px wide, and the tiles have two distinct top positions
+- **AND** at both sizes the portrait's `.s-landing__aside` comes after `.s-landing__main` in the DOM
 
 #### Scenario: Name size per breakpoint
 - **WHEN** the landing is shown at 1440×900 and at 390×844

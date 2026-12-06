@@ -6,7 +6,7 @@ The landing is the first screen a recruiter sees: who Robert is, what he builds,
 
 ## What Changes
 
-- The landing's content inside `section#top`, two columns at ≥ 721px (text left, portrait right) and one column below (portrait after the CTAs):
+- The landing's content inside `section#top`, two columns at ≥ 721px (text left, portrait right) and one column below (portrait first, above the status pill; Q-038):
   - status pill
   - the existing `h1`
   - two-line role
