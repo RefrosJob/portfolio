@@ -16,7 +16,7 @@
 
 ## 3. CI and docs
 
-- [ ] 3.1 Add `.github/workflows/ci.yml` (triggers, paths-ignore, steps and permissions as in design.md; no deploy job); add `yaml` (exact-pinned) and `tests/unit/ci-workflow.test.ts` for "Push to main runs the gates" and "CI never deploys"; verify it passes, and with `actionlint` if available
+- [x] 3.1 Add `.github/workflows/ci.yml` (triggers, paths-ignore, steps and permissions as in design.md; no deploy job); add `yaml` (exact-pinned) and `tests/unit/ci-workflow.test.ts` for "Push to main runs the gates" and "CI never deploys"; verify it passes, and with `actionlint` if available
 - [x] 3.2 Add a "Development" section to `README.md`: Node 24 via nvm, `npm ci`, the six scripts and what each gate checks; verify the commands in it run as written
 
 ## 4. Gates
