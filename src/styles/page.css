@@ -5,7 +5,11 @@ body {
   margin: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Smooth only with scripting: without it Chromium smooth-scrolls a deep link
+   (#gamedev) at load towards a target measured with the fallback fonts, and the
+   running scroll keeps that target after the web fonts swap in and the page above
+   shrinks. An instant jump is corrected by scroll anchoring instead. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   html {
     scroll-behavior: smooth;
   }
