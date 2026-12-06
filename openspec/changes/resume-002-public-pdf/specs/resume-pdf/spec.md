@@ -6,7 +6,7 @@ The public résumé PDF: one A4 page of real, selectable text with working links
 ## ADDED Requirements
 
 ### Requirement: One A4 page
-`npm run resume:pdf` SHALL print the public print page to `public/resume.pdf` as exactly one A4 page, and SHALL fail, writing nothing, if the content overflows the sheet or the PDF has more than one page.
+`npm run resume:pdf` SHALL print the public print page to `public/resume.pdf` as exactly one A4 page, and SHALL fail, writing nothing, if the content overflows the sheet, the PDF has more than one page, or its text contains a phone-like number.
 
 #### Scenario: Page size and count
 - **WHEN** the committed `public/resume.pdf` is read
@@ -15,6 +15,10 @@ The public résumé PDF: one A4 page of real, selectable text with working links
 #### Scenario: Overflow fails the build
 - **WHEN** `resume:pdf` runs on a print page with extra paragraphs added in a test (the `RESUME_TEST_OVERFLOW=1` hook appends them)
 - **THEN** it exits non-zero with a message that the résumé is longer than one page, and `public/resume.pdf` is unchanged
+
+#### Scenario: Phone refuses the write
+- **WHEN** `noPhone` runs on a PDF text sample containing `+000 1234 5678` (built at run time)
+- **THEN** it fails, so `resume:pdf` would exit non-zero without writing
 
 ### Requirement: Text PDF for ATS
 The PDF SHALL contain selectable text in reading order with all fonts embedded, link annotations to the email, LinkedIn, GitHub and the site, title "Robert Efros · Résumé" and author "Robert Efros".
