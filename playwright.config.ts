@@ -3,7 +3,8 @@ import { previewBaseUrl } from './scripts/preview-port.ts';
 
 // The browser tests always run against the production build served by
 // `vite preview`, so base-path and asset bugs show up here. Its port is
-// `PW_PORT` (default 4173), so parallel runs on one machine don't collide.
+// `PW_PORT` (default 4173). Parallel runs need separate worktrees (they share
+// dist/ and Vite's build lock) and a distinct `PW_PORT` each; see AGENTS.md.
 const baseURL = previewBaseUrl();
 
 export default defineConfig({
