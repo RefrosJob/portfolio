@@ -281,24 +281,6 @@ body {
   align-items: start;
 }
 
-.s-private {
-  padding: var(--space-6);
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-md);
-}
-
-/* The frame's inline colour on the card's title. */
-.s-private__title {
-  color: var(--ink);
-}
-
-.s-private p {
-  margin: var(--space-2) 0 0;
-  font-size: 14px;
-  line-height: 22px;
-  color: var(--ink-muted);
-}
-
 /* Gamedev (inside .hx-zone-godot) */
 .s-gamedev {
   position: relative;
