@@ -52,7 +52,8 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
 - Node 24 via nvm (`source ~/.nvm/nvm.sh && nvm use`; it isn't on the default
   PATH), npm with a committed lockfile, exact-pinned dev dependencies.
 - Gates, all must pass before a task is reported done:
-  `npm run check` (Biome + `tsc --noEmit`) · `npm test` (Vitest) ·
+  `npm run check` (Biome + `tsc` on `tsconfig.json` and `tsconfig.node.json`) ·
+  `npm test` (Vitest) ·
   `npm run build` · `npm run test:e2e` (Playwright, desktop 1440×900 and phone
   390×844, against the production build at `http://localhost:4173/portfolio/`).
 - WSL2 mirrored networking: use `localhost`, never `127.0.0.1`, for readiness
@@ -66,7 +67,8 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
 - `src/styles/`: `index.css` (imports), `fonts.css`, `page.css`,
   `generated/` (tokens.css, hx.css; git-ignored).
 - `design-system/`: vendored DS v1 (`tokens.json`, `bundle.css`, `SOURCE.md`).
-- `scripts/`: build-time Node scripts (design-system generation and sync).
+- `scripts/`: build-time Node scripts (design-system generation and sync),
+  type-checked with Node types.
 - `public/`: files served unhashed (`og-image.png`, later `resume.pdf`).
 - `tests/unit/` (Vitest), `tests/e2e/` (Playwright; `support/` holds the axe
   helper and console-error fixture).
