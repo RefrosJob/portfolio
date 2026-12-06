@@ -1,6 +1,7 @@
 // The port `vite preview` serves the build on, shared with the browser tests'
-// base URL so the two can't disagree. Set `PW_PORT` to run several browser-test
-// runs on one machine at once.
+// base URL so the two can't disagree. Runs in different worktrees on one machine
+// each need a distinct `PW_PORT`; two runs in one worktree never work in
+// parallel (shared dist/ and build lock), see AGENTS.md.
 
 type Env = Record<string, string | undefined>;
 
