@@ -39,15 +39,15 @@
 
 ## 7. Part 6 · Agentic AI section (was SITE-013)
 
-- [ ] 7.1 Copy `pipeboard-epics-redacted.png` into `src/assets/` (verify with `cmp`), build the section body from the frame and port its page rules into `page.css`; verify `npm run build` and `npm run check` pass
-- [ ] 7.2 Write `tests/unit/private-assets.test.ts` for "Unredacted image never ships" (hash computed once from the vault file); verify it passes
-- [ ] 7.3 Write `tests/e2e/fixtures/copy/agentic-ai.ts` and `tests/e2e/agentic-ai.spec.ts` for "Copy matches the design", "Gates are marked", "Screenshot shown", "Mascots animate", "Mascots under reduced motion", "Flow orientation" and "Accessibility of the section"; verify it passes on both projects
+- [x] 7.1 Copy `pipeboard-epics-redacted.png` into `src/assets/` (verify with `cmp`), build the section body from the frame and port its page rules into `page.css`; verify `npm run build` and `npm run check` pass
+- [x] 7.2 Write `tests/unit/private-assets.test.ts` for "Unredacted image never ships" (hash computed once from the vault file); verify it passes
+- [x] 7.3 Write `tests/e2e/fixtures/copy/agentic-ai.ts` and `tests/e2e/agentic-ai.spec.ts` for "Copy matches the design", "Gates are marked", "Screenshot shown", "Mascots animate", "Mascots under reduced motion", "Flow orientation" and "Accessibility of the section"; verify it passes on both projects
 - [ ] 7.4 Compare the section at 1440 and 390px with the frame (screenshots in the implementation report)
 
 ## 8. Part 7 · Gamedev zone (was SITE-014)
 
-- [ ] 8.1 Replace `#gamedev` with the frame's structure and content (keeping id, labels and tabindex), and port the `s-gamedev*` rules into `page.css`; verify `npm run build`, `npm run check` and SITE-005's `in-page-links.spec.ts` pass
-- [ ] 8.2 Write `tests/e2e/fixtures/copy/gamedev.ts` and `tests/e2e/gamedev.spec.ts` for "Godot ground and bands", "Anchor still works", "Copy and pixel title", "Tiles are not links", "Mascot animates", "Reduced motion", "Layout at both widths" and "Accessibility of the zone"; verify it passes on both projects
+- [x] 8.1 Replace `#gamedev` with the frame's structure and content (keeping id, labels and tabindex), and port the `s-gamedev*` rules into `page.css`; verify `npm run build`, `npm run check` and SITE-005's `in-page-links.spec.ts` pass
+- [x] 8.2 Write `tests/e2e/fixtures/copy/gamedev.ts` and `tests/e2e/gamedev.spec.ts` for "Godot ground and bands", "Anchor still works", "Copy and pixel title", "Tiles are not links", "Mascot animates", "Reduced motion", "Layout at both widths" and "Accessibility of the zone"; verify it passes on both projects
 - [ ] 8.3 Compare the section, including both bands, at 1440 and 390px with the frame (screenshots in the implementation report)
 
 ## 9. Gates

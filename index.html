@@ -175,20 +175,56 @@
         </div>
       </section>
       <section class="hx-section" id="agentic-ai" tabindex="-1" aria-labelledby="ai-title">
-        <div class="hx-container">
-          <div class="hx-section-header">
-            <span class="hx-label">04 // Agentic AI</span>
-            <h2 id="ai-title">How I build with agents</h2>
+        <div class="hx-container hx-reveal">
+          <div class="s-agentic__head">
+            <div>
+              <div class="hx-section-header">
+                <span class="hx-label">04 // Agentic AI</span>
+                <h2 id="ai-title">How I build with agents</h2>
+              </div>
+              <div class="s-prose s-prose--narrow">
+                <p>I run my own projects through a delivery pipeline of AI agents, built on Claude Code. Each agent has one job: one designs with me, one writes the specs, one builds each task, two review it independently, one reconciles their findings, and one tests the result in a browser. A secretary agent keeps the board moving.</p>
+                <p class="s-muted">I stay in charge: I approve every design, answer the product questions and merge every change myself. This page went through the same pipeline.</p>
+              </div>
+            </div>
+            <div class="s-agentic__bot"><span class="hx-mascot hx-mascot--thinking" role="img" aria-label="A small orange pixel robot, thinking"></span><span class="hx-label">hard at work</span></div>
+          </div>
+          <div class="s-flow-wrap">
+            <ol class="hx-flow" style="--steps:6"><li class="hx-flow__step hx-flow__step--gate"><span class="hx-flow__node"><span>01</span></span><span class="hx-flow__name">Design</span><span class="hx-flow__what">I approve every design</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>02</span></span><span class="hx-flow__name">Spec</span><span class="hx-flow__what">Specs and tasks</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>03</span></span><span class="hx-flow__name">Build</span><span class="hx-flow__what">One agent per task</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>04</span></span><span class="hx-flow__name">Review</span><span class="hx-flow__what">Two models, reconciled</span></li><li class="hx-flow__step"><span class="hx-flow__node"><span>05</span></span><span class="hx-flow__name">E2E</span><span class="hx-flow__what">Tests in a browser</span></li><li class="hx-flow__step hx-flow__step--gate"><span class="hx-flow__node"><span>06</span></span><span class="hx-flow__name">Merge</span><span class="hx-flow__what">I merge, nobody else</span></li></ol>
+            <p class="s-flow-cap hx-label"><span>8 agent roles · design → spec → secretary → build → 2 reviews → reconcile → E2E</span><span>white = a decision I make</span></p>
+          </div>
+          <div class="s-shot-row">
+            <figure class="hx-shot"><div class="hx-shot__frame"><img src="/src/assets/pipeboard-epics-redacted.png" alt="PipeBoard showing this project's three epics: BASELINE in design review, RESUME and SITE in design" width="912" height="590" loading="lazy" decoding="async" /></div><figcaption class="hx-label">PipeBoard, the pipeline's dashboard: this very project · usage figures removed</figcaption></figure>
+            <div class="s-stack">
+              <div class="s-private"><span class="hx-label s-private__title">What stays private</span><p>Configs, prompts and code stay private. This shows how the work flows, not how it's wired.</p></div>
+              <div class="s-agentic__bot s-agentic__bot--start"><span class="hx-mascot hx-mascot--done" role="img" aria-label="A small orange pixel robot, hopping happily" style="--s:96px"></span><span class="hx-label">merged</span></div>
+            </div>
           </div>
         </div>
       </section>
-      <section class="hx-section" id="gamedev" tabindex="-1" aria-labelledby="gd-title">
-        <div class="hx-container">
-          <div class="hx-section-header">
-            <span class="hx-label">05 // Gamedev</span>
-            <h2 id="gd-title">Games, built with agents</h2>
+      <section class="s-gamedev" id="gamedev" tabindex="-1" aria-labelledby="gd-title">
+        <div class="hx-px-band" aria-hidden="true"></div>
+        <div class="hx-zone-godot s-gamedev__body">
+          <div class="hx-container hx-reveal">
+            <div class="s-gamedev__head">
+              <div>
+                <div class="hx-section-header">
+                  <span class="hx-label">05 // Gamedev</span>
+                  <h2 id="gd-title">Games, built with agents</h2>
+                </div>
+                <div class="s-prose s-prose--narrow">
+                  <p>I've started several projects in Godot to explore what AI agents can do for game development itself: Rust with an Entity Component System (ECS) architecture, building gameplay systems and tools, and testing game logic.</p>
+                  <p class="s-muted">No AI-generated art or assets. The experiment is the development itself.</p>
+                </div>
+                <div class="hx-chips s-gamedev__chips"><span class="hx-chip"><span class="hx-chip__hex"></span>Godot</span><span class="hx-chip"><span class="hx-chip__hex"></span>Rust</span><span class="hx-chip"><span class="hx-chip__hex"></span>ECS</span><span class="hx-chip"><span class="hx-chip__hex"></span>Agentic AI</span></div>
+              </div>
+              <div class="s-gamedev__bot"><span class="hx-mascot hx-mascot--sleep" role="img" aria-label="A small blue pixel robot, asleep"></span><span class="hx-label">asleep until launch</span></div>
+            </div>
+            <h3 class="s-sub hx-label">Projects · coming soon</h3>
+            <div class="hx-levels"><div class="hx-px-panel hx-px-panel--accent hx-level"><span class="hx-level__no">LVL 01</span><svg class="hx-level__lock" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v3H2zM7 2h1v3H7zM1 5h8v4H1z"/><path class="s-level__keyhole" d="M4 6h2v2H4z"/></svg><span class="hx-level__title">Coming soon</span><span class="hx-level__hint">A Godot project, in development</span><span class="hx-level__bar" aria-hidden="true"></span></div><div class="hx-px-panel hx-level"><span class="hx-level__no">LVL 02</span><svg class="hx-level__lock" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v3H2zM7 2h1v3H7zM1 5h8v4H1z"/><path class="s-level__keyhole" d="M4 6h2v2H4z"/></svg><span class="hx-level__title">Coming soon</span><span class="hx-level__hint">A Godot project, in development</span><span class="hx-level__bar" aria-hidden="true"></span></div><div class="hx-px-panel hx-level"><span class="hx-level__no">LVL 03</span><svg class="hx-level__lock" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 1h4v1H3zM2 2h1v3H2zM7 2h1v3H7zM1 5h8v4H1z"/><path class="s-level__keyhole" d="M4 6h2v2H4z"/></svg><span class="hx-level__title">Coming soon</span><span class="hx-level__hint">A Godot project, in development</span><span class="hx-level__bar" aria-hidden="true"></span></div></div>
           </div>
         </div>
+        <div class="hx-px-band hx-px-band--out" aria-hidden="true"></div>
       </section>
       <section class="hx-section" id="contact" tabindex="-1" aria-labelledby="contact-title">
         <div class="hx-container hx-reveal">
