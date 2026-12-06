@@ -22,7 +22,11 @@ On the production build, mobile Lighthouse (median of 3 runs per category) SHALL
 
 #### Scenario: Gate on the real build
 - **WHEN** `npm run test:lighthouse` runs
-- **THEN** it builds and serves the site (or reuses a running preview on the configured port), prints the four medians, and exits 0 only if each meets its threshold
+- **THEN** it builds the site, starts its own preview on the configured port, prints the four medians, and exits 0 only if each meets its threshold
+
+#### Scenario: Busy port fails
+- **WHEN** `npm run test:lighthouse` runs while another server listens on the configured port
+- **THEN** it exits non-zero with a message naming the port, without measuring anything
 
 ### Requirement: Gate in CI and in the gate list
 CI SHALL run the Lighthouse gate on pull requests, and `AGENTS.md` SHALL list `npm run test:lighthouse` among the gates.

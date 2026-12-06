@@ -2,7 +2,7 @@
 
 ## 1. Readiness
 
-- [ ] 1.1 Implement `scripts/launch-files.ts` (`findMissingFiles`) and `tests/unit/launch-check.test.ts` with its two fixtures for "Complete build passes", "Missing file fails" and "External links ignored"; verify it passes
+- [ ] 1.1 Implement `scripts/launch-files.ts` (`findMissingFiles`) and `tests/unit/launch-check.test.ts` with its two fixtures for "Complete build passes", "Missing file fails", "Absolute site URL checked" and "External links ignored"; verify it passes
 - [ ] 1.2 Implement `scripts/launch-check.ts` and the `launch:check` script; verify it runs end to end on the current build (results in the implementation report)
 
 ## 2. Live checks and checklist
@@ -12,4 +12,4 @@
 
 ## 3. Gates
 
-- [ ] 3.1 Run `npm run check`, `npm test`, `npm run build` and `npm run test:e2e`; all pass
+- [ ] 3.1 Run `npm run check`, `npm test`, `npm run build`, `npm run test:e2e` and `npm run test:lighthouse`; all pass

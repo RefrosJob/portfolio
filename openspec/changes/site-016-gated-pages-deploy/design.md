@@ -13,7 +13,7 @@ This batch follows the reading of the user's spec-pane answer (2026-12-06): `mai
 - **Gate with a repository variable** (`SITE_LIVE`), set in the repo settings by the user. Alternative (an `if: false` committed and later removed) rejected: a code change to go live is slower and easier to get wrong.
 - **Build again in the deploy job** (`npm ci`, `npm run build` on Node from `.nvmrc`) rather than passing CI's artifact between workflows: simpler, and the same commit gives the same output.
 - **Steps:** `actions/checkout` (ref from `workflow_run.head_sha`, else the dispatched ref), `actions/setup-node`, `npm ci`, `npm run build`, `actions/configure-pages`, `actions/upload-pages-artifact` (path `dist`), `actions/deploy-pages`.
-- **Test:** `tests/unit/workflows.test.ts` parses both workflows with `yaml` and asserts the spec's scenarios. It checks the `if` expression by required substrings, so formatting may vary.
+- **Test:** `tests/unit/workflows.test.ts` parses both workflows with `yaml` and asserts the spec's scenarios. It compares the `if` expression with the exact string in the spec (whitespace normalised), so an `||` slip can't pass, and evaluates that string over the spec's table of contexts with a tiny evaluator for `==`, `&&`, `||` and parentheses (or `expr-eval`-style hand code; no new dependency needed). It also requires `on.workflow_run.workflows` to contain `ci.yml`'s `name`, so a rename can't silently stop deploys.
 
 ## Risks / Trade-offs
 
