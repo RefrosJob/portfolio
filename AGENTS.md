@@ -64,6 +64,9 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
   two of `npm run build`, `npm run preview`, `test:e2e` or `test:lighthouse` at
   the same time in one worktree. Runs in different worktrees on one machine
   each need a distinct `PW_PORT`.
+- Résumé PDF: after changing a résumé fact on the site (a `data-cv` element) or
+  the print page (`resume/`), run `npm run resume:pdf` and commit
+  `public/resume.pdf`; the e2e test `resume-current` fails while it is stale.
 
 ## Layout
 
