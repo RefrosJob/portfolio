@@ -14,7 +14,7 @@ This change consolidates SITE-020, SITE-019, SITE-016 (PC-004, user request 2026
 
 ### Part 1 · Type-check the build scripts (was SITE-020)
 
-`npm run check` runs `tsc --noEmit` over `src`, `tests` and `*.config.ts` only. The build-time Node scripts in `scripts/` are linted by Biome but never type-checked: `generate.ts` and `sync-design-system.ts` (SITE-002) are outside the check, and the pure modules are checked only because a test imports them (SITE-002 r1 reconciled, F2). More Node scripts are coming: the résumé PDF and privacy guard (RESUME-001 (now RESUME-006, part 2)–003), the privacy scan (SITE-015 (now SITE-024, part 2)), the launch checks (SITE-017 (now SITE-024, part 4)), Lighthouse (SITE-018 (now SITE-024, part 3)) and the preview port (SITE-019 (part 2 of this change)). Without this task their type errors would surface only at run time, and for the privacy guard possibly not at all. Checking them needs Node's type definitions, which the repo does not have yet.
+`npm run check` runs `tsc --noEmit` over `src`, `tests` and `*.config.ts` only. The build-time Node scripts in `scripts/` are linted by Biome but never type-checked: `generate.ts` and `sync-design-system.ts` (SITE-002) are outside the check, and the pure modules are checked only because a test imports them (SITE-002 r1 reconciled, F2). More Node scripts are coming: the résumé PDF and privacy guard (RESUME-006 and RESUME-007), the privacy scan (SITE-015 (now SITE-024, part 2)), the launch checks (SITE-017 (now SITE-024, part 4)), Lighthouse (SITE-018 (now SITE-024, part 3)) and the preview port (SITE-019 (part 2 of this change)). Without this task their type errors would surface only at run time, and for the privacy guard possibly not at all. Checking them needs Node's type definitions, which the repo does not have yet.
 
 ### Part 2 · Configurable preview port for browser tests (was SITE-019)
 
@@ -35,7 +35,7 @@ The user wants the latest version deployed once work is done and pushed (2026-12
 
 Out of scope:
 - The SITE-002 review's minor sync-script findings (relative `SOURCE.md` path, the `unknown` version fallback, the `url()` and `@import` guards). SITE-002 has merged; they are recorded in `Reviews/SITE-002/r1-reconciled.md` and the merged PR's notes, and become work only if the user asks.
-- New scripts or new checks: SITE-018 (now SITE-024, part 3)/019 and RESUME add their own scripts, and this check then covers them.
+- New scripts or new checks: SITE-024 (Lighthouse, launch) and RESUME add their own scripts, and this check then covers them.
 - CI: `ci.yml` already runs `npm run check`, so nothing changes there.
 
 ### Part 2 · Configurable preview port for browser tests (was SITE-019)

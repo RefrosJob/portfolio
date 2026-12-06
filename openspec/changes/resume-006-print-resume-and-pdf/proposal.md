@@ -15,7 +15,7 @@ This change consolidates RESUME-005, RESUME-001, RESUME-002, RESUME-004 (PC-004,
 
 ### Part 1 · Print-theme tokens (was RESUME-005)
 
-The résumé uses the design system's print theme (R1), which SITE-002's compiler deliberately leaves out of the site's tokens. The résumé print page (RESUME-001 (part 2 of this change)) needs those values as CSS custom properties. Split from RESUME-001 (part 2 of this change) to keep it one sitting.
+The résumé uses the design system's print theme (R1), which SITE-002's compiler deliberately leaves out of the site's tokens. The résumé print page (RESUME-001 (part 2 of this change)) needs those values as CSS custom properties.
 
 ### Part 2 · Résumé print page from the site's content (was RESUME-001)
 
@@ -91,6 +91,7 @@ Out of scope:
 - `scripts/design-system/compile-tokens.ts` and the generator script; new `tests/unit/print-tokens.test.ts` and its golden fixture.
 
 ### Part 2 · Résumé print page from the site's content (was RESUME-001)
+- `scripts/preview-port.ts` (from SITE-022): adds `resumePort()`, used for every résumé preview.
 
 - New `resume/index.html`, `resume/resume.css`, `resume/main.ts`, `vite.resume.config.ts`, `scripts/resume/site-facts.ts`, `scripts/resume/fill-slots.ts`; `data-cv` attributes in `index.html`; the `build` script; `.gitignore` (`build/`).
 - Tests: `tests/unit/site-facts.test.ts`, `tests/unit/resume-single-source.test.ts`, `tests/e2e/resume-page.spec.ts`, `tests/e2e/fixtures/copy/resume-main.ts`.
@@ -119,11 +120,11 @@ Out of scope:
   - Part 2: [[Features/RESUME/resume]], [[Epics/RESUME]] (R1, R6; outline 1–2)
   - Part 3: [[Features/RESUME/resume]] (Build, Edge cases), [[Epics/RESUME]] (R2, R3, R5; Acceptance 1–3)
   - Part 4: [[Epics/RESUME]] (R7; Acceptance 5), [[Epics/SITE]] (R13), Q-025
-- Depends on: SITE-002, SITE-003, SITE-004, SITE-007, SITE-023
+- Depends on: SITE-002, SITE-003, SITE-004, SITE-007, SITE-022 (Node types, `resume` in the browser type check, the `PW_PORT` helper and `playwright.config.ts` it rewrites), SITE-023
 - Size: L (one implementer run with a context relay between parts)
 - Split: Needs the site's landing, About/Experience and Contact (SITE-007, SITE-023) as its single source. Split from RESUME-007 for size, and so the work with the private phone file and the repository guard gets its own pull request.
 - Test suites:
   - Part 1: Vitest `tests/unit/print-tokens.test.ts`
-  - Part 2: Vitest `tests/unit/site-facts.test.ts`, `tests/unit/resume-single-source.test.ts`; Playwright `tests/e2e/resume-page.spec.ts`
+  - Part 2: Vitest `tests/unit/site-facts.test.ts`, `tests/unit/resume-single-source.test.ts`, `tests/unit/preview-port.test.ts` (résumé port cases); Playwright `tests/e2e/resume-page.spec.ts`
   - Part 3: Vitest `tests/unit/resume-pdf.test.ts`; Playwright `tests/e2e/resume-current.spec.ts`
   - Part 4: Playwright `tests/e2e/landing.spec.ts`, `tests/e2e/contact.spec.ts` (updated)

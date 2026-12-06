@@ -225,7 +225,7 @@ None.
   - Part 5: [[Features/SITE/email-fallback]], [[Features/SITE/note-2026-12-06-rev7-email-fallback]], [[Epics/SITE]] (R16, Acceptance 13), Q-035
   - Part 6: [[Features/SITE/agentic]], [[Epics/SITE]] (R7, R11), Q-015, Q-017, Q-020
   - Part 7: [[Features/SITE/gamedev]], [[Epics/SITE]] (R8, R11; Acceptance 5), Q-021, Q-022
-- Depends on: SITE-005, SITE-006, SITE-007
+- Depends on: SITE-005, SITE-006, SITE-007, SITE-022 (Node types and `tsconfig.node.json` for Part 6's `git ls-files` walk in `tests/unit/private-assets.test.ts`)
 - Size: L (one implementer run with a context relay between parts)
 - Split: Starts when SITE-007 (landing) has landed; the hex field and the email dialog build on it. SITE-024's page-wide quality checks need every section in place, so this task lands before SITE-024.
 - Test suites:
