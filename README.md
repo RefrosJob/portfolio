@@ -44,6 +44,22 @@ Scripts:
 while it exists) and on pushes to `main`; changes that touch only Markdown,
 `openspec/`, `.claude/` or `.agents/` skip it. CI never deploys.
 
+## Deploy
+
+`.github/workflows/deploy.yml` publishes the site to GitHub Pages
+(`https://refrosjob.github.io/portfolio/`). It runs when CI completes
+successfully for a push to `main` in this repository, and builds and deploys
+exactly the commit CI tested (`npm ci`, `npm run build`, then `dist/` through
+the Pages actions to the `github-pages` environment). It can also be started by
+hand (`workflow_dispatch`). CI runs for pull requests, including a fork's
+branch named `main`, never deploy, and pushes that touch only docs skip CI and
+so don't redeploy.
+
+Deploys are switched off until launch: the job runs only while the repository
+variable `SITE_LIVE` is `true` (Settings → Secrets and variables → Actions →
+Variables). Until then the old site stays live. Setting it is the launch step
+(SITE-024, part 4); after that, every green push to `main` goes live.
+
 ## Fonts
 
 The page uses four typefaces, all under the
