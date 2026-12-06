@@ -44,6 +44,16 @@ test.describe('without JavaScript', () => {
     await expectInViewBelowNav(page, `#${gamedev?.titleId}`);
   });
 
+  test('Deep links jump without JavaScript', async ({ page }) => {
+    // Without scripting a load-time smooth scroll keeps a target measured with
+    // the fallback fonts; an instant jump is corrected by scroll anchoring.
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('#gamedev');
+    expect(
+      await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior),
+    ).toBe('auto');
+  });
+
   test('Desktop without JavaScript', async ({ page }) => {
     test.skip(isPhone(), 'scenario is at 1440×900');
     await page.goto('');
