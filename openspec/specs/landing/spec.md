@@ -13,11 +13,15 @@ The landing SHALL show, in this order: the status pill (`Open to work` · `full-
 - **THEN** the landing's status, role, lede, CTA labels, chip labels and fact tiles equal the strings in `tests/e2e/fixtures/copy/landing.ts`, including the lede `I turn detailed designs into fast, polished interfaces and build the services behind them, and I'm always open to new stacks and new kinds of products. Five years on betting products for US clients at Coolbet; most recently, org-structure tools at Yester.` and the tile `2 wks` / `From joining Yester to code in production, in Vue, a framework new to me`
 
 ### Requirement: Calls to action
-The landing SHALL offer `Email me` (primary button, `mailto:` the public address), `LinkedIn` (`https://www.linkedin.com/in/robert-efros-67ab95217`) and `GitHub` (`https://github.com/RefrosJob`) as ghost buttons, opening in the same tab. It SHALL NOT show a Résumé button until the résumé PDF exists.
+The landing SHALL offer `Email me` (primary button, `mailto:` the public address), `Résumé (PDF)` (ghost button, `resume.pdf`), `LinkedIn` (`https://www.linkedin.com/in/robert-efros-67ab95217`) and `GitHub` (`https://github.com/RefrosJob`) as ghost buttons, opening in the same tab.
 
 #### Scenario: CTA targets
 - **WHEN** the landing's CTAs are read
-- **THEN** there are exactly three, in that order, with those labels and hrefs, none has `target="_blank"`, and no link points to `resume.pdf`
+- **THEN** there are exactly four, in that order, with those labels and hrefs, and none has `target="_blank"`
+
+#### Scenario: Résumé opens the PDF
+- **WHEN** the landing's `Résumé (PDF)` button's resolved `href` is requested (`request.get`, not a navigation, which downloads in headless Chromium)
+- **THEN** the URL is `/portfolio/resume.pdf` and the response is 200 with content type `application/pdf`
 
 ### Requirement: Stack chips
 The stack list SHALL be labelled "Stack: core, then currently learning" and show core chips `TypeScript`, `React`, `Vue`, `Node.js`, `PostgreSQL`, `HTML / CSS`, `Python`, `C# / .NET`, then learning chips `Java`, `Go`, `Rust` in the outlined learning style.
