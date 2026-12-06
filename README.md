@@ -43,3 +43,12 @@ Scripts:
 `test` and `test:e2e` (which builds) on pull requests to `main` (and `dev`
 while it exists) and on pushes to `main`; changes that touch only Markdown,
 `openspec/`, `.claude/` or `.agents/` skip it. CI never deploys.
+
+## Fonts
+
+The page uses four typefaces, all under the
+[SIL Open Font License 1.1](https://openfontlicense.org): Inter, Space Grotesk,
+JetBrains Mono and Pixelify Sans. They come from the exact-pinned
+[Fontsource](https://fontsource.org) packages (`@fontsource/*`) and are served
+from the site itself as woff2 files (Latin and Latin Extended only); the page
+makes no request to Google Fonts or any other font host.

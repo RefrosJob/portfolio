@@ -1,4 +1,6 @@
-/* The site's stylesheet: design-system tokens first, then the hx-* component layer.
-   Both files are generated from design-system/ by `npm run ds` (never edit them). */
+/* The site's stylesheet: self-hosted fonts first, then the design-system tokens,
+   then the hx-* component layer. The generated files come from design-system/ via
+   `npm run ds` (never edit them). */
+@import "./fonts.css";
 @import "./generated/tokens.css";
 @import "./generated/hx.css";

@@ -51,6 +51,10 @@ jobs:
       - name: Build and browser tests
         run: npm run test:e2e
 
+      # `npm test` ran before the build, where this file skips; run it on dist/.
+      - name: Built font files
+        run: npx vitest run tests/unit/fonts-build.test.ts
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4

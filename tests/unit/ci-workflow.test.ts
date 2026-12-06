@@ -48,6 +48,13 @@ describe('ci.yml: Push to main runs the gates', () => {
     expect(command).toMatch(/^npm run build && /);
   });
 
+  it('checks the built font files after the browser tests have built dist/', () => {
+    const e2e = runs.indexOf('npm run test:e2e');
+    const fonts = runs.indexOf('npx vitest run tests/unit/fonts-build.test.ts');
+    expect(fonts).toBeGreaterThan(e2e);
+    expect(e2e).toBeGreaterThan(-1);
+  });
+
   it('cancels superseded runs for pull requests only, never for pushes to main', () => {
     expect(workflow.concurrency?.['cancel-in-progress']).toBe(
       // biome-ignore lint/suspicious/noTemplateCurlyInString: a GitHub Actions expression, not a JS template
