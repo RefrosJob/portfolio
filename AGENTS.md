@@ -67,6 +67,10 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
 - Résumé PDF: after changing a résumé fact on the site (a `data-cv` element) or
   the print page (`resume/`), run `npm run resume:pdf` and commit
   `public/resume.pdf`; the e2e test `resume-current` fails while it is stale.
+- Apply résumé: `npm run resume:apply` reads the phone from the git-ignored
+  `resume.private.json` (or the path in `RESUME_PRIVATE`) and writes
+  `out/apply/Robert-Efros-Resume.pdf` (git-ignored). Never commit that PDF or
+  copy it into `public/`; the privacy guard in `npm test` fails on it.
 
 ## Layout
 
@@ -82,7 +86,8 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
 - `design-system/`: vendored DS v1 (`tokens.json`, `bundle.css`, `SOURCE.md`).
 - `scripts/`: build-time Node scripts, type-checked with Node types:
   `design-system/` (generation), `sync-design-system.ts`, `preview-port.ts`,
-  `lighthouse*.ts`, `launch-*.ts`, `resume/` (`npm run resume:pdf`).
+  `lighthouse*.ts`, `launch-*.ts`, `resume/` (`npm run resume:pdf`,
+  `resume:apply`), `privacy/` (the phone guard that `npm test` runs).
 - `public/`: files served unhashed (`og-image.png`, `favicon.svg`,
   `apple-touch-icon.png`, `resume.pdf`).
 - `docs/launch.md`: launch checklist and rollback.
