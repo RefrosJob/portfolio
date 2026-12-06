@@ -4,3 +4,5 @@ build/
 playwright-report/
 test-results/
 src/styles/generated/
+resume.private.json
+out/

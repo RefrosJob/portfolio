@@ -55,7 +55,7 @@ describe('Launch readiness check: local links exist in dist/', () => {
     for (const url of [
       'https://github.com/RefrosJob',
       'mailto:someone@example.com',
-      'tel:+10000000000',
+      'tel:+100',
       '#contact',
       '//cdn.example.com/x.js',
       'https://refrosjob.github.io/other/x.png',

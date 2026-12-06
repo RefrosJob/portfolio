@@ -1,4 +1,8 @@
 // `npm run resume:pdf`: prints the public résumé print page to public/resume.pdf.
+// `npm run resume:apply` (`--apply`): prints the Apply variant, with the phone
+// from the untracked private file (private.ts), to
+// out/apply/Robert-Efros-Resume.pdf (git-ignored). It reads the private file
+// first and stops, writing nothing, when it is missing or invalid.
 //
 // Builds the site and the print page, serves the print page with its own
 // `vite preview` on resumePort() (never file://: Chromium blocks Vite's
@@ -9,26 +13,43 @@
 // RESUME_TEST_OVERFLOW=1 appends paragraphs to the sheet before measuring, to
 // check the overflow failure by hand.
 import { type ChildProcess, spawn, spawnSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 import { resumeBaseUrl, resumePort } from '../preview-port.ts';
-import { AUTHOR, pdfProblems, TITLE } from './pdf-checks.ts';
+import { digitsPattern } from '../privacy/phone-guard.ts';
+import { AUTHOR, pdfProblems, pdfText, TITLE } from './pdf-checks.ts';
+import { privatePath, readPrivate } from './private.ts';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const OUT = join(repo, 'public', 'resume.pdf');
+const APPLY = process.argv.includes('--apply');
+const NAME = APPLY ? 'resume:apply' : 'resume:pdf';
+const OUT_NAME = APPLY ? 'out/apply/Robert-Efros-Resume.pdf' : 'public/resume.pdf';
+const OUT = join(repo, OUT_NAME);
 const SHEET_HEIGHT = 1123;
 
 function fail(message: string): never {
-  console.error(`resume:pdf: ${message}\npublic/resume.pdf was not written.`);
+  console.error(`${NAME}: ${message}\n${OUT_NAME} was not written.`);
   process.exit(1);
 }
 
+function run(args: string[], env: NodeJS.ProcessEnv = process.env): void {
+  const result = spawnSync(args[0], args.slice(1), { cwd: repo, stdio: 'inherit', env });
+  if (result.status !== 0) fail(`${args.join(' ')} failed`);
+}
+
+/** Builds the site and the public print page; for apply, then the Apply print page. */
 function build(): void {
-  const result = spawnSync('npm', ['run', 'build'], { cwd: repo, stdio: 'inherit' });
-  if (result.status !== 0) fail('npm run build failed');
+  run(['npm', 'run', 'build']);
+  if (APPLY) {
+    const vite = join(repo, 'node_modules', '.bin', 'vite');
+    run([vite, 'build', '-c', 'vite.resume.config.ts'], {
+      ...process.env,
+      RESUME_VARIANT: 'apply',
+    });
+  }
 }
 
 /** Starts the résumé preview and resolves once Vite says it is listening. */
@@ -37,6 +58,7 @@ function startPreview(port: number): Promise<ChildProcess> {
   const child = spawn(vite, ['preview', '-c', 'vite.resume.config.ts', '--bypass-lock'], {
     cwd: repo,
     stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, RESUME_VARIANT: APPLY ? 'apply' : 'public' },
   });
   return new Promise((resolve, reject) => {
     let output = '';
@@ -88,6 +110,14 @@ async function print(url: string): Promise<Uint8Array> {
 }
 
 async function main(): Promise<void> {
+  let phone: string | null = null;
+  if (APPLY) {
+    try {
+      phone = readPrivate(privatePath());
+    } catch (error) {
+      fail((error as Error).message);
+    }
+  }
   const port = resumePort();
   build();
   let preview: ChildProcess | undefined;
@@ -98,12 +128,20 @@ async function main(): Promise<void> {
     pdf.setTitle(TITLE);
     pdf.setAuthor(AUTHOR);
     const bytes = await pdf.save();
-    const problems = await pdfProblems(await PDFDocument.load(bytes), bytes);
+    const problems = await pdfProblems(await PDFDocument.load(bytes), bytes, { phone: APPLY });
+    if (phone && !digitsPattern(phone).test(await pdfText(bytes))) {
+      problems.push('the apply résumé text does not contain the phone');
+    }
     if (problems.length) throw new Error(`the PDF fails its checks:\n- ${problems.join('\n- ')}`);
+    mkdirSync(dirname(OUT), { recursive: true });
     writeFileSync(OUT, bytes);
-    console.log(`resume:pdf: wrote public/resume.pdf (${bytes.length} bytes). Commit it.`);
+    console.log(
+      APPLY
+        ? `${NAME}: wrote ${OUT_NAME} (${bytes.length} bytes). It holds the phone: never commit or publish it.`
+        : `${NAME}: wrote ${OUT_NAME} (${bytes.length} bytes). Commit it.`,
+    );
   } catch (error) {
-    console.error(`resume:pdf: ${(error as Error).message}\npublic/resume.pdf was not written.`);
+    console.error(`${NAME}: ${(error as Error).message}\n${OUT_NAME} was not written.`);
     process.exitCode = 1;
   } finally {
     preview?.kill();
