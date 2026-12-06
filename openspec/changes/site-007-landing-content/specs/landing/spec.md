@@ -40,6 +40,10 @@ At ≥ 721px the text and the portrait SHALL sit side by side and the fact tiles
 - **WHEN** the landing is shown at 1440×900 and at 390×844
 - **THEN** at 1440 the portrait's left edge is right of the lede's right edge and the four tiles share one top position; at 390 the portrait's top is below the last CTA's bottom and the tiles have two distinct top positions
 
+#### Scenario: Name size per breakpoint
+- **WHEN** the landing is shown at 1440×900 and at 390×844
+- **THEN** the name `h1`'s computed `font-size` / `line-height` are `72px` / `76px` at 1440 and `48px` / `52px` at 390 (design `site.css`, `display-xl`; Q-037)
+
 ### Requirement: Load stagger and reduced motion
 The landing's text column SHALL rise in on load in sequence (60ms apart). With reduced motion, everything SHALL be shown at rest at once.
 

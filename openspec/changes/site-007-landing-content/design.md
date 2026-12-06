@@ -10,6 +10,7 @@ SITE-005 built `section.s-landing#top` with the `h1`. The design's Landing frame
 - **Résumé button omitted** from the markup, not hidden with CSS: nothing then points to a missing file.
 - **Portrait:** `src/assets/portrait-2026-hex.jpg` (29 KB, copied from the vault's `Design/system/project/assets/Photos/`) imported via the HTML `src` so Vite hashes it. Give it `width`/`height` matching the file's pixel size, `decoding="async"`, and no lazy loading (it's above the fold).
 - **Page CSS:** port the frame's landing rules into `page.css`, values as tokens where the design used tokens. The design's literal sizes (72/76px name, 15/22px role, 18/30px lede) are the DS type styles (`display-xl`, the mono label style, `body-l`), so write them as in the design's `site.css`; they are design values, not one-offs.
+- **Name under 720px: 48px / 52px** (approved design `site.css`; Q-037, auto-decided 2026-12-06). SITE-005 already put a `@media (max-width: 720px)` rule for `.s-landing__name` in `page.css` at 44px / 48px, from the DS note that Q-037 corrected. This task changes that rule to 48px / 52px and its comment to `/* DS display-xl: 48px/52px under 720px (Q-037). */`. It edits the existing rule rather than adding a second one.
 - **Copy fixture:** `tests/e2e/fixtures/copy/landing.ts` exports the expected strings copied from the frame. The test reads `innerText` per element and normalises whitespace.
 
 ## Risks / Trade-offs
