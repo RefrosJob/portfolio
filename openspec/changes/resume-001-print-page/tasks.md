@@ -13,7 +13,7 @@
 
 ## 3. Page checks
 
-- [ ] 3.1 Write `tests/e2e/fixtures/copy/resume-main.ts` and `tests/e2e/resume-page.spec.ts` (opens `build/resume/index.html`) for "Copy matches the design", "Print theme and fonts", "Fits the sheet" and "No duplicated sentences"; verify it passes; compare with the *Main* frame (screenshot in the implementation report)
+- [ ] 3.1 Write `tests/e2e/fixtures/copy/resume-main.ts` and `tests/e2e/resume-page.spec.ts` (opens `build/resume/index.html`) for "Copy matches the design", "Print theme and fonts", "Fits the sheet", "Same skills" and "No duplicated sentences"; verify it passes; compare with the *Main* frame (screenshot in the implementation report)
 
 ## 4. Gates
 

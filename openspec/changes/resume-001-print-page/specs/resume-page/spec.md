@@ -35,6 +35,13 @@ Every fact the résumé shares with the site SHALL be a slot `data-cv="<key>"` i
 - **WHEN** the site's copy and layout tests (SITE-005 to SITE-014) run after the `data-cv` attributes are added
 - **THEN** they pass unchanged
 
+### Requirement: Skills agree with the site
+The résumé's skills SHALL be the site's landing stack chips: Core and Also together SHALL be the chips without `hx-chip--learning`, in the site's order, and Learning SHALL be the `hx-chip--learning` chips. The grouping into Core and Also is the résumé's print wording (Q-036).
+
+#### Scenario: Same skills
+- **WHEN** the print page's Core, Also and Learning lists are compared with the built site's landing chips
+- **THEN** Core followed by Also equals the non-learning chips in order, and Learning equals the learning chips in order; the failure names each difference
+
 ### Requirement: No second copy of the text
 Text that only the résumé has SHALL exist once, in the print page. A sentence of résumé-only text that also appears on the site SHALL be a slot instead.
 
