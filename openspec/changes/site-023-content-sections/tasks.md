@@ -12,14 +12,14 @@
 
 ## 3. Part 2 · About and Experience (was SITE-009)
 
-- [ ] 3.1 Build the About body from the About frame and the Experience body from the Experience frame; port their `s-*` rules into `page.css`; verify `npm run build` and `npm run check` pass
-- [ ] 3.2 Write the copy fixtures `about.ts` and `experience.ts`, and `tests/e2e/about-experience.spec.ts` for "About copy matches the design", "No private contact details", "Experience copy matches the design", "Tags render without list bullets", "Layout at both widths" and "Accessibility of both sections"; verify it passes on both projects
+- [x] 3.1 Build the About body from the About frame and the Experience body from the Experience frame; port their `s-*` rules into `page.css`; verify `npm run build` and `npm run check` pass
+- [x] 3.2 Write the copy fixtures `about.ts` and `experience.ts`, and `tests/e2e/about-experience.spec.ts` for "About copy matches the design", "No private contact details", "Experience copy matches the design", "Tags render without list bullets", "Layout at both widths" and "Accessibility of both sections"; verify it passes on both projects
 - [ ] 3.3 Compare both sections at 1440 and 390px with the frames (screenshots in the implementation report)
 
 ## 4. Part 3 · Projects (was SITE-010)
 
-- [ ] 4.1 Copy the three HMS images into `src/assets/` (verify with `cmp`), build the Projects body from the frame and port its `s-*` rules into `page.css`; verify `npm run build` and `npm run check` pass
-- [ ] 4.2 Write `tests/e2e/fixtures/copy/projects.ts` and `tests/e2e/projects.spec.ts` for "Case-study copy matches the design", "Screens with captions and alt texts", "Nothing private is linked", "GitHub cards", "Layout at both widths" and "Accessibility of Projects"; verify it passes on both projects
+- [x] 4.1 Copy the three HMS images into `src/assets/` (verify with `cmp`), build the Projects body from the frame and port its `s-*` rules into `page.css`; verify `npm run build` and `npm run check` pass
+- [x] 4.2 Write `tests/e2e/fixtures/copy/projects.ts` and `tests/e2e/projects.spec.ts` for "Case-study copy matches the design", "Screens with captions and alt texts", "Nothing private is linked", "GitHub cards", "Layout at both widths" and "Accessibility of Projects"; verify it passes on both projects
 - [ ] 4.3 Compare the section at 1440 and 390px with the frame (screenshots in the implementation report)
 
 ## 5. Part 4 · Contact (was SITE-011)
