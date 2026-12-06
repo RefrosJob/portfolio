@@ -21,7 +21,7 @@ The PDF SHALL contain selectable text in reading order with all fonts embedded, 
 
 #### Scenario: Reading order
 - **WHEN** the PDF's text is extracted
-- **THEN** it starts with `Robert Efros`, contains the headings Profile, Experience, Projects, Skills, Education and Reference in that order, and contains each job's title before its bullets
+- **THEN** it starts with `Robert Efros`, contains the headings Profile, Experience, Projects, Skills, Education and Reference in that order (matched case-insensitively: the CSS prints them uppercase), and contains each job's title before its bullets
 
 #### Scenario: Fonts embedded
 - **WHEN** the PDF's font dictionaries are listed
@@ -43,7 +43,7 @@ The committed PDF SHALL be served at `/portfolio/resume.pdf` and SHALL match the
 - **THEN** the response is 200 with content type `application/pdf`
 
 #### Scenario: Not stale
-- **WHEN** the browser test compares the PDF's extracted text with the built print page's text, whitespace normalised
+- **WHEN** the browser test compares the PDF's extracted text with the print page's `innerText`, both with all whitespace removed
 - **THEN** they are equal; otherwise the failure says to run `npm run resume:pdf`
 
 #### Scenario: No phone in the public PDF
