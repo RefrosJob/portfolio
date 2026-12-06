@@ -19,9 +19,9 @@
 
 ## 4. Part 3 · Lighthouse gate (was SITE-018)
 
-- [ ] 4.1 Implement `scripts/lighthouse-score.ts` and `tests/unit/lighthouse-score.test.ts` for "Median per category", "Below a threshold fails" and "At the thresholds passes"; verify it passes
-- [ ] 4.2 Add `lighthouse` and `chrome-launcher` (exact-pinned), `scripts/lighthouse.ts` and the `test:lighthouse` script; verify "Gate on the real build" and, with a dummy server on the port, "Busy port fails" locally (the four medians in the implementation report), fixing what falls short within the design
-- [ ] 4.3 Add the CI step and the AGENTS.md gate line for "Wired in"; extend `tests/unit/ci-workflow.test.ts` to assert the step runs `npm run test:lighthouse` on `pull_request` after `npm run test:e2e`; verify it passes (the step going green on the pull request is checked by the secretary before merge)
+- [x] 4.1 Implement `scripts/lighthouse-score.ts` and `tests/unit/lighthouse-score.test.ts` for "Median per category", "Below a threshold fails" and "At the thresholds passes"; verify it passes
+- [x] 4.2 Add `lighthouse` and `chrome-launcher` (exact-pinned), `scripts/lighthouse.ts` and the `test:lighthouse` script; verify "Gate on the real build" and, with a dummy server on the port, "Busy port fails" locally (the four medians in the implementation report), fixing what falls short within the design
+- [x] 4.3 Add the CI step and the AGENTS.md gate line for "Wired in"; extend `tests/unit/ci-workflow.test.ts` to assert the step runs `npm run test:lighthouse` on `pull_request` after `npm run test:e2e`; verify it passes (the step going green on the pull request is checked by the secretary before merge)
 
 ## 5. Part 4 · Launch (was SITE-017)
 

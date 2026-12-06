@@ -55,7 +55,9 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
   `npm run check` (Biome + `tsc` on `tsconfig.json` and `tsconfig.node.json`) ·
   `npm test` (Vitest) ·
   `npm run build` · `npm run test:e2e` (Playwright, desktop 1440×900 and phone
-  390×844, against the production build at `http://localhost:4173/portfolio/`).
+  390×844, against the production build at `http://localhost:4173/portfolio/`) ·
+  `npm run test:lighthouse` (mobile Lighthouse, median of 3 runs, against the
+  performance bar above; CI runs it on pull requests).
 - WSL2 mirrored networking: use `localhost`, never `127.0.0.1`, for readiness
   checks.
 - Parallel browser-test or Lighthouse runs need separate worktrees: never run

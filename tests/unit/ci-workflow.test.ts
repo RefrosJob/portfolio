@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import ciSource from '../../.github/workflows/ci.yml?raw';
@@ -53,6 +55,23 @@ describe('ci.yml: Push to main runs the gates', () => {
     const fonts = runs.indexOf('npx vitest run tests/unit/fonts-build.test.ts');
     expect(fonts).toBeGreaterThan(e2e);
     expect(e2e).toBeGreaterThan(-1);
+  });
+
+  it('runs the Lighthouse gate on pull requests, after the browser tests', () => {
+    const e2e = steps.findIndex((step) => step.run === 'npm run test:e2e');
+    const lighthouse = steps.findIndex((step) => step.run === 'npm run test:lighthouse');
+    expect(e2e).toBeGreaterThan(-1);
+    expect(lighthouse).toBeGreaterThan(e2e);
+    expect((steps[lighthouse] as Step & { if?: string }).if).toBe(
+      "github.event_name == 'pull_request'",
+    );
+    expect(workflow.on.pull_request).toBeDefined();
+  });
+
+  it('lists npm run test:lighthouse among the gates in AGENTS.md', () => {
+    const agents = readFileSync(join(import.meta.dirname, '..', '..', 'AGENTS.md'), 'utf8');
+    const gates = agents.slice(agents.indexOf('- Gates,'), agents.indexOf('- WSL2'));
+    expect(gates).toContain('`npm run test:lighthouse`');
   });
 
   it('cancels superseded runs for pull requests only, never for pushes to main', () => {
