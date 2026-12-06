@@ -366,6 +366,23 @@ body {
   color: var(--ink);
 }
 
+/* Touch targets (SITE-024 part 2): an invisible 44px-high hit area centred on
+   the address, so its line-height and the layout stay as designed. 44px is the
+   DS button height (.hx-btn); the DS has no hit-area token. */
+.hx-root a.s-contact__email {
+  position: relative;
+}
+
+.hx-root a.s-contact__email::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
 .hx-copy--inline .s-contact__email {
   font-size: 22px;
   line-height: 30px;
@@ -410,6 +427,25 @@ html {
 .hx-root a.s-footer__top {
   color: var(--ink-faint);
   text-decoration: none;
+  position: relative;
+}
+
+/* Touch target (SITE-024 part 2): an invisible 44px-high hit area centred on the
+   link, without changing its line-height or the footer's height. */
+.hx-root a.s-footer__top::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+/* Touch target (SITE-024 part 2): the brand grows to the DS button height inside
+   the 64px bar, where it is centred, so nothing moves. */
+.hx-root a.hx-nav__brand {
+  min-height: 44px;
 }
 
 @media (max-width: 720px) {
@@ -527,4 +563,12 @@ html {
 .hx-sheet[hidden],
 .hx-menu-btn svg[hidden] {
   display: none;
+}
+
+/* Without scripting the menu can't open: show no dead button (SITE-024 part 1).
+   CSS only, so the scripted page renders as before, with no flash at load. */
+@media (scripting: none) {
+  .hx-root .hx-menu-btn {
+    display: none;
+  }
 }
