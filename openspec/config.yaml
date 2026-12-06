@@ -21,16 +21,16 @@ context: |
   repo links, pipeline configs or plan-usage figures, and no third-party
   requests (fonts are self-hosted; no analytics, no CDN).
   Work is delivered by an agentic pipeline: one OpenSpec change is one task,
-  implemented by one agent on one branch and reviewed before a pull request to
-  main. The pipeline protocol is ~/.config/herdr-core/pipeline/PROTOCOL.md.
+  implemented by one agent on one branch, then a pull request (PC-004: one epic
+  review after all of an epic's tasks land, not one review per task). The pipeline protocol is ~/.config/herdr-core/pipeline/PROTOCOL.md.
 
 # Per-artifact rules.
 rules:
   proposal:
     - "Name the change <prefix>-<nnn>-<slug> after its task ID (SITE-002 becomes site-002-<slug>)."
-    - "End with a '## Pipeline' section listing: Task ID, Epic (vault link), Design (`<EPIC> rev N, <frame / reference item>`, or 'Not applicable — <reason>'), Design docs (vault links), Depends on (task IDs or none), Size (S or M; split anything larger), Test suites."
+    - "End with a '## Pipeline' section listing: Task ID, Epic (vault link), Design (`<EPIC> rev N, <frame / reference item>`, or 'Not applicable — <reason>'), Design docs (vault links), Depends on (task IDs or none), Size (S, M or L; L means one implementer run with a context relay between parts), Split (why this task is separate from the epic's others, when it has siblings), Test suites."
     - "State explicitly what is out of scope and which other task owns it."
-    - "One task is one increment of one feature that one agent can implement and test in one sitting."
+    - "One task is one large, coherent slice of an epic (PC-004): an epic has 1-3 tasks, 4 at most. Combine adjacent work (data, UI, tests, docs, tooling of the same slice); split only where one part must land before another can start, or where one implementer run could not finish it even with a context relay."
   specs:
     - "Every requirement has at least one scenario concrete enough to become an automated test."
     - "Quote visible copy exactly as the approved design has it; cite the design frame it comes from."
