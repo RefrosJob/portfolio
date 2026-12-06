@@ -19,6 +19,7 @@
     "test:lighthouse": "node scripts/lighthouse.ts",
     "test:live": "PW_LIVE=1 playwright test --project live",
     "resume:pdf": "node scripts/resume/pdf.ts",
+    "resume:apply": "node scripts/resume/pdf.ts --apply",
     "launch:check": "node scripts/launch-check.ts",
     "ds": "node scripts/design-system/generate.ts",
     "ds:sync": "node scripts/sync-design-system.ts"

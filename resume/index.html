@@ -12,6 +12,9 @@
     filled at build time from the element with the same key in the built site
     (dist/index.html), see scripts/resume/fill-slots.ts. Text outside the slots
     is the résumé's own print wording and exists only here.
+    The private phone item (after the email) is the Apply frame's phone: filled from the
+    untracked private file in the apply variant, removed from the public page
+    (scripts/resume/variant.ts).
   -->
   <body>
     <div class="hx-root hx-cv s-sheet" data-theme="print">
@@ -20,7 +23,7 @@
         <div>
           <h1 class="hx-cv__name">Robert Efros</h1>
           <p class="hx-cv__role"><span data-cv="role.1"></span><br /><span data-cv="role.2"></span></p>
-          <ul class="hx-cv__contact"><li>Tallinn, Estonia</li><li><a data-cv="email"></a></li><li><a data-cv="linkedin"></a></li><li><a data-cv="github"></a></li><li><a data-cv="site"></a></li></ul>
+          <ul class="hx-cv__contact"><li>Tallinn, Estonia</li><li><a data-cv="email"></a></li><li data-cv-private="phone"><span class="s-ph"></span></li><li><a data-cv="linkedin"></a></li><li><a data-cv="github"></a></li><li><a data-cv="site"></a></li></ul>
         </div>
       </header>
       <p class="hx-cv__avail"><strong>Open to full-time roles and contracts.</strong> <span data-cv="based"></span></p>

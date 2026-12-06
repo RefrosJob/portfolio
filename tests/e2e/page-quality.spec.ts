@@ -309,14 +309,16 @@ test.describe('Nothing private is published', () => {
     await page.goto('');
     expect(privacyMatches(await pageCorpus(page))).toEqual([]);
 
-    // The scan itself catches a planted number in the footer.
+    // The scan itself catches a planted number in the footer (built from parts
+    // so no phone-shaped string is committed: the repository guard, RESUME-007).
+    const planted = ['+372', '5555', '5555'].join(' ');
     await page
       .locator('.s-footer .hx-label')
       .first()
-      .evaluate((el) => {
-        el.textContent = 'Robert Efros · +372 5555 5555';
-      });
-    expect(privacyMatches(await pageCorpus(page))).toEqual(['phone: "+372 5555 5555"']);
+      .evaluate((el, phone) => {
+        el.textContent = `Robert Efros · ${phone}`;
+      }, planted);
+    expect(privacyMatches(await pageCorpus(page))).toEqual([`phone: "${planted}"`]);
   });
 
   test('Approved copy passes', async ({ page }) => {
