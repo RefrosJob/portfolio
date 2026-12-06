@@ -10,5 +10,5 @@ The landing SHALL offer `Email me` (primary button, `mailto:` the public address
 - **THEN** there are exactly four, in that order, with those labels and hrefs, and none has `target="_blank"`
 
 #### Scenario: Résumé opens the PDF
-- **WHEN** the landing's `Résumé (PDF)` button is followed
-- **THEN** the response for `/portfolio/resume.pdf` is 200 with content type `application/pdf`
+- **WHEN** the landing's `Résumé (PDF)` button's resolved `href` is requested (`request.get`, not a navigation, which downloads in headless Chromium)
+- **THEN** the URL is `/portfolio/resume.pdf` and the response is 200 with content type `application/pdf`
