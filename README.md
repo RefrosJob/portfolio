@@ -40,11 +40,21 @@ Scripts:
 | `npm run test:e2e` | Gate: builds, serves the build and runs the Playwright tests (`tests/e2e/`) at desktop 1440×900 and phone 390×844, each with an axe scan that fails on serious or critical findings |
 | `npm run test:lighthouse` | Gate: builds, serves `dist/` and runs mobile Lighthouse three times, failing when a median is below the bar (Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90); CI runs it on pull requests |
 | `npm run resume:pdf` | Prints the résumé print page (`resume/`) to `public/resume.pdf`; run it after changing a résumé fact (a `data-cv` element) or the print page, and commit the PDF |
+| `npm run resume:apply` | Prints the Apply variant of the résumé, with the phone, to `out/apply/Robert-Efros-Resume.pdf` (git-ignored); see *Apply résumé* below |
 | `npm run preview:resume` | Serves the built résumé print page (from `npm run build`) for a look in the browser |
 | `npm run launch:check` | Launch readiness, run by hand before `SITE_LIVE` is switched on: builds, runs `test:e2e`, `test:lighthouse` and the private-assets guard, and checks the files `dist/` needs (see `docs/launch.md`) |
 | `npm run test:live` | Checks the live site after a deploy (`PW_LIVE=1`; only then does the `live` Playwright project exist; see `docs/launch.md`) |
 | `npm run ds` | Generates the site's CSS (`src/styles/generated/`) from the vendored design system; runs before `dev` and `build` |
 | `npm run ds:sync` | Re-syncs the vendored design system: `npm run ds:sync -- "<vault>/Design/system/project" [--version <id>]` (see `design-system/SOURCE.md`) |
+
+**Apply résumé.** `npm run resume:apply` needs the private file
+`resume.private.json` at the repo root (or the path in `RESUME_PRIVATE`),
+untracked and git-ignored, shaped `{ "phone": "+<cc> <number>" }` (the phone
+in international form: `+`, the country code, a space or dash, the number).
+Without a valid file it stops and writes nothing. It writes
+`out/apply/Robert-Efros-Resume.pdf`, which is git-ignored: never commit it and
+never copy it into `public/`. The privacy guard in `npm test` fails on any
+tracked file of that name and on a phone-like number in any tracked PDF's text.
 
 `npm run build` is a gate too. CI (`.github/workflows/ci.yml`) runs `check`,
 `test` and `test:e2e` (which builds) on pull requests to `main` (and `dev`
