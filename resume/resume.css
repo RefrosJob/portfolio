@@ -1,0 +1,32 @@
+/* The résumé print page's own rules, from the RESUME design's resume.css (rev 3).
+   The print-theme tokens come from src/styles/generated/tokens-print.css. */
+
+/* One A4 sheet: 794 x 1123 px at 96 px/in; content stays >= 40px from every edge. */
+.s-sheet {
+  width: 794px;
+  height: 1123px;
+  box-sizing: border-box;
+  padding: 50px 60px 44px;
+}
+.s-ph {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+/* The sheet clips on screen only, as in the frame; print never hides overflow
+   (the PDF script measures the content instead). */
+@media screen {
+  .s-sheet {
+    overflow: hidden;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}

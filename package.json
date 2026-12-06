@@ -9,9 +9,10 @@
   "scripts": {
     "dev": "vite",
     "predev": "npm run ds",
-    "build": "vite build",
+    "build": "vite build && vite build -c vite.resume.config.ts",
     "prebuild": "npm run ds",
     "preview": "vite preview --bypass-lock",
+    "preview:resume": "vite preview -c vite.resume.config.ts --bypass-lock",
     "check": "biome check . && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
     "test:e2e": "playwright test",
