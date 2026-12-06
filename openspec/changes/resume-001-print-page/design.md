@@ -30,4 +30,4 @@ RESUME rev 3's *Main* frame is static markup using DS `hx-cv-*` classes under `d
 ## Risks / Trade-offs
 
 - [A site fact is worded differently from the résumé frame (e.g. "Aug 2021 → Aug 2026" vs another format)] → "Copy matches the design" fails; the implementer reports the difference, and spec sends it to design (which page is right). No silent rewording.
-- [Résumé-only text says something the site doesn't (business rule)] → the designs were approved with this text; spec has sent the list to design for confirmation (inbox, 2026-12-06).
+- [Résumé-only text seems to say something the site doesn't] → design confirmed the print wording is intended (Q-036, 2026-12-06): the rule covers facts, and they are all on SITE rev 7 (e.g. "Learning: Java · Go · Rust" = the landing's learning chips). Keep the shared facts single-source.
