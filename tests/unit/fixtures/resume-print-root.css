@@ -1,0 +1,71 @@
+/* The approved RESUME design's print-theme :root block (design rev 3), copied
+   verbatim from Features/RESUME/artifacts/project/resume.css in the spec vault
+   (its first 50 properties, compiled from DS 1796503143-67cf), plus the 12
+   theme-independent properties the vendored DS has added since (11 --gd-*
+   colours and --font-pixel, values copied from design-system/tokens.json).
+   Oracle for compileTokens(tokens, 'print'). */
+:root {
+  --bg: #ffffff;
+  --surface-1: #f6f7f9;
+  --surface-2: #eceef2;
+  --line: #d7dbe2;
+  --line-strong: #b8bec9;
+  --ink: #12151c;
+  --ink-muted: #4a5263;
+  --ink-faint: #5f6778;
+  --accent-amber: #b25e00;
+  --accent-amber-soft: rgba(178, 94, 0, 0.08);
+  --accent: var(--accent-amber);
+  --accent-soft: var(--accent-amber-soft);
+  --on-accent: #ffffff;
+  --success: #15803d;
+  --overlay: rgba(255, 255, 255, 0.85);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --px-step: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-card: none;
+  --bp-narrow: 720px;
+  --hex-pointy: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  --hex-flat: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  --hex-ratio: 1.1547;
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 600ms;
+  --duration-ambient: 8s;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --glow-near: 0 0 6px rgba(255, 176, 46, 0.6);
+  --glow-far: 0 0 20px rgba(255, 176, 46, 0.3);
+  --glow-hover: 0 0 28px rgba(255, 176, 46, 0.45);
+  --gd-glow-near: 0 0 6px rgba(71, 140, 191, 0.75);
+  --gd-glow-far: 0 0 20px rgba(71, 140, 191, 0.4);
+  --gd-glow-hover: 0 0 28px rgba(111, 179, 236, 0.5);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Added to the DS since the RESUME design: theme-independent, from tokens.json. */
+  --gd-bg: #202531;
+  --gd-surface-1: #2a303c;
+  --gd-surface-2: #363d4a;
+  --gd-line: #3b4352;
+  --gd-line-strong: #4b5466;
+  --gd-ink: #e0e6ef;
+  --gd-ink-muted: #a9b4c4;
+  --gd-ink-faint: #96a1b3;
+  --gd-blue: #478cbf;
+  --gd-accent: #6fb3ec;
+  --gd-accent-soft: rgba(71, 140, 191, 0.16);
+  --font-pixel: "Pixelify Sans", "JetBrains Mono", monospace;
+}

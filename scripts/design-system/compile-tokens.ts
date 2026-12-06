@@ -1,10 +1,14 @@
 // Compiles the design system's tokens.json into one `:root { … }` block of CSS
-// custom properties for the dark theme (the site's theme). Pure: no I/O.
+// custom properties for one theme: dark (the site's) or print (the résumé's).
+// Pure: no I/O.
 
 /** A token value: theme-independent, or one value per theme. */
 type TokenValue = string | { dark: string; print: string };
 
 type Token = { name: string; value: TokenValue };
+
+/** The themes a `{ dark, print }` token value can be compiled for. */
+export type Theme = 'dark' | 'print';
 
 /** The groups of tokens.json whose `tokens` list becomes custom properties, in output order. */
 const TOKEN_GROUPS = [
@@ -39,8 +43,8 @@ function resolve(value: string): string {
   return ref ? `var(--${ref[1]})` : value;
 }
 
-/** The dark-theme value of a token, or a throw for a shape this compiler does not know. */
-function darkValue(group: string, token: unknown): { name: string; value: string } {
+/** The token's value for `theme`, or a throw for a shape this compiler does not know. */
+function themeValue(group: string, token: unknown, theme: Theme): { name: string; value: string } {
   if (!isRecord(token) || typeof token.name !== 'string' || token.name === '') {
     fail(`a token in "${group}" has no name`);
   }
@@ -52,18 +56,20 @@ function darkValue(group: string, token: unknown): { name: string; value: string
     typeof value.dark === 'string' &&
     typeof value.print === 'string'
   ) {
-    return { name, value: resolve(value.dark) };
+    return { name, value: resolve(value[theme]) };
   }
   fail(`token "${name}" in "${group}" has an unknown value shape: ${JSON.stringify(value)}`);
 }
 
 /**
- * Returns the dark-theme custom properties of design system v1 as one `:root`
- * block, one property per line, grouped as in tokens.json. Skips `legacy-*`
- * tokens, the legacy font families and every print value. Throws on a token
- * shape or token group it does not know.
+ * Returns the custom properties of design system v1 for `theme` (default the
+ * site's dark theme) as one `:root` block, one property per line, grouped as in
+ * tokens.json. A `{ dark, print }` value gives its `theme` value; plain values
+ * are the same for both themes, so both outputs have the same property names.
+ * Skips `legacy-*` tokens and the legacy font families. Throws on a token shape
+ * or token group it does not know.
  */
-export function compileTokens(tokens: unknown): string {
+export function compileTokens(tokens: unknown, theme: Theme = 'dark'): string {
   if (!isRecord(tokens)) fail('tokens.json is not an object');
 
   const known = new Set<string>(TOKEN_GROUPS);
@@ -80,7 +86,7 @@ export function compileTokens(tokens: unknown): string {
       fail(`group "${group}" has no tokens list`);
     }
     for (const token of entry.tokens) {
-      const { name, value } = darkValue(group, token);
+      const { name, value } = themeValue(group, token, theme);
       if (name.startsWith('legacy-')) continue;
       lines.push(`  --${name}: ${value};`);
     }
