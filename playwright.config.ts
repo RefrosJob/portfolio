@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { previewBaseUrl } from './scripts/preview-port.ts';
+import { previewBaseUrl, resumeBaseUrl } from './scripts/preview-port.ts';
 
 // The browser tests always run against the production build served by
 // `vite preview`, so base-path and asset bugs show up here. Its port is
@@ -53,13 +53,24 @@ export default defineConfig({
         ]
       : []),
   ],
+  // The site first: its `npm run build` also builds the résumé print page into
+  // build/resume/, which the second server (RESUME_PORT, else PW_PORT + 7)
+  // serves once the first is up.
   webServer: live
     ? undefined
-    : {
-        command: 'npm run build && npm run preview',
-        // WSL2 mirrored networking: a closed 127.0.0.1 port hangs; use localhost.
-        url: baseURL,
-        reuseExistingServer: false,
-        timeout: 120_000,
-      },
+    : [
+        {
+          command: 'npm run build && npm run preview',
+          // WSL2 mirrored networking: a closed 127.0.0.1 port hangs; use localhost.
+          url: baseURL,
+          reuseExistingServer: false,
+          timeout: 120_000,
+        },
+        {
+          command: 'npm run preview:resume',
+          url: resumeBaseUrl(),
+          reuseExistingServer: false,
+          timeout: 60_000,
+        },
+      ],
 });

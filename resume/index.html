@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=794" />
+    <meta name="robots" content="noindex" />
+    <title>Robert Efros · Résumé</title>
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <!--
+    The résumé print page: RESUME design rev 3, Main frame. Every data-cv slot is
+    filled at build time from the element with the same key in the built site
+    (dist/index.html), see scripts/resume/fill-slots.ts. Text outside the slots
+    is the résumé's own print wording and exists only here.
+  -->
+  <body>
+    <div class="hx-root hx-cv s-sheet" data-theme="print">
+      <header class="hx-cv__head">
+        <div class="hx-cv__mono" aria-hidden="true">RE</div>
+        <div>
+          <h1 class="hx-cv__name">Robert Efros</h1>
+          <p class="hx-cv__role"><span data-cv="role.1"></span><br /><span data-cv="role.2"></span></p>
+          <ul class="hx-cv__contact"><li>Tallinn, Estonia</li><li><a data-cv="email"></a></li><li><a data-cv="linkedin"></a></li><li><a data-cv="github"></a></li><li><a data-cv="site"></a></li></ul>
+        </div>
+      </header>
+      <p class="hx-cv__avail"><strong>Open to full-time roles and contracts.</strong> <span data-cv="based"></span></p>
+
+      <section class="hx-cv__section">
+        <h2 class="hx-cv__h">Profile</h2>
+        <p class="hx-cv__p">Full-stack engineer with five years on retail betting products for US clients at Coolbet and, most recently, org-structure tools at Yester. <span data-cv="profile.lede"></span></p>
+      </section>
+
+      <section class="hx-cv__section">
+        <h2 class="hx-cv__h">Experience</h2>
+        <article class="hx-cv__entry">
+          <div class="hx-cv__row"><h3 class="hx-cv__title"><span data-cv="job.yester.title"></span> <span>· <span data-cv="job.yester.company"></span></span></h3><span class="hx-cv__when"><span data-cv="job.yester.dates"></span> · <span data-cv="job.yester.place"></span></span></div>
+          <ul class="hx-cv__bullets"><li data-cv="job.yester.bullet.1"></li><li data-cv="job.yester.bullet.2"></li><li data-cv="job.yester.bullet.3"></li><li data-cv="job.yester.bullet.4"></li><li data-cv="job.yester.bullet.5"></li><li>Upgraded the Node and npm toolchain, fixed dependency vulnerabilities, restored and extended the unit tests.</li></ul>
+          <p class="hx-cv__tags" data-cv="job.yester.tags"></p>
+        </article>
+        <article class="hx-cv__entry">
+          <div class="hx-cv__row"><h3 class="hx-cv__title"><span data-cv="job.coolbet.title"></span> <span>· <span data-cv="job.coolbet.company"></span></span></h3><span class="hx-cv__when"><span data-cv="job.coolbet.dates"></span> · <span data-cv="job.coolbet.place"></span></span></div>
+          <ul class="hx-cv__bullets"><li>Built a retail B2B product suite for several US clients, with deep hardware integration, and the custom systems to deploy and manage it.</li><li data-cv="job.coolbet.bullet.us"></li><li data-cv="job.coolbet.bullet.apps"></li><li>Wrote documentation used across teams, took third-line duty with clients, improved tooling and process.</li></ul>
+          <p class="hx-cv__tags" data-cv="job.coolbet.tags"></p>
+        </article>
+      </section>
+
+      <section class="hx-cv__section">
+        <h2 class="hx-cv__h">Projects</h2>
+        <dl class="hx-cv__grid">
+          <dt>Agentic AI</dt><dd><strong>Delivery pipeline of AI agents</strong>, built on Claude Code: eight roles that design, specify, build, review twice, reconcile and test each change in a browser. I approve every design and merge every change; this portfolio was built with it.</dd>
+          <dt>In progress</dt><dd><strong>HouseholdManager suite</strong>: a local-first app for chores, schedules, meal planning and shared finances, synced over the home network. Tauri · Vue · Java · PostgreSQL.</dd>
+          <dt>Gamedev</dt><dd><strong>Godot projects</strong> exploring AI agents for game development itself: Rust with an Entity Component System (ECS) architecture, gameplay systems and tools, tested game logic.</dd>
+        </dl>
+      </section>
+
+      <section class="hx-cv__section">
+        <h2 class="hx-cv__h">Skills</h2>
+        <dl class="hx-cv__grid">
+          <dt>Core</dt><dd data-skills="core">TypeScript · React · Vue · Node.js · PostgreSQL · HTML / CSS</dd>
+          <dt>Also</dt><dd data-skills="also">Python · C# / .NET</dd>
+          <dt>Learning</dt><dd data-skills="learning">Java · Go · Rust</dd>
+          <dt>Languages</dt><dd data-cv="languages"></dd>
+        </dl>
+      </section>
+
+      <section class="hx-cv__section">
+        <h2 class="hx-cv__h">Education</h2>
+        <div class="hx-cv__row"><p class="hx-cv__p"><strong data-cv="edu.tartu.name"></strong> (<span data-cv="edu.tartu.detail"></span>) · <span data-cv="edu.tartu.school"></span></p><span class="hx-cv__when" data-cv="edu.tartu.years"></span></div>
+        <div class="hx-cv__row"><p class="hx-cv__p"><strong data-cv="edu.tthk.name"></strong> (<span data-cv="edu.tthk.detail"></span>) · <span data-cv="edu.tthk.school"></span></p><span class="hx-cv__when" data-cv="edu.tthk.years"></span></div>
+      </section>
+
+      <section class="hx-cv__section">
+        <h2 class="hx-cv__h">Reference</h2>
+        <p class="hx-cv__quote">“<span data-cv="reference.quote"></span>” <cite><span data-cv="reference.name"></span>, <span data-cv="reference.role"></span></cite> · contact details on request</p>
+      </section>
+    </div>
+  </body>
+</html>
