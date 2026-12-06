@@ -2,13 +2,13 @@
 
 ## 1. Shared test support (before any part adds `hx-reveal`)
 
-- [ ] 1.1 In `tests/e2e/support/axe.ts`, wait only on time-based animations (`a.timeline instanceof DocumentTimeline`), so scroll-driven `.hx-reveal` animations below the fold no longer hold the scan; add `tests/e2e/axe-helper.spec.ts` for "Scroll-driven animation does not hold the scan" and "Time-based animation is still awaited"; verify it passes on both projects, and that the existing axe scans still pass
+- [x] 1.1 In `tests/e2e/support/axe.ts`, wait only on time-based animations (`a.timeline instanceof DocumentTimeline`), so scroll-driven `.hx-reveal` animations below the fold no longer hold the scan; add `tests/e2e/axe-helper.spec.ts` for "Scroll-driven animation does not hold the scan" and "Time-based animation is still awaited"; verify it passes on both projects, and that the existing axe scans still pass
 
 ## 2. Part 1 · Landing hex field (pointer-lit honeycomb) (was SITE-008)
 
-- [ ] 2.1 Add the field markup and section defaults; implement `initField()` in `src/scripts/field.ts` and call it from `src/main.ts`; verify in `npm run dev` that the glow follows the mouse
-- [ ] 2.2 Write `tests/unit/field.test.ts` (jsdom): writes once per frame, leave resets and adds drift, no listeners without a fine pointer or with reduced motion, media change re-applies, cleanup removes listeners; verify it passes
-- [ ] 2.3 Write `tests/e2e/hex-field.spec.ts` for "Field is decorative", "Glow follows the pointer", "Pointer leaves", "Touch device drifts", "Reduced motion is static" and "Contrast with the glow under the lede"; verify it passes
+- [x] 2.1 Add the field markup and section defaults; implement `initField()` in `src/scripts/field.ts` and call it from `src/main.ts`; verify in `npm run dev` that the glow follows the mouse
+- [x] 2.2 Write `tests/unit/field.test.ts` (jsdom): writes once per frame, leave resets and adds drift, no listeners without a fine pointer or with reduced motion, media change re-applies, cleanup removes listeners; verify it passes
+- [x] 2.3 Write `tests/e2e/hex-field.spec.ts` for "Field is decorative", "Glow follows the pointer", "Pointer leaves", "Touch device drifts", "Reduced motion is static" and "Contrast with the glow under the lede"; verify it passes
 
 ## 3. Part 2 · About and Experience (was SITE-009)
 
