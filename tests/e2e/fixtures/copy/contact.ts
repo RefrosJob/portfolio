@@ -1,5 +1,5 @@
 // The Contact section's copy, from the design's Contact frame (SITE rev 7),
-// without the Résumé button (hidden until the PDF exists, Q-025).
+// with the Résumé button (RESUME-006, once the PDF exists, Q-025).
 // Whitespace is normalised before comparing.
 
 export const ADDRESS = 'refrosjob@gmail.com';
@@ -34,5 +34,6 @@ export const CONTACT_COPY = {
   profiles: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/robert-efros-67ab95217' },
     { label: 'GitHub', href: 'https://github.com/RefrosJob' },
+    { label: 'Résumé (PDF)', href: 'resume.pdf' },
   ],
 } as const;
