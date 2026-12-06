@@ -9,10 +9,10 @@
 - Add `@types/node` as an exact-pinned dev dependency (24.x, matching the Node 24 engine).
 - Split the type check into two configs. `tsconfig.json` covers `src` only: browser code, no Node types. A new `tsconfig.node.json` covers `scripts`, `tests` and `*.config.ts` with Node types. `npm run check` runs both.
 - Fix any type errors the new check finds in existing scripts, without changing what they do.
-- A unit test pins the two configs' coverage.
+- Unit tests pin the two configs' coverage and prove that a Node global in page code fails the compiler.
 
 Out of scope:
-- The SITE-002 review's minor sync-script findings (relative `SOURCE.md` path, the `unknown` version fallback, the `url()` and `@import` guards). They stay with SITE-002's PR, and the user decides.
+- The SITE-002 review's minor sync-script findings (relative `SOURCE.md` path, the `unknown` version fallback, the `url()` and `@import` guards). SITE-002 has merged; they are recorded in `Reviews/SITE-002/r1-reconciled.md` and the merged PR's notes, and become work only if the user asks.
 - New scripts or new checks: SITE-018/019 and RESUME add their own scripts, and this check then covers them.
 - CI: `ci.yml` already runs `npm run check`, so nothing changes there.
 
@@ -27,8 +27,8 @@ None.
 ## Impact
 
 - `package.json` (`@types/node`, the `check` script), `package-lock.json`, `tsconfig.json`, new `tsconfig.node.json`, `AGENTS.md` (gate line), possibly type-only fixes in `scripts/`.
-- Tests: `tests/unit/tsconfig.test.ts`.
-- SITE-019 adds `@types/node` "if not yet present". If SITE-019 lands first, this task keeps its pin. If this task lands first, SITE-019 has nothing to add.
+- Tests: `tests/unit/tsconfig.test.ts`, fixtures `tests/unit/fixtures/tsconfig/node-global.ts` and `browser-only.ts`.
+- SITE-019 now depends on this task. Its `process.env` helper in `scripts/` and the configs that import it are typed by `tsconfig.node.json`, so it never needs `node` in `tsconfig.json`.
 
 ## Pipeline
 
@@ -38,4 +38,4 @@ None.
 - Design docs: Reviews/SITE-002/r1-reconciled.md (F2), [[Architecture/README]] (stack and gates), [[Architecture/Features/SITE]]
 - Depends on: SITE-002
 - Size: S
-- Test suites: Vitest `tests/unit/tsconfig.test.ts`; `npm run check` with a deliberate type error, verified by hand
+- Test suites: Vitest `tests/unit/tsconfig.test.ts` (config coverage; browser config rejects a Node global); `npm run check` with a deliberate type error in a script, verified by hand

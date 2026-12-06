@@ -23,7 +23,7 @@ None.
 
 ## Impact
 
-- `vite.config.ts` (`preview.port`), `playwright.config.ts` (`baseURL`, `webServer.url`), the `preview` script (drops the fixed `--port`), `AGENTS.md`; `@types/node` if not yet present.
+- `vite.config.ts` (`preview.port`), `playwright.config.ts` (`baseURL`, `webServer.url`), the `preview` script (drops the fixed `--port`), `AGENTS.md`. Node types come from SITE-020's `tsconfig.node.json`, which covers `scripts/` and `*.config.ts`; never add `node` to `tsconfig.json`.
 - Tests: `tests/unit/preview-port.test.ts`.
 
 ## Pipeline
@@ -32,6 +32,6 @@ None.
 - Epic: [[Epics/SITE]]
 - Design: Not applicable — no visible UI (test tooling)
 - Design docs: Reviews/SITE-001/r1-reconciled.md (F1), [[Architecture/README]] (stack and gates)
-- Depends on: SITE-001
+- Depends on: SITE-001, SITE-020
 - Size: S
 - Test suites: Vitest `tests/unit/preview-port.test.ts`; Playwright run with `PW_PORT` set
