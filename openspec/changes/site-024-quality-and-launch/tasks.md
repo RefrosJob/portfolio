@@ -25,11 +25,11 @@
 
 ## 5. Part 4 · Launch (was SITE-017)
 
-- [ ] 5.1 Implement `scripts/launch-files.ts` (`findMissingFiles`) and `tests/unit/launch-check.test.ts` with its two fixtures for "Complete build passes", "Missing file fails", "Absolute site URL checked" and "External links ignored"; verify it passes
-- [ ] 5.2 Implement `scripts/launch-check.ts` and the `launch:check` script; verify it runs end to end on the current build (results in the implementation report)
-- [ ] 5.3 Add the `PW_LIVE`-gated `live` Playwright project, `tests/live/live.spec.ts` and `test:live`; verify "Not in the regular suites", and that `test:live` runs against the live URL (it fails until launch, which is expected; note it)
-- [ ] 5.4 Write `docs/launch.md` with the steps and the rollback from the spec; verify it against "Checklist complete" and "Rollback complete"
+- [x] 5.1 Implement `scripts/launch-files.ts` (`findMissingFiles`) and `tests/unit/launch-check.test.ts` with its two fixtures for "Complete build passes", "Missing file fails", "Absolute site URL checked" and "External links ignored"; verify it passes
+- [x] 5.2 Implement `scripts/launch-check.ts` and the `launch:check` script; verify it runs end to end on the current build (results in the implementation report)
+- [x] 5.3 Add the `PW_LIVE`-gated `live` Playwright project, `tests/live/live.spec.ts` and `test:live`; verify "Not in the regular suites", and that `test:live` runs against the live URL (it fails until launch, which is expected; note it)
+- [x] 5.4 Write `docs/launch.md` with the steps and the rollback from the spec; verify it against "Checklist complete" and "Rollback complete"
 
 ## 6. Gates
 
-- [ ] 6.1 Run `npm run check`, `npm test`, `npm run build`, `npm run test:e2e` and `npm run test:lighthouse`; all pass
+- [x] 6.1 Run `npm run check`, `npm test`, `npm run build`, `npm run test:e2e` and `npm run test:lighthouse`; all pass

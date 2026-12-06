@@ -7,6 +7,12 @@ import { previewBaseUrl } from './scripts/preview-port.ts';
 // dist/ and Vite's build lock) and a distinct `PW_PORT` each; see AGENTS.md.
 const baseURL = previewBaseUrl();
 
+// `npm run test:live` (PW_LIVE=1): only then is there a `live` project, run by
+// hand against the published site after a deploy (docs/launch.md), with no
+// local server. `test:e2e` and CI never see it.
+const live = process.env.PW_LIVE === '1';
+const LIVE_URL = 'https://refrosjob.github.io/portfolio/';
+
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
@@ -33,12 +39,27 @@ export default defineConfig({
         hasTouch: true,
       },
     },
+    ...(live
+      ? [
+          {
+            name: 'live',
+            testDir: 'tests/live',
+            use: {
+              ...devices['Desktop Chrome'],
+              viewport: { width: 1440, height: 900 },
+              baseURL: LIVE_URL,
+            },
+          },
+        ]
+      : []),
   ],
-  webServer: {
-    command: 'npm run build && npm run preview',
-    // WSL2 mirrored networking: a closed 127.0.0.1 port hangs; use localhost.
-    url: baseURL,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer: live
+    ? undefined
+    : {
+        command: 'npm run build && npm run preview',
+        // WSL2 mirrored networking: a closed 127.0.0.1 port hangs; use localhost.
+        url: baseURL,
+        reuseExistingServer: false,
+        timeout: 120_000,
+      },
 });
