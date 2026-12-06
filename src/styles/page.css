@@ -16,6 +16,32 @@ body {
   scroll-margin-top: 64px;
 }
 
+.s-landing {
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-16) 0 var(--space-16);
+  border-bottom: 1px solid var(--line);
+}
+
+.s-landing > .hx-container {
+  position: relative;
+  z-index: 1;
+}
+
+.s-landing__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.s-landing__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
 .s-landing__name {
   margin: 0;
   font-family: var(--font-display);
@@ -24,6 +50,47 @@ body {
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink);
+}
+
+.s-landing__role {
+  margin: calc(var(--space-4) * -1) 0 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--accent);
+  text-shadow: var(--glow-near);
+}
+
+.s-landing__lede {
+  margin: 0;
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--ink-muted);
+}
+
+.s-landing__lede strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.s-landing .hx-portrait {
+  width: 300px;
+  justify-self: center;
+}
+
+.s-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.s-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-16);
 }
 
 /* Footer: the design's inline styles on the Contact frame. */
@@ -37,10 +104,58 @@ body {
 }
 
 @media (max-width: 720px) {
-  /* DS display-xl: 44px/48px under 720px. */
+  .s-landing {
+    padding: var(--space-8) 0 var(--space-12);
+  }
+
+  .s-landing__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  /* Portrait first on phones; the DOM keeps the text first (Q-038). */
+  .s-landing__aside {
+    order: -1;
+  }
+
+  .s-landing .hx-portrait {
+    width: 168px;
+    justify-self: start;
+  }
+
+  /* DS display-xl: 48px/52px under 720px (Q-037). */
   .s-landing__name {
-    font-size: 44px;
-    line-height: 48px;
+    font-size: 48px;
+    line-height: 52px;
+  }
+
+  .s-landing__role {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .s-landing__lede {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .s-landing .hx-status {
+    border-radius: var(--radius-md);
+  }
+
+  .s-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .s-facts .hx-fact {
+    padding: var(--space-4);
+  }
+
+  .s-facts .hx-fact__value {
+    font-size: 28px;
+    line-height: 32px;
   }
 }
 
