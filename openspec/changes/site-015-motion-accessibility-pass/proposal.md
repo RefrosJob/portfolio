@@ -6,7 +6,7 @@ With every section built, the whole page must meet the motion budget (R10) and t
 
 ## What Changes
 
-- **Scroll reveals:** every section block carries `.hx-reveal` as the frames do; nothing outside the DS's `@supports` block hides content.
+- **Scroll reveals:** every section block except the landing (`hx-stagger`) carries `.hx-reveal` as the frames do; nothing outside the DS's `@supports` block hides content.
 - **Whole-page checks**, added as browser tests:
   - reveals end visible
   - reduced motion leaves no running animation anywhere

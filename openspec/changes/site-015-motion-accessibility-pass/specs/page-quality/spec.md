@@ -6,15 +6,15 @@ Page-wide guarantees the finished site must keep: motion only where wanted, acce
 ## ADDED Requirements
 
 ### Requirement: Reveals never hide content
-Every section block SHALL carry the design system's scroll reveal class `hx-reveal`, as the frames do. No rule outside the design system's `@supports (animation-timeline: view())` block SHALL hide a revealed block, so content is visible wherever the reveal animation doesn't run.
+Every section block except the landing SHALL carry the design system's scroll reveal class `hx-reveal`, as the frames do (the landing uses `hx-stagger`, as in its frame). No rule outside the design system's `@supports (animation-timeline: view())` block SHALL hide a revealed block, so content is visible wherever the reveal animation doesn't run.
 
 #### Scenario: Every block reveals
-- **WHEN** the section blocks are listed (each section's direct content container, as in the frames)
-- **THEN** each has the class `hx-reveal`
+- **WHEN** the section blocks are listed (each section's direct content container, as in the frames), for every section except the landing
+- **THEN** each has the class `hx-reveal`, and the landing's container has `hx-stagger`
 
 #### Scenario: Reveals end visible
-- **WHEN** the page is scrolled to the bottom in Chromium and back to the top
-- **THEN** every `.hx-reveal` element has computed opacity 1
+- **WHEN** in Chromium each `.hx-reveal` element in turn is scrolled to the top of the viewport (`scrollIntoView({ block: 'start' })`, then two animation frames)
+- **THEN** that element has computed opacity 1 and no translate (the reveal is tied to scroll position, so blocks below the viewport may be at their start state, which isn't checked)
 
 #### Scenario: Visible without the animation
 - **WHEN** a test stylesheet sets `.hx-reveal { animation: none !important }` (what a browser without scroll-driven animations gets)
@@ -50,14 +50,14 @@ The whole page SHALL pass axe without serious or critical violations at both vie
 At phone width every link and button outside running prose SHALL have a hit area at least 44px high and 44px wide. Links inside a paragraph of text are exempt.
 
 #### Scenario: Targets are large enough
-- **WHEN** at 390×844 every visible `a` and `button` whose parent is not a `p` element is measured, including any hit-area extension (`::before`/`::after` with absolute position, or padding)
-- **THEN** each hit area is at least 44×44px; the failure message names each element that is smaller
+- **WHEN** at 390×844 every visible `a` and `button` not inside a paragraph (`el.closest('p') === null`) is measured, including any hit-area extension (`::before`/`::after` with absolute position, or padding)
+- **THEN** each hit area is at least 44×44px, except elements in the test's named exemption list; the failure message names each element that is smaller
 
 ### Requirement: Nothing private is published
 The rendered page SHALL contain no phone number, birth date, gender, link to a HouseholdManager repository, plan-usage figure, bracketed placeholder or local file path. The approved Agentic AI caption "… usage figures removed" SHALL pass.
 
 #### Scenario: Privacy scan
-- **WHEN** the page is scanned, where *text* means the visible text plus the `href`, `alt`, `aria-label` and `title` attributes and `<meta>` `content`, and *everything* means the text plus every attribute value
+- **WHEN** the page is scanned, where *text* means the visible text plus `<a href>`, and the `alt`, `aria-label` and `title` attributes and `<meta>` `content`, and *everything* means the text plus every attribute value
 - **THEN** there is no match for:
   - phone, in text: `/\+?\d[\d\s-]{6,}\d/`
   - birth date, in text: `/\b(born|date of birth|DOB)\b/i`

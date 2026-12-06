@@ -10,11 +10,11 @@ The deploy workflow SHALL run only after the CI workflow completes successfully 
 
 #### Scenario: Trigger and commit
 - **WHEN** the deploy workflow file is parsed
-- **THEN** it triggers on `workflow_run` of the CI workflow with type `completed` and branch `main`, and on `workflow_dispatch`; and the checkout uses `github.event.workflow_run.head_sha` when present
+- **THEN** it triggers on `workflow_run` with `workflows` containing the `name` parsed from `ci.yml`, type `completed` and branch `main`, and on `workflow_dispatch`; and the checkout uses `github.event.workflow_run.head_sha` when present
 
 #### Scenario: Only pushes from this repository deploy
-- **WHEN** the deploy job's `if` condition is read
-- **THEN** for the `workflow_run` trigger it requires all of `github.event.workflow_run.conclusion == 'success'`, `github.event.workflow_run.event == 'push'`, `github.event.workflow_run.head_branch == 'main'` and `github.event.workflow_run.head_repository.full_name == github.repository`
+- **WHEN** the deploy job's `if` condition is read, whitespace normalised
+- **THEN** it equals exactly: `vars.SITE_LIVE == 'true' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository))`
 
 #### Scenario: CI runs on push to main
 - **WHEN** `ci.yml` is parsed
@@ -24,8 +24,8 @@ The deploy workflow SHALL run only after the CI workflow completes successfully 
 The deploy job SHALL run only when the repository variable `SITE_LIVE` is `true`. Otherwise it SHALL be skipped, leaving the currently published site untouched.
 
 #### Scenario: Gate in the job condition
-- **WHEN** the deploy job's `if` condition is read
-- **THEN** it requires `vars.SITE_LIVE == 'true'` for both triggers
+- **WHEN** the exact condition above is evaluated (by a small evaluator in the test) for: a fork pull request's CI run whose branch is `main`; a push to `main` with `SITE_LIVE` `false`; a push to `main` with `SITE_LIVE` `true`; a failed CI run for a push to `main`; a dispatch with `SITE_LIVE` `true`; a dispatch with `SITE_LIVE` `false`
+- **THEN** it is true only for the push with `SITE_LIVE` `true` and the dispatch with `SITE_LIVE` `true`
 
 ### Requirement: Least privilege and single deployment
 The workflow SHALL request only `contents: read`, `pages: write` and `id-token: write`, deploy to the `github-pages` environment, and allow one deployment at a time.

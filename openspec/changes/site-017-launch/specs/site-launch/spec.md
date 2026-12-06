@@ -9,12 +9,16 @@ The checks around go-live: a readiness gate before the deploy is switched on, a 
 `npm run launch:check` SHALL build the site, run the browser suite and the Lighthouse gate, run the private-assets guard on `dist/`, confirm that `dist/` contains `index.html`, `og-image.png`, `favicon.svg` and `apple-touch-icon.png`, and fail if any check fails or if `dist/index.html` links to a local file missing from `dist/`.
 
 #### Scenario: Complete build passes
-- **WHEN** `findMissingFiles` runs on a fixture `dist` whose `index.html` links only to files it contains, including `/portfolio/`-prefixed URLs and hashed asset names
+- **WHEN** `findMissingFiles` runs on a fixture `dist` whose `index.html` links only to files it contains, including `/portfolio/`-prefixed URLs, hashed asset names, an `img` with `srcset`, the SITE-004 meta set (description, `og:type`, `og:image` as an absolute site URL, `og:image:width`, `twitter:card`) and the viewport meta
 - **THEN** it returns no missing files
 
 #### Scenario: Missing file fails
 - **WHEN** `findMissingFiles` runs on a fixture `dist` whose `index.html` links to `/portfolio/resume.pdf`, which the fixture lacks
 - **THEN** it returns `resume.pdf`, and `launch:check` would exit non-zero naming it
+
+#### Scenario: Absolute site URL checked
+- **WHEN** the fixture's `index.html` links to `https://refrosjob.github.io/portfolio/resume.pdf`, which the fixture lacks
+- **THEN** it returns `resume.pdf`
 
 #### Scenario: External links ignored
 - **WHEN** the fixture's `index.html` also links to `https://github.com/RefrosJob` and `mailto:` and `#contact` URLs
