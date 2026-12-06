@@ -15,11 +15,11 @@
 
 ## 3. Part 3 · Public résumé PDF (was RESUME-002)
 
-- [ ] 3.1 Add `pdf-lib` and `pdfjs-dist` (exact-pinned); implement `scripts/resume/pdf-checks.ts` and `scripts/resume/pdf.ts` and the `resume:pdf` script; run it and commit `public/resume.pdf`
-- [ ] 3.2 Verify "Overflow fails the build" by hand with `RESUME_TEST_OVERFLOW=1` (output in the implementation report)
-- [ ] 3.3 Add `tests/unit/resume-pdf.test.ts` for "Page size and count", "Reading order", "Fonts embedded", "Links", "Metadata", "No phone in the public PDF" and "Phone refuses the write"; verify it passes
-- [ ] 3.4 Add `tests/e2e/resume-current.spec.ts` for "Served by the site" and "Not stale"; verify it passes, and that it fails after a temporary change to a site fact (then revert)
-- [ ] 3.5 Add the AGENTS.md line on regenerating the PDF; open the PDF and compare with the *Main* frame (screenshot in the implementation report)
+- [x] 3.1 Add `pdf-lib` and `pdfjs-dist` (exact-pinned); implement `scripts/resume/pdf-checks.ts` and `scripts/resume/pdf.ts` and the `resume:pdf` script; run it and commit `public/resume.pdf`
+- [x] 3.2 Verify "Overflow fails the build" by hand with `RESUME_TEST_OVERFLOW=1` (output in the implementation report)
+- [x] 3.3 Add `tests/unit/resume-pdf.test.ts` for "Page size and count", "Reading order", "Fonts embedded", "Links", "Metadata", "No phone in the public PDF" and "Phone refuses the write"; verify it passes
+- [x] 3.4 Add `tests/e2e/resume-current.spec.ts` for "Served by the site" and "Not stale"; verify it passes, and that it fails after a temporary change to a site fact (then revert)
+- [x] 3.5 Add the AGENTS.md line on regenerating the PDF; open the PDF and compare with the *Main* frame (screenshot in the implementation report)
 
 ## 4. Part 4 · Résumé buttons on the site (was RESUME-004)
 

@@ -18,6 +18,7 @@
     "test:e2e": "playwright test",
     "test:lighthouse": "node scripts/lighthouse.ts",
     "test:live": "PW_LIVE=1 playwright test --project live",
+    "resume:pdf": "node scripts/resume/pdf.ts",
     "launch:check": "node scripts/launch-check.ts",
     "ds": "node scripts/design-system/generate.ts",
     "ds:sync": "node scripts/sync-design-system.ts"
@@ -34,6 +35,8 @@
     "chrome-launcher": "1.2.3",
     "jsdom": "31.0.1",
     "lighthouse": "13.7.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
     "typescript": "7.0.2",
     "vite": "8.4.1",
     "vitest": "5.1.2",
