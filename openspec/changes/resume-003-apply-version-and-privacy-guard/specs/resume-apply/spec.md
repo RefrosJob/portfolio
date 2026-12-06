@@ -17,7 +17,7 @@ The apply résumé, with the phone, built only on Robert's machine from an untra
 - **THEN** it exits non-zero with a message naming the file, its expected shape `{ "phone": "…" }`, and that it must never be committed; nothing is written
 
 #### Scenario: Invalid private file
-- **WHEN** the private file isn't JSON, or `phone` is missing or has fewer than 7 digits
+- **WHEN** the private file isn't JSON, or `phone` is missing, has fewer than 7 digits, or isn't in international form `+<country code><space or dash><number>` (e.g. `+37255555555`)
 - **THEN** it exits non-zero naming the problem
 
 ### Requirement: Public build never reads the phone
@@ -28,7 +28,7 @@ The public print page and PDF SHALL be built without reading the private file.
 - **THEN** its HTML contains no `0000 0000` and no phone item
 
 ### Requirement: Privacy guard
-`npm test` SHALL fail if a tracked text file contains an international phone number, if the public PDF's text contains a phone-like number, or, when the private file exists, if its phone's significant digits appear in any tracked file or the public PDF in any formatting. Significant digits are the phone's digits without its country code; they match when they occur in order with only spaces, dashes, dots or parentheses between them. Ignored paths (`resume.private.json`, `out/`) SHALL be listed in `.gitignore`.
+`npm test` SHALL fail if a tracked text file contains an international phone number, if the public PDF's text contains a phone-like number, or, when the private file exists, if its phone's significant digits appear in any tracked file or the public PDF in any formatting. Significant digits are the phone's digits after its country code (the digits between `+` and the first separator); they match when they occur in order with only spaces, dashes, dots or parentheses between them. Ignored paths (`resume.private.json`, `out/`) SHALL be listed in `.gitignore`.
 
 #### Scenario: Patterns
 - **WHEN** `findPhones` checks `call +372 5555 5555`, `+1 (555) 010-9999`, `2019 → 2021`, `viewBox="0 0 1200 630"` and `linkedin.com/in/robert-efros-67ab95217` with the international pattern `/\+\d{1,3}[\s-]?\(?\d[\d\s()-]{5,}\d/`
