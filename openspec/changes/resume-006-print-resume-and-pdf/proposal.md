@@ -91,10 +91,10 @@ Out of scope:
 - `scripts/design-system/compile-tokens.ts` and the generator script; new `tests/unit/print-tokens.test.ts` and its golden fixture.
 
 ### Part 2 · Résumé print page from the site's content (was RESUME-001)
-- `scripts/preview-port.ts` (from SITE-022): adds `resumePort()`, used for every résumé preview.
 
 - New `resume/index.html`, `resume/resume.css`, `resume/main.ts`, `vite.resume.config.ts`, `scripts/resume/site-facts.ts`, `scripts/resume/fill-slots.ts`; `data-cv` attributes in `index.html`; the `build` script; `.gitignore` (`build/`).
 - Tests: `tests/unit/site-facts.test.ts`, `tests/unit/resume-single-source.test.ts`, `tests/e2e/resume-page.spec.ts`, `tests/e2e/fixtures/copy/resume-main.ts`.
+- `scripts/preview-port.ts` (from SITE-022): adds `resumePort()`, used for every résumé preview.
 
 ### Part 3 · Public résumé PDF (was RESUME-002)
 
