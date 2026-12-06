@@ -21,8 +21,5 @@ export const AGENTIC_COPY = {
     alt: "PipeBoard showing this project's three epics: BASELINE in design review, RESUME and SITE in design",
     caption: "PipeBoard, the pipeline's dashboard: this very project · usage figures removed",
   },
-  privateTitle: 'What stays private',
-  privateText:
-    "Configs, prompts and code stay private. This shows how the work flows, not how it's wired.",
   done: { alt: 'A small orange pixel robot, hopping happily', caption: 'merged' },
 } as const;

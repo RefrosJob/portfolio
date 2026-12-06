@@ -46,8 +46,6 @@ test('Copy matches the design', async ({ page, problems }) => {
     AGENTIC_COPY.legend,
   ]);
   expect(await textOf(s.locator('.s-shot-row figcaption'))).toBe(AGENTIC_COPY.screenshot.caption);
-  expect(await textOf(s.locator('.s-private .hx-label'))).toBe(AGENTIC_COPY.privateTitle);
-  expect(await textOf(s.locator('.s-private p'))).toBe(AGENTIC_COPY.privateText);
   expect(await textOf(s.locator('.s-shot-row .s-agentic__bot .hx-label'))).toBe(
     AGENTIC_COPY.done.caption,
   );

@@ -6,7 +6,7 @@ The Agentic AI section: how Robert's agent pipeline works, the decisions he keep
 ## Requirements
 
 ### Requirement: Agentic AI content
-The section SHALL show its two paragraphs, the six flow steps `01 Design` "I approve every design", `02 Spec` "Specs and tasks", `03 Build` "One agent per task", `04 Review` "Two models, reconciled", `05 E2E` "Tests in a browser", `06 Merge` "I merge, nobody else", the footer line and legend, the screenshot caption and the "What stays private" card, with exactly the text of the frame (rev 7).
+The section SHALL show its two paragraphs, the six flow steps `01 Design` "I approve every design", `02 Spec` "Specs and tasks", `03 Build` "One agent per task", `04 Review` "Two models, reconciled", `05 E2E` "Tests in a browser", `06 Merge` "I merge, nobody else", the footer line and legend, and the screenshot caption, with exactly the text of the frame (rev 7). The frame's "What stays private" card SHALL NOT be shown: it is internal design information.
 
 #### Scenario: Copy matches the design
 - **WHEN** the built page is opened
