@@ -8,9 +8,9 @@ Implement the parts in order. Each part keeps its own context, decisions and ris
 
 SITE-022's PR review (F1) found that a distinct `PW_PORT` keeps parallel runs apart only across worktrees. Two runs in one worktree still share Vite's build lock (Vite 8.4 locks `build` as well as `preview`, per `config.cacheDir`), `dist/` (the second build empties it while the first run's preview serves it) and Playwright's `test-results/`. Making those paths depend on the port was rejected: `dist/` is read by the fonts build test, `launch:check` (Part 4), the résumé fact extraction (RESUME-006) and the deploy workflow. So the rule is about where runs happen, and the `AGENTS.md` line becomes:
 
-"Parallel browser-test or Lighthouse runs need separate worktrees: run at most one `npm run build`, `test:e2e` or `test:lighthouse` at a time in one worktree. Runs in different worktrees on one machine each need a distinct `PW_PORT`."
+"Parallel browser-test or Lighthouse runs need separate worktrees: never run two of `npm run build`, `npm run preview`, `test:e2e` or `test:lighthouse` at the same time in one worktree. Runs in different worktrees on one machine each need a distinct `PW_PORT`."
 
-The README's `npm run check` row names both type-check configs (`tsconfig.json` and `tsconfig.node.json`), as `AGENTS.md` already does. The pipeline's own reviewer setup lives outside this repo; the spec role passes the rule on to the secretary.
+The README follows suit: its `npm run check` row names both type-check configs (`tsconfig.json` and `tsconfig.node.json`), as `AGENTS.md` already does, and its `npm run preview` row replaces "give parallel runs distinct ports" with "parallel runs need separate worktrees and a distinct `PW_PORT` each; see AGENTS.md". The header comments of `playwright.config.ts` and `scripts/preview-port.ts`, which say a distinct port keeps parallel runs apart, point to the same rule. `tests/unit/docs-rules.test.ts` pins the wording: AGENTS.md contains the rule's sentence about separate worktrees and names `npm run preview`, and the README's preview row says "separate worktrees", so the docs can't drift back. The pipeline's own reviewer setup lives outside this repo; the spec role passes the rule on to the secretary.
 
 ## Part 1 · No dead menu button without JavaScript (was SITE-021)
 
