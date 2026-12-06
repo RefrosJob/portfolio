@@ -44,7 +44,7 @@ The page SHALL have a 64px-high nav, labelled "Sections", that stays at the top 
 - **THEN** the brand is visible and none of the six nav links is visible
 
 ### Requirement: In-page links
-Nav links, the brand and "Back to top" SHALL be plain anchors (`<a href="#id">`) that work without JavaScript. Following one SHALL bring its target into view with the heading below the sticky nav (64px scroll margin), and update the URL hash. Scrolling SHALL be smooth, except when the user prefers reduced motion. Loading the page with a hash SHALL open it at that section.
+Nav links, the brand and "Back to top" SHALL be plain anchors (`<a href="#id">`) that work without JavaScript. Following one SHALL bring its target into view with the heading below the sticky nav (64px scroll margin), and update the URL hash. Scrolling SHALL be smooth when scripting is enabled and the user does not prefer reduced motion; otherwise in-page links SHALL jump (no smooth scroll without JavaScript, so a deep link's load-time scroll cannot race the web-font swap). Loading the page with a hash SHALL open it at that section.
 
 #### Scenario: Each nav link reaches its section
 - **WHEN** at 1440×900 each of the six nav links is clicked in turn
@@ -65,6 +65,10 @@ Nav links, the brand and "Back to top" SHALL be plain anchors (`<a href="#id">`)
 #### Scenario: Smooth scrolling follows the motion preference
 - **WHEN** the page is opened with `prefers-reduced-motion: no-preference`, and again with `reduce`
 - **THEN** the root element's computed `scroll-behavior` is `smooth` in the first case and `auto` in the second
+
+#### Scenario: Deep links jump without JavaScript
+- **WHEN** the page is opened with JavaScript disabled and `prefers-reduced-motion: no-preference`, at 1440×900 and at 390×844
+- **THEN** the root element's computed `scroll-behavior` is `auto`
 
 ### Requirement: Footer
 The Contact section SHALL end with the footer: `Robert Efros · Tallinn · 2026` and a `Back to top ↑` link to `#top`; the two sit side by side above 720px and stack at 720px and less.

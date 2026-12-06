@@ -71,16 +71,23 @@ Spec vault: `/mnt/f/Dev/ProjectSpec/Portfolio and Claude Resume artifact/`
 ## Layout
 
 - `index.html`: the whole page markup (static).
-- `src/main.ts`: entry; imports styles, starts the menu (and later the field).
-- `src/scripts/`: the small TS modules (menu, pointer field).
+- `src/main.ts`: entry; imports styles, starts the menu, the landing field,
+  the Contact Copy field and the email fallback dialog.
+- `src/scripts/`: the small TS modules (`menu`, `field`, `copy`,
+  `email-dialog`).
 - `src/styles/`: `index.css` (imports), `fonts.css`, `page.css`,
   `generated/` (tokens.css, hx.css; git-ignored).
+- `resume/`: the print résumé page (`index.html`, `main.ts`, `resume.css`);
+  its facts come from the site's `data-cv` elements.
 - `design-system/`: vendored DS v1 (`tokens.json`, `bundle.css`, `SOURCE.md`).
-- `scripts/`: build-time Node scripts (design-system generation and sync),
-  type-checked with Node types.
-- `public/`: files served unhashed (`og-image.png`, later `resume.pdf`).
+- `scripts/`: build-time Node scripts, type-checked with Node types:
+  `design-system/` (generation), `sync-design-system.ts`, `preview-port.ts`,
+  `lighthouse*.ts`, `launch-*.ts`, `resume/` (`npm run resume:pdf`).
+- `public/`: files served unhashed (`og-image.png`, `favicon.svg`,
+  `apple-touch-icon.png`, `resume.pdf`).
+- `docs/launch.md`: launch checklist and rollback.
 - `tests/unit/` (Vitest), `tests/e2e/` (Playwright; `support/` holds the axe
-  helper and console-error fixture).
+  helper and console-error fixture); `tests/live/` (only under `PW_LIVE=1`).
 
 ## Conventions
 
