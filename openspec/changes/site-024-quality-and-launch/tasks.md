@@ -2,7 +2,8 @@
 
 ## 1. Shared: parallel runs (before Part 1)
 
-- [ ] 1.1 Replace the `AGENTS.md` line "Parallel browser-test runs on one machine: give each a distinct `PW_PORT`." with the wording in design.md (separate worktrees, one run per worktree at a time, distinct `PW_PORT` across worktrees), and name both type-check configs in the README's `npm run check` row; verify both by reading them back
+- [ ] 1.1 Replace the `AGENTS.md` line "Parallel browser-test runs on one machine: give each a distinct `PW_PORT`." with the rule in design.md; in the README, name both type-check configs in the `npm run check` row and replace the parallel-run advice in the `npm run preview` row; point the header comments of `playwright.config.ts` and `scripts/preview-port.ts` at the rule
+- [ ] 1.2 Add `tests/unit/docs-rules.test.ts` asserting the AGENTS.md rule (separate worktrees, `npm run preview` named) and the README preview row ("separate worktrees"); verify it passes, and fails with the old AGENTS.md line
 
 ## 2. Part 1 · No dead menu button without JavaScript (was SITE-021)
 

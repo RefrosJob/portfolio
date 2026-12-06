@@ -11,7 +11,7 @@
 - [ ] 2.3 Add the `data-cv` attributes to `index.html` per the key table (wrapping spans where needed); verify "Site unchanged to the eye" (the full e2e suite passes)
 - [ ] 2.4 Add `tests/unit/resume-single-source.test.ts` for "No duplicated sentences"; verify it passes after a build
 - [ ] 2.5 Write `tests/e2e/fixtures/copy/resume-main.ts` and `tests/e2e/resume-page.spec.ts` (opens the print page from its `http://localhost` preview) for "Copy matches the design", "Print theme and fonts", "Fits the sheet", "Same skills" and "No duplicated sentences"; verify it passes; compare with the *Main* frame (screenshot in the implementation report)
-- [ ] 2.6 Verify "Two runs at once with the résumé preview" by hand: `PW_PORT=4174 npm run test:e2e` and `PW_PORT=4175 npm run test:e2e` at the same time both pass (both outputs in the implementation report)
+- [ ] 2.6 Verify "Two runs at once with the résumé preview" by hand: in two worktrees on one machine, `PW_PORT=4174 npm run test:e2e` in one and `PW_PORT=4175 npm run test:e2e` in the other, at the same time; both pass (both outputs in the implementation report)
 
 ## 3. Part 3 · Public résumé PDF (was RESUME-002)
 

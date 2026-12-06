@@ -88,5 +88,5 @@ The preview server and the browser tests SHALL use the port given in the environ
 - **THEN** the helper throws an error naming `PW_PORT` and the value
 
 #### Scenario: Two runs at once
-- **WHEN** `PW_PORT=4174 npm run test:e2e` and `PW_PORT=4175 npm run test:e2e` run at the same time on one machine
+- **WHEN** `PW_PORT=4174 npm run test:e2e` and `PW_PORT=4175 npm run test:e2e` run at the same time in two worktrees on one machine
 - **THEN** both pass

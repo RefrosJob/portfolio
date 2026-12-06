@@ -51,7 +51,7 @@ Text that only the résumé has SHALL exist once, in the print page. A sentence 
 - **THEN** none is found; the failure names each duplicate
 
 ### Requirement: Résumé preview port follows the site's
-The résumé preview SHALL use the port from `resumePort()` in `scripts/preview-port.ts`: `RESUME_PORT` when set, otherwise the site's preview port (`PW_PORT`, default 4173) plus 7. An invalid value SHALL fail with an error naming the variable and the value. Every place that serves or opens the print page SHALL use this helper, so parallel browser-test runs with distinct `PW_PORT` values never collide on the résumé preview.
+The résumé preview SHALL use the port from `resumePort()` in `scripts/preview-port.ts`: `RESUME_PORT` when set, otherwise the site's preview port (`PW_PORT`, default 4173) plus 7. An invalid value SHALL fail with an error naming the variable and the value. Every place that serves or opens the print page SHALL use this helper, so parallel browser-test runs in separate worktrees with distinct `PW_PORT` values never collide on the résumé preview.
 
 #### Scenario: Default résumé port
 - **WHEN** `resumePort` runs with neither `PW_PORT` nor `RESUME_PORT` set
@@ -70,6 +70,6 @@ The résumé preview SHALL use the port from `resumePort()` in `scripts/preview-
 - **THEN** `resumePort` throws an error naming the variable and the value
 
 #### Scenario: Two runs at once with the résumé preview
-- **WHEN** `PW_PORT=4174 npm run test:e2e` and `PW_PORT=4175 npm run test:e2e` run at the same time on one machine after this change
+- **WHEN** `PW_PORT=4174 npm run test:e2e` and `PW_PORT=4175 npm run test:e2e` run at the same time in two worktrees on one machine after this change
 - **THEN** both pass
 

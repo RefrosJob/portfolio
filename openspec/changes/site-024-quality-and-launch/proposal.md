@@ -31,6 +31,11 @@ The new site replaces the old one at `refrosjob.github.io/portfolio/`, the URL o
 
 ## What Changes
 
+### Shared: parallel runs (before Part 1)
+
+- The `AGENTS.md` parallel-run rule becomes: "Parallel browser-test or Lighthouse runs need separate worktrees: never run two of `npm run build`, `npm run preview`, `test:e2e` or `test:lighthouse` at the same time in one worktree. Runs in different worktrees on one machine each need a distinct `PW_PORT`." The README rows and two code comments follow it, and a unit test pins the wording.
+- Out of scope: per-port build output (`dist/` has four readers; design.md).
+
 ### Part 1 · No dead menu button without JavaScript (was SITE-021)
 
 - When scripting is off, the menu button is not shown. This uses CSS only: `@media (scripting: none) { .hx-root .hx-menu-btn { display: none; } }` in `src/styles/page.css`. With scripting on, nothing changes, and nothing flashes while the module loads.
@@ -107,7 +112,7 @@ Out of scope:
 
 ### Shared: parallel runs (before Part 1)
 
-- `AGENTS.md` (parallel-run line), `README.md` (`npm run check` row). From SITE-022's PR review, F1.
+- `AGENTS.md` (parallel-run line), `README.md` (`npm run check` and `npm run preview` rows), header comments of `playwright.config.ts` and `scripts/preview-port.ts`; new `tests/unit/docs-rules.test.ts`. From SITE-022's PR review, F1.
 
 ### Part 1 · No dead menu button without JavaScript (was SITE-021)
 
@@ -145,6 +150,7 @@ Out of scope:
 - Size: L (one implementer run with a context relay between parts)
 - Split: Needs every section (SITE-023) for its page-wide checks and SITE-022's preview-port helper and deploy workflow, so it comes last in SITE.
 - Test suites:
+  - Shared (before Part 1): Vitest `tests/unit/docs-rules.test.ts`
   - Part 1: Playwright `tests/e2e/menu-no-js.spec.ts` (phone project, plus one desktop check)
   - Part 2: Playwright `tests/e2e/page-quality.spec.ts` (desktop and phone)
   - Part 3: Vitest `tests/unit/lighthouse-score.test.ts`; `npm run test:lighthouse`
