@@ -161,9 +161,14 @@ Out of scope:
 - `gamedev-zone`: the Gamedev section's Godot-coloured pixel zone and its content. (part 7)
 
 ### Modified Capabilities
+- `site-build`: the axe helper in the browser tests waits only for time-based animations (shared test support, before Part 1; SITE-007 PR review, F1).
 None.
 
 ## Impact
+
+### Shared test support (before Part 1)
+
+- `tests/e2e/support/axe.ts` (animation wait), new `tests/e2e/axe-helper.spec.ts`.
 
 ### Part 1 · Landing hex field (pointer-lit honeycomb) (was SITE-008)
 
@@ -224,6 +229,7 @@ None.
 - Size: L (one implementer run with a context relay between parts)
 - Split: Starts when SITE-007 (landing) has landed; the hex field and the email dialog build on it. SITE-024's page-wide quality checks need every section in place, so this task lands before SITE-024.
 - Test suites:
+  - Shared (before Part 1): Playwright `tests/e2e/axe-helper.spec.ts`; the fix in `tests/e2e/support/axe.ts`
   - Part 1: Vitest `tests/unit/field.test.ts`; Playwright `tests/e2e/hex-field.spec.ts`
   - Part 2: Playwright `tests/e2e/about-experience.spec.ts` (desktop and phone)
   - Part 3: Playwright `tests/e2e/projects.spec.ts` (desktop and phone)

@@ -2,6 +2,8 @@
 
 ## How to work through this change
 
+Before Part 1, fix the shared axe helper (`tasks.md` section 1; SITE-007 PR review, F1). It waits for every finite animation to finish before scanning, but a scroll-driven animation (`animation-timeline: view()`, as on the DS `.hx-reveal` that Parts 2, 6 and 7 keep from the frames) only finishes once its element is scrolled into view. Below the fold its `finished` promise never resolves, so every axe scan run without reduced motion would wait until the test timeout. The fix filters on `a.timeline instanceof DocumentTimeline`, which keeps the landing stagger and other time-based animations, and drops scroll and view timelines. The helper scans the page as it is, so an element still at its reveal start state is scanned at that opacity. That is what a visitor sees before scrolling, and SITE-024's page-quality checks cover each block revealed.
+
 Implement the parts in order. Each part keeps its own context, decisions and risks below. Commit after each part (a natural point for a context relay), with that part's own verify steps from `tasks.md` passing. The repo gates run once at the end, in the last section of `tasks.md`.
 
 ## Part 1 · Landing hex field (pointer-lit honeycomb) (was SITE-008)
