@@ -23,4 +23,4 @@
 
 ## 4. Gates
 
-- [ ] 4.1 Run `npm run check`, `npm test`, `npm run build` and `npm run test:e2e`; all pass
+- [x] 4.1 Run `npm run check`, `npm test`, `npm run build` and `npm run test:e2e`; all pass
