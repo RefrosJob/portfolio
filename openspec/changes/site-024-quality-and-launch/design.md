@@ -4,6 +4,14 @@
 
 Implement the parts in order. Each part keeps its own context, decisions and risks below. Commit after each part (a natural point for a context relay), with that part's own verify steps from `tasks.md` passing. The repo gates run once at the end, in the last section of `tasks.md`.
 
+## Shared: parallel runs (before Part 1)
+
+SITE-022's PR review (F1) found that a distinct `PW_PORT` keeps parallel runs apart only across worktrees. Two runs in one worktree still share Vite's build lock (Vite 8.4 locks `build` as well as `preview`, per `config.cacheDir`), `dist/` (the second build empties it while the first run's preview serves it) and Playwright's `test-results/`. Making those paths depend on the port was rejected: `dist/` is read by the fonts build test, `launch:check` (Part 4), the résumé fact extraction (RESUME-006) and the deploy workflow. So the rule is about where runs happen, and the `AGENTS.md` line becomes:
+
+"Parallel browser-test or Lighthouse runs need separate worktrees: run at most one `npm run build`, `test:e2e` or `test:lighthouse` at a time in one worktree. Runs in different worktrees on one machine each need a distinct `PW_PORT`."
+
+The README's `npm run check` row names both type-check configs (`tsconfig.json` and `tsconfig.node.json`), as `AGENTS.md` already does. The pipeline's own reviewer setup lives outside this repo; the spec role passes the rule on to the secretary.
+
 ## Part 1 · No dead menu button without JavaScript (was SITE-021)
 
 ### Context

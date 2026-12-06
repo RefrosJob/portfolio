@@ -105,6 +105,10 @@ Out of scope:
 
 ## Impact
 
+### Shared: parallel runs (before Part 1)
+
+- `AGENTS.md` (parallel-run line), `README.md` (`npm run check` row). From SITE-022's PR review, F1.
+
 ### Part 1 · No dead menu button without JavaScript (was SITE-021)
 
 - `src/styles/page.css` (one rule).
