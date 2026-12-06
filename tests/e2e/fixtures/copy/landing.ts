@@ -8,6 +8,7 @@ export const LANDING_COPY = {
   lede: "I turn detailed designs into fast, polished interfaces and build the services behind them, and I'm always open to new stacks and new kinds of products. Five years on betting products for US clients at Coolbet; most recently, org-structure tools at Yester.",
   ctas: [
     { label: 'Email me', href: 'mailto:refrosjob@gmail.com' },
+    { label: 'Résumé (PDF)', href: 'resume.pdf' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/robert-efros-67ab95217' },
     { label: 'GitHub', href: 'https://github.com/RefrosJob' },
   ],

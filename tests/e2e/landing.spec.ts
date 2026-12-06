@@ -96,13 +96,27 @@ test('CTA targets', async ({ page }) => {
   expect(ctas.map(({ label, href }) => ({ label, href }))).toEqual(
     LANDING_COPY.ctas.map((c) => ({ ...c })),
   );
-  expect(ctas.map((c) => c.target)).toEqual([null, null, null]);
+  expect(ctas).toHaveLength(4);
+  expect(ctas.map((c) => c.target)).toEqual([null, null, null, null]);
   expect(ctas.map((c) => c.cls)).toEqual([
     'hx-btn',
     'hx-btn hx-btn--ghost',
     'hx-btn hx-btn--ghost',
+    'hx-btn hx-btn--ghost',
   ]);
-  await expect(page.locator('a[href*="resume.pdf"]')).toHaveCount(0);
+});
+
+test('Résumé opens the PDF', async ({ page, request }) => {
+  await page.goto('');
+  const button = landing(page).locator('.s-actions').getByRole('link', { name: 'Résumé (PDF)' });
+  await expect(button).toHaveCount(1);
+  await expect(button).not.toHaveAttribute('download');
+  // Requested, not clicked: a navigation to a PDF downloads in headless Chromium.
+  const href = await button.evaluate((a: HTMLAnchorElement) => a.href);
+  expect(new URL(href).pathname).toBe('/portfolio/resume.pdf');
+  const response = await request.get(href);
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toMatch(/^application\/pdf/);
 });
 
 test('Chips in order with the learning style', async ({ page }) => {

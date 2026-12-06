@@ -110,9 +110,13 @@ test('Profile links', async ({ page }) => {
   expect(read.map((l) => ({ label: norm(l.label), href: l.href }))).toEqual(
     CONTACT_COPY.profiles.map((p) => ({ ...p })),
   );
-  for (const i of [0, 1]) await expect(links.nth(i)).toHaveClass('hx-btn hx-btn--ghost');
-  await expect(page.locator('#contact a[href*="resume.pdf"]')).toHaveCount(0);
-  await expect(page.locator('#contact').getByText('Résumé')).toHaveCount(0);
+  await expect(links).toHaveCount(3);
+  for (const i of [0, 1, 2]) await expect(links.nth(i)).toHaveClass('hx-btn hx-btn--ghost');
+  expect(await links.evaluateAll((els) => els.map((a) => a.getAttribute('target')))).toEqual([
+    null,
+    null,
+    null,
+  ]);
 });
 
 test('Accessibility of Contact', async ({ page }) => {
