@@ -24,17 +24,17 @@
 
 ## 5. Part 4 · Contact (was SITE-011)
 
-- [ ] 5.1 Implement `copyText()` and `bindCopyField()` in `src/scripts/copy.ts`; write `tests/unit/copy.test.ts` (success, rejection, missing API, label and status states, reset after 2500ms, restart on a second click, cleanup); verify it passes
-- [ ] 5.2 Build the Contact body from the frame (before the footer), bind the inline Copy in `src/main.ts`, and port the `s-*` rules into `page.css`; verify `npm run build` and `npm run check` pass
-- [ ] 5.3 Write `tests/e2e/fixtures/copy/contact.ts` and `tests/e2e/contact.spec.ts` for "Offer copy and links", "Copy succeeds", "Copy blocked", "Copy on phones", "Profile links" and "Accessibility of Contact"; verify it passes on both projects
+- [x] 5.1 Implement `copyText()` and `bindCopyField()` in `src/scripts/copy.ts`; write `tests/unit/copy.test.ts` (success, rejection, missing API, label and status states, reset after 2500ms, restart on a second click, cleanup); verify it passes
+- [x] 5.2 Build the Contact body from the frame (before the footer), bind the inline Copy in `src/main.ts`, and port the `s-*` rules into `page.css`; verify `npm run build` and `npm run check` pass
+- [x] 5.3 Write `tests/e2e/fixtures/copy/contact.ts` and `tests/e2e/contact.spec.ts` for "Offer copy and links", "Copy succeeds", "Copy blocked", "Copy on phones", "Profile links" and "Accessibility of Contact"; verify it passes on both projects
 - [ ] 5.4 Compare the section at 1440 and 390px with the frame (screenshots in the implementation report)
 
 ## 6. Part 5 · Email fallback dialog (was SITE-012)
 
-- [ ] 6.1 Add the `<dialog>` markup (from the *Email dialog* frames) as a direct child of `<body>`, and `data-email-trigger` / `data-email-subject` on the five links; verify `npm run build` succeeds and the five links keep their hrefs
-- [ ] 6.2 Implement `initEmailDialog()` in `src/scripts/email-dialog.ts` (delegated triggers without `preventDefault`, subject text, Copy binding, scroll lock, Tab cycle, backdrop click, focus return) and wire it in `src/main.ts` with the phone-menu hook; verify by hand in `npm run dev`
-- [ ] 6.3 Write `tests/unit/email-dialog.test.ts` (trigger delegation, default not prevented, subject text, focus return, menu hook, cleanup); verify it passes
-- [ ] 6.4 Write `tests/e2e/email-fallback.spec.ts` for "Mail link not cancelled", "Every trigger opens the dialog", "Subject shown only for subject buttons", "Focus in, trapped, and back", "Backdrop click and scroll lock", "Phone menu returns focus to the menu button", "Copy from the dialog", "Desktop panel and phone sheet" and "Mounted at the root, accessible"; verify it passes on both projects
+- [x] 6.1 Add the `<dialog>` markup (from the *Email dialog* frames) as a direct child of `<body>`, and `data-email-trigger` / `data-email-subject` on the five links; verify `npm run build` succeeds and the five links keep their hrefs
+- [x] 6.2 Implement `initEmailDialog()` in `src/scripts/email-dialog.ts` (delegated triggers without `preventDefault`, subject text, Copy binding, scroll lock, Tab cycle, backdrop click, focus return) and wire it in `src/main.ts` with the phone-menu hook; verify by hand in `npm run dev`
+- [x] 6.3 Write `tests/unit/email-dialog.test.ts` (trigger delegation, default not prevented, subject text, focus return, menu hook, cleanup); verify it passes
+- [x] 6.4 Write `tests/e2e/email-fallback.spec.ts` for "Mail link not cancelled", "Every trigger opens the dialog", "Subject shown only for subject buttons", "Focus in, trapped, and back", "Backdrop click and scroll lock", "Phone menu returns focus to the menu button", "Copy from the dialog", "Desktop panel and phone sheet" and "Mounted at the root, accessible"; verify it passes on both projects
 - [ ] 6.5 Compare the open dialog at 1440 and 390px with the *Email dialog* frames (screenshots in the implementation report)
 
 ## 7. Part 6 · Agentic AI section (was SITE-013)

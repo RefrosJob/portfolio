@@ -66,7 +66,7 @@
         <a href="#agentic-ai">Agentic AI</a>
         <a href="#gamedev">Gamedev</a>
         <a href="#contact">Contact</a>
-        <a class="hx-btn" href="mailto:refrosjob@gmail.com">Email me</a>
+        <a class="hx-btn" href="mailto:refrosjob@gmail.com" data-email-trigger>Email me</a>
       </div>
     </nav>
     <main>
@@ -80,7 +80,7 @@
               <p class="s-landing__role" style="--i:2">Full-stack engineer, frontend-leaning<br />specialising in React, TypeScript and Node</p>
               <p class="s-landing__lede" style="--i:3">I turn detailed designs into fast, polished interfaces and build the services behind them, and I'm always open to new stacks and new kinds of products. <strong>Five years</strong> on betting products for US clients at Coolbet; most recently, org-structure tools at Yester.</p>
               <div class="s-actions" style="--i:4">
-                <a class="hx-btn" href="mailto:refrosjob@gmail.com">Email me</a>
+                <a class="hx-btn" href="mailto:refrosjob@gmail.com" data-email-trigger>Email me</a>
                 <a class="hx-btn hx-btn--ghost" href="https://www.linkedin.com/in/robert-efros-67ab95217">LinkedIn</a>
                 <a class="hx-btn hx-btn--ghost" href="https://github.com/RefrosJob">GitHub</a>
               </div>
@@ -191,10 +191,19 @@
         </div>
       </section>
       <section class="hx-section" id="contact" tabindex="-1" aria-labelledby="contact-title">
-        <div class="hx-container">
+        <div class="hx-container hx-reveal">
           <div class="hx-section-header">
             <span class="hx-label">06 // Contact</span>
             <h2 id="contact-title">Let's build something</h2>
+          </div>
+          <div class="s-grid2">
+            <article class="hx-case"><div class="hx-case__kicker hx-label">Hire me</div><h3>A full-time role</h3><p>Frontend or full-stack, in React, TypeScript and Node or a stack that's new to me. Based in Tallinn; open to hybrid or remote.</p><div class="s-offer-cta"><a class="hx-btn" href="mailto:refrosjob@gmail.com?subject=Full-time%20role" data-email-trigger data-email-subject="Full-time role">Email about a role</a></div></article>
+            <article class="hx-case"><div class="hx-case__kicker hx-label">Contract</div><h3>A project or a contract</h3><p>Frontend builds from your designs, full-stack features, backend services, and toolchain or test-suite clean-ups, in React, TypeScript and Node or the stack you already run. Short or ongoing.</p><div class="s-offer-cta"><a class="hx-btn hx-btn--ghost" href="mailto:refrosjob@gmail.com?subject=Contract%20work" data-email-trigger data-email-subject="Contract work">Email about a project</a></div></article>
+          </div>
+          <div class="s-stack s-direct">
+            <span class="hx-label s-direct__label">Or write directly</span>
+            <div class="hx-copy hx-copy--inline" id="contact-copy"><a class="hx-copy__value s-contact__email" href="mailto:refrosjob@gmail.com" data-email-trigger>refrosjob@gmail.com</a><button type="button" class="hx-btn hx-btn--ghost">Copy</button><p class="hx-copy__status" role="status"></p></div>
+            <div class="s-actions"><a class="hx-btn hx-btn--ghost" href="https://www.linkedin.com/in/robert-efros-67ab95217">LinkedIn</a><a class="hx-btn hx-btn--ghost" href="https://github.com/RefrosJob">GitHub</a></div>
           </div>
           <footer class="hx-footer s-footer">
             <span class="hx-label">Robert Efros · Tallinn · 2026</span>
@@ -203,5 +212,16 @@
         </div>
       </section>
     </main>
+    <dialog class="s-mail" id="mail-dialog" aria-modal="true" aria-labelledby="mail-title">
+      <div class="hx-modal">
+        <div class="hx-modal__panel">
+          <span class="hx-modal__mark" aria-hidden="true"></span>
+          <h2 class="hx-modal__title" id="mail-title">Nothing happened? Write to this email instead!</h2>
+          <p class="hx-modal__text">The button tries to open your mail app. If it didn't, copy the address and write from wherever you read email.<span data-mail-subject></span></p>
+          <div class="hx-copy"><span class="hx-copy__value">refrosjob@gmail.com</span><button type="button" class="hx-btn hx-btn--ghost">Copy</button><p class="hx-copy__status" role="status"></p></div>
+          <div class="hx-modal__actions"><button type="button" class="hx-btn hx-btn--ghost" data-mail-close>Close</button></div>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
