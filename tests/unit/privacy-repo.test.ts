@@ -1,9 +1,12 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
-import { fileProblems, pdfTextProblems, trackedTextFiles } from '../../scripts/privacy/phone-guard';
-import { pdfText } from '../../scripts/resume/pdf-checks';
+import { describe, expect, it } from 'vitest';
+import {
+  fileProblems,
+  trackedPdfProblems,
+  trackedTextFiles,
+} from '../../scripts/privacy/phone-guard';
 import { privatePath, readPrivate } from '../../scripts/resume/private';
 
 // The privacy guard on this repository (RESUME-007, R4). `npm test` runs it, so
@@ -15,11 +18,6 @@ const privateFile = privatePath();
 const phone = existsSync(privateFile) ? readPrivate(privateFile) : null;
 
 describe('Privacy guard', () => {
-  let text: string;
-  beforeAll(async () => {
-    text = await pdfText(new Uint8Array(readFileSync(join(repo, 'public', 'resume.pdf'))));
-  });
-
   it('Repository clean: no international phone number in a tracked text file', () => {
     const files = trackedTextFiles(repo);
     expect(files.length).toBeGreaterThan(50);
@@ -34,12 +32,18 @@ describe('Privacy guard', () => {
     expect(fileProblems(trackedTextFiles(repo), phone)).toEqual([]);
   });
 
-  it('No phone-like number in the public PDF', () => {
-    expect(pdfTextProblems(text)).toEqual([]);
+  // Every tracked PDF (public/resume.pdf among them) has its text checked.
+  it('No phone-like number in any tracked PDF, and no apply résumé tracked', async () => {
+    const listed = spawnSync('git', ['ls-files', 'public/resume.pdf'], {
+      cwd: repo,
+      encoding: 'utf8',
+    });
+    expect(listed.stdout.trim()).toBe('public/resume.pdf');
+    expect(await trackedPdfProblems(repo)).toEqual([]);
   });
 
-  it.runIf(phone)("the public PDF does not hold the private phone's digits", () => {
-    expect(pdfTextProblems(text, phone)).toEqual([]);
+  it.runIf(phone)("no tracked PDF holds the private phone's digits", async () => {
+    expect(await trackedPdfProblems(repo, phone)).toEqual([]);
   });
 
   it.runIf(!phone)('skips the exact-digits checks: no private file here (as in CI)', () => {
