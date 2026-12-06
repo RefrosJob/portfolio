@@ -226,6 +226,115 @@ body {
   background: transparent;
 }
 
+/* Agentic AI */
+.s-agentic__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+/* 720px is the frames' inline prose width (Agentic AI and Gamedev); the DS has
+   no prose-width token (its only 720px is the breakpoint). */
+.s-prose--narrow {
+  max-width: 720px;
+}
+
+.s-agentic__bot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-faint);
+}
+
+/* The frame's inline alignment on the "merged" mascot. */
+.s-agentic__bot--start {
+  align-items: flex-start;
+}
+
+.s-flow-wrap {
+  margin-top: var(--space-12);
+  padding: var(--space-8) var(--space-6);
+  background: var(--surface-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.s-flow-cap {
+  margin: var(--space-6) 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  color: var(--ink-faint);
+}
+
+.s-shot-row {
+  margin-top: var(--space-12);
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.s-private {
+  padding: var(--space-6);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+/* The frame's inline colour on the card's title. */
+.s-private__title {
+  color: var(--ink);
+}
+
+.s-private p {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+/* Gamedev (inside .hx-zone-godot) */
+.s-gamedev {
+  position: relative;
+  scroll-margin-top: 64px;
+}
+
+.s-gamedev__body {
+  padding: var(--space-12) 0 var(--space-16);
+}
+
+.s-gamedev__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-12);
+  align-items: start;
+}
+
+/* The frame's inline margin on the chips. */
+.s-gamedev__chips {
+  margin-top: var(--space-6);
+}
+
+.s-gamedev__bot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-8);
+  color: var(--ink-faint);
+}
+
+.s-gamedev .s-sub {
+  margin-top: var(--space-12);
+}
+
+/* The lock's keyhole: the frame's raw #202531 is the Godot ground. */
+.s-level__keyhole {
+  fill: var(--gd-bg);
+}
+
 /* Contact */
 .s-offer-cta {
   margin-top: auto;
@@ -372,6 +481,39 @@ html {
   .s-contact__email,
   .hx-copy--inline .s-contact__email {
     font-size: 17px;
+  }
+
+  .s-shot-row,
+  .s-agentic__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .s-agentic__bot {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .s-flow-wrap {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .s-flow-cap {
+    flex-direction: column;
+  }
+
+  .s-gamedev__head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .s-gamedev__bot {
+    flex-direction: row;
+    padding-top: 0;
+  }
+
+  .s-gamedev__body {
+    padding: var(--space-8) 0 var(--space-12);
   }
 
   .s-prose p {
